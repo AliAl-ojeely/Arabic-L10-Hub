@@ -33,6 +33,7 @@ export const fetchTranslationsData = async () => {
       addedDate: "2026-07-29",
       trailerUrl: "https://www.youtube.com/watch?v=cBvQ1IiURtU",
     },
+
     {
       id: 2,
       folderName: "Hollow Knight Silksong",
@@ -40,24 +41,62 @@ export const fetchTranslationsData = async () => {
       releaseYear: "2025",
       translator: "علي العجيلي",
       appVersion: "1.0.29909",
+
       description:
-        "تعريب شامل للعبة المنتظرة Hollow Knight: Silksong. تم العمل على ترجمة الحوارات، القوائم، والأوصاف بدقة عالية مع الحفاظ على روح القصة والأسماء لتناسب سياق عالم اللعبة الساحر.",
+        "تعريب عربي شامل للعبة Hollow Knight: Silksong، يأخذك في رحلة عبر مملكة فارلوم برفقة هورنت، مع ترجمة الحوارات والقوائم والمهمات وأوصاف الأدوات والخرائط. يتضمن الإصدار v1.6 تحسينات على عرض اللغة العربية، وإصلاح مشكلات الحوارات والواجهات والمتاجر، ومراجعة 147 نصًا مقابل الأصل الإنجليزي، مع الحفاظ على روح القصة والطابع الأدبي ونبرة الشخصيات.",
+
       installationSteps: [
-        "قم بتحميل ملف التعريب (rar) من الزر أدناه.",
-        "قم بفك الضغط عن الملف باستخدام برنامج WinRAR.",
-        "تأكد من تواجد بيئة BepInEx الأساسية في مجلد اللعبة.",
-        "انسخ ملفات التعريب المستخرجة والصقها داخل مسار اللعبة الرئيسي.",
-        "شغل اللعبة واستمتع بالمغامرة باللغة العربية!",
+        "حمّل حزمة التعريب v1.6 بصيغة ZIP من زر التحميل أدناه.",
+        "أغلق اللعبة بالكامل قبل البدء بعملية التثبيت.",
+        "فك ضغط الحزمة باستخدام WinRAR أو 7-Zip.",
+        "تأكد من وجود بيئة BepInEx الأساسية في مجلد اللعبة.",
+        "يُنصح بالاحتفاظ بنسخة احتياطية من الملفات الأصلية.",
+        "انسخ جميع محتويات الحزمة المستخرجة إلى مجلد اللعبة الرئيسي الذي يحتوي على Hollow Knight Silksong.exe.",
+        "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
+        "شغّل اللعبة واستمتع بمغامرتك في مملكة فارلوم باللغة العربية!",
       ],
+
       coverImage: "poster.webp",
-      screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
-      technologies: ["BepInEx", "Harmony", "توطين النصوص"],
-      downloadFile: "Hollow-Knight-Silksong-v1.5-Arabic-Patch.rar",
+
+      screenshots: [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp",
+        "5.webp",
+        "6.webp",
+        "7.webp",
+        "8.webp",
+        "9.webp",
+        "10.webp",
+        "11.webp",
+        "12.webp",
+        "13.webp",
+        "14.webp",
+      ],
+
+      technologies: [
+        "Unity",
+        "BepInEx",
+        "Harmony",
+        "RTL",
+        "معالجة النصوص العربية",
+        "توطين النصوص",
+        "تعديل الواجهات",
+      ],
+
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/hollow-knight-silksong-ar-v1.6/Hollow.Knight.Silksong.v1.6.Ali.Al-ojeely.zip",
+
       addedDate: "2026-07-11",
+
       nexusModsUrl: "https://www.nexusmods.com/hollowknightsilksong/mods/1179",
+
       isUnique: true,
+
       trailerUrl: "https://www.youtube.com/watch?v=pFAknD_9U7c",
     },
+
     {
       id: 3,
       folderName: "Gothic 1 Remake",
