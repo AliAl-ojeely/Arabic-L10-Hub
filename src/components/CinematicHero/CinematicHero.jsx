@@ -37,6 +37,7 @@ const BACKGROUNDS = {
   "Danganronpa 2 Goodbye Despair": "danganronpa-2-goodbye-despair.webp",
   "Ace Attorney Investigations Collection":
     "ace-attorney-investigations-collection.webp",
+  "Homura Hime": "homura-hime.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.
