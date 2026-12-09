@@ -38,6 +38,7 @@ const BACKGROUNDS = {
   "Ace Attorney Investigations Collection":
     "ace-attorney-investigations-collection.webp",
   "Homura Hime": "homura-hime.webp",
+  "Battle Brothers": "battle-brothers.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.
