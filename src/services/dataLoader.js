@@ -1193,7 +1193,7 @@ export const fetchTranslationsData = async () => {
       addedDate: "2026-10-31",
       isUnique: false,
       trailerUrl: "https://www.youtube.com/watch?v=N7i4Fvuvi2Q",
-      nexusModsUrl: "https://www.nexusmods.com/chronoark/mods/4",
+      // nexusModsUrl: "https://www.nexusmods.com/chronoark/mods/4",
     },
 
     {
@@ -1956,7 +1956,7 @@ export const fetchTranslationsData = async () => {
       addedDate: "2026-12-09",
       isUnique: false,
       trailerUrl: "https://www.youtube.com/watch?v=C5_eSS-NTeU",
-      nexusModsUrl: "https://www.nexusmods.com/battlebrothers/mods/1343",
+      // nexusModsUrl: "https://www.nexusmods.com/battlebrothers/mods/1343",
     },
   ];
 
