@@ -200,6 +200,54 @@ const Footer = () => {
               </svg>
               <span>Reddit</span>
             </a>
+
+            <a
+              href="https://www.instagram.com/arabicl10hub/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.linkItem}
+              aria-label="Instagram"
+              title="حساب Instagram"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <circle cx="17.5" cy="6.5" r="1.2" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a
+              href="https://x.com/arabicl10hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.linkItem}
+              aria-label="X (Twitter)"
+              title="حساب X (Twitter)"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933zM17.61 20.644h2.039L6.488 3.24H4.3z" />
+              </svg>
+              <span>X (Twitter)</span>
+            </a>
+
+            
           </div>
         </div>
       </div>
