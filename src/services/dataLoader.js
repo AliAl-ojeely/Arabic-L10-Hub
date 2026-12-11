@@ -94,7 +94,7 @@ export const fetchTranslationsData = async () => {
         "تعديل الواجهات",
       ],
       downloadUrl:
-        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/hollow-knight-silksong-ar-v1.7/Hollow.Knight.Silksong.v1.7.Ali.Al-ojeely.zip",
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/hollow-knight-silksong-ar-v1.7/Hollow.Knight.Silksong.v1.7.1.Ali.Al-ojeely.zip",
       addedDate: "2026-12-11",
       nexusModsUrl: "https://www.nexusmods.com/hollowknightsilksong/mods/1179",
       isUnique: true,
