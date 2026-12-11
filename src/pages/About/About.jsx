@@ -11,11 +11,11 @@ const About = () => {
         <div className={styles.heroContent}>
           <h1 className={styles.pageTitle}>عن المشروع</h1>
           <p className={styles.heroDescription}>
-            تعرّف على قصة{" "}
+            تعرّف على قصة مشروع{" "}
             <span className={styles.inlineBrand}>
               Arabic L10 <strong>Hub</strong>
             </span>
-            ، ورؤيته وأهدافه، والمنهج الذي أتبعه في تعريب الألعاب وحفظ مشاريع المجتمع العربي.
+            {" "}ورؤيته وأهدافه، والمنهج الذي أتبعه في تعريب الألعاب وحفظ مشاريع المجتمع العربي.
           </p>
           <div className={styles.heroStats}>
             <div className={styles.statItem}>
@@ -131,7 +131,7 @@ const About = () => {
                   <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h7v-7H5.08A2.08 2.08 0 0 1 7.17 9H10V6H7.17Zm10 0A5.17 5.17 0 0 0 12 11.17V18h7v-7h-3.92A2.08 2.08 0 0 1 17.17 9H20V6h-2.83Z" />
                 </svg>
                 <p>
-                  الهدف ليس ترجمة الكلمات فقط، بل تقديم تجربة عربية تحافظ على
+                  لا يقتصر الهدف على ترجمة الكلمات، بل يمتد إلى تقديم تجربة عربية تحافظ على
                   روح اللعبة وسياقها وتكون مريحة للاعب قدر الإمكان.
                 </p>
               </div>

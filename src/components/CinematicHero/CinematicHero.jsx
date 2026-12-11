@@ -300,7 +300,7 @@ export default function CinematicHero({ games = [] }) {
         <div className={styles.content}>
           <h1 className={styles.headline}>ألعابك… الآن بالعربية</h1>
           <div className={styles.gameDetails} key={active.folderName}>
-            <h2 className={styles.gameTitle}>{active.title}</h2>
+            <h2 className={styles.gameTitle}><bdi dir="ltr">{active.title}</bdi></h2>
             <p className={styles.gameDescription}>{active.description}</p>
           </div>
           <div className={styles.actions}>

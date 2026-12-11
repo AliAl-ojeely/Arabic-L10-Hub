@@ -332,7 +332,7 @@ const GameDetails = () => {
               </div>
 
               <div className={styles.titleRow}>
-                <h1 className={styles.gameTitle}>{title}</h1>
+                <h1 className={styles.gameTitle}><bdi dir="ltr">{title}</bdi></h1>
 
                 {releaseYear && (
                   <span className={styles.releaseYear}>{releaseYear}</span>
@@ -637,7 +637,7 @@ const GameDetails = () => {
               onClick={(event) => event.stopPropagation()}
             >
               <div className={styles.modalTitle}>
-                <strong>{title}</strong>
+                <strong><bdi dir="ltr">{title}</bdi></strong>
 
                 <span>
                   {currentIndex + 1} من {screenshots.length}

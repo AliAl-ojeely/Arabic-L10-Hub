@@ -344,7 +344,7 @@ export default function CommunityCinematic({ sites = [] }) {
               disabled={count < 2}
               aria-pressed={isPaused}
               aria-label={
-                isPaused ? "تشغيل التنقل التلقائي" : "إيقاف التنقل التلقائي"
+                isPaused ? "تشغيل التنقّل التلقائي" : "إيقاف التنقّل التلقائي"
               }
               title={isPaused ? "تشغيل تلقائي" : "إيقاف مؤقت"}
             >

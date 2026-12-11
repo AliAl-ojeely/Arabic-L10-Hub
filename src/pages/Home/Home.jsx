@@ -225,7 +225,7 @@ const Home = () => {
             {totalGamesCount > 0 && (
               <div className={styles.totalGamesBadge}>
                 <span>{totalGamesCount}</span>
-                لعبة في المكتبة
+                عدد الألعاب في المكتبة
               </div>
             )}
           </div>
@@ -251,7 +251,7 @@ const Home = () => {
                   </div>
 
                   <div className={styles.gameInfo}>
-                    <h3>{game.title}</h3>
+                    <h3><bdi dir="ltr">{game.title}</bdi></h3>
                     <div className={styles.gameLink}>عرض التفاصيل</div>
                   </div>
                 </Link>

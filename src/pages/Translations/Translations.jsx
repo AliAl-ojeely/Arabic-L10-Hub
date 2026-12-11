@@ -280,7 +280,7 @@ const Translations = () => {
                         تعريب
                       </span>
 
-                      <h2 className={styles.gameTitle}>{game.title}</h2>
+                      <h2 className={styles.gameTitle}><bdi dir="ltr">{game.title}</bdi></h2>
 
                       <div className={styles.gameMeta}>
                         {addedDate && (
@@ -328,7 +328,7 @@ const Translations = () => {
 
               <p>
                 لا توجد نتائج مطابقة للبحث عن
-                <strong> "{searchQuery}"</strong>. جرّب كتابة اسم آخر أو مسح
+                <strong> «<bdi dir="auto">{searchQuery}</bdi>»</strong>. جرّب كتابة اسم آخر أو مسح
                 البحث.
               </p>
 
