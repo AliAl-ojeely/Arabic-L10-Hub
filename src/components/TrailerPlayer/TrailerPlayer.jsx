@@ -80,7 +80,7 @@ const fallbackThumbnail = (img) => {
       <div className={styles.container}>
         <div className={styles.header}>
           <h2 id="game-trailer-title">المقطع الدعائي للعبة</h2>
-          <p>شاهد العرض الرسمي للعبة {title} مباشرة من YouTube.</p>
+          <p>شاهد العرض الرسمي للعبة {title} مباشرةً على YouTube.</p>
         </div>
 
         <div className={styles.player}>

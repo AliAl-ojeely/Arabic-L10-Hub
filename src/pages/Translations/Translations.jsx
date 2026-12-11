@@ -102,8 +102,8 @@ const Translations = () => {
           <h1 className={styles.pageTitle}>مكتبة التعريبات</h1>
 
           <p className={styles.pageDescription}>
-            استعرض جميع تعريبات الألعاب المتوفرة، وابحث عن لعبتك بسرعة للوصول
-            إلى صفحة التعريب والتفاصيل وطريقة التثبيت.
+            استعرض جميع تعريبات الألعاب المتاحة، وابحث عن لعبتك للوصول سريعًا
+            إلى صفحة التعريب وتفاصيله وطريقة تثبيته.
           </p>
         </div>
       </section>
@@ -130,7 +130,7 @@ const Translations = () => {
                 <input
                   type="search"
                   className={styles.searchInput}
-                  placeholder="ابحث عن اسم اللعبة..."
+                  placeholder="ابحث عن اسم اللعبة…"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   aria-label="البحث في التعريبات"

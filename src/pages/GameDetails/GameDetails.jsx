@@ -320,7 +320,7 @@ const GameDetails = () => {
                     <path d="m21 15-5-5L5 21" />
                   </svg>
 
-                  <span>{screenshots.length} صور من داخل التعريب</span>
+                  <span>{screenshots.length} صور من اللعبة بعد التعريب</span>
                 </button>
               )}
             </div>
@@ -328,7 +328,7 @@ const GameDetails = () => {
             <div className={styles.heroContent}>
               <div className={styles.heroEyebrow}>
                 <span className={styles.statusDot} />
-                متوفر للتحميل
+                متاح للتحميل
               </div>
 
               <div className={styles.titleRow}>
@@ -448,7 +448,7 @@ const GameDetails = () => {
                         <path d="M5 21h14" />
                       </svg>
 
-                      <span>تحميل التعريب Linux</span>
+                      <span>تحميل التعريب لنظام Linux</span>
                     </a>
                   )}
 
@@ -569,7 +569,7 @@ const GameDetails = () => {
               <div>
                 <span className={styles.sectionEyebrow}>معرض الصور</span>
 
-                <h2>صور من داخل التعريب</h2>
+                <h2>صور من اللعبة بعد التعريب</h2>
 
                 <p>اضغط على أي صورة لعرضها بالحجم الكامل والتنقل بين الصور.</p>
               </div>
@@ -739,7 +739,7 @@ const GameDetails = () => {
             >
               <img
                 src={screenshots[currentIndex]}
-                alt={`عرض مكبر لصورة ${currentIndex + 1} من ${title}`}
+                alt={`عرض مُكبّر للصورة ${currentIndex + 1} من ${title}`}
                 className={styles.fullImage}
                 draggable="false"
               />

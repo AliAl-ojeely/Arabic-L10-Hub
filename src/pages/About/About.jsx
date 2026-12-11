@@ -11,11 +11,11 @@ const About = () => {
         <div className={styles.heroContent}>
           <h1 className={styles.pageTitle}>عن المشروع</h1>
           <p className={styles.heroDescription}>
-            تعرف على القصة والرؤية والأهداف التي تقف خلف{" "}
+            تعرّف على قصة{" "}
             <span className={styles.inlineBrand}>
               Arabic L10 <strong>Hub</strong>
             </span>
-            ، والمنهج الذي أتبعه في تعريب الألعاب وحفظ مشاريع المجتمع العربي.
+            ، ورؤيته وأهدافه، والمنهج الذي أتبعه في تعريب الألعاب وحفظ مشاريع المجتمع العربي.
           </p>
           <div className={styles.heroStats}>
             <div className={styles.statItem}>
@@ -101,7 +101,7 @@ const About = () => {
                   <span className={styles.inlineBrand}>
                     Arabic L10 <strong>Hub</strong>
                   </span>{" "}
-                  رسمياً على منصة «معرب».
+                  رسميًا على منصة «معرب».
                 </span>
               </div>
               <p>
@@ -110,9 +110,9 @@ const About = () => {
                 والتكنولوجيا.
               </p>
               <p>
-                أمتلك شغفًا كبيرًا بهندسة الألعاب، وتعديلها واستخراج أصولها
+                أمتلك شغفًا كبيرًا بهندسة الألعاب وتعديلها واستخراج أصولها
                 البرمجية وتحليل بنيتها، مع التركيز بشكل خاص على تعريب وتوطين
-                الألعاب لتقديم تجربة أفضل وأكثر قربًا للاعب العربي.
+                الألعاب لتقديم تجربة أفضل وأقرب إلى اللاعب العربي.
               </p>
               <div className={styles.skillTags}>
                 <span>Software Development</span>
@@ -201,7 +201,7 @@ const About = () => {
               <h3>حفظ التعريبات</h3>
               <p>
                 توفير أرشيف منظم يساعد على إبقاء ملفات التعريب والمعلومات
-                المرتبطة بها متاحة حتى مع تغير أو توقف خدمات الاستضافة الخارجية.
+                المرتبطة بها متاحة حتى عند تغيّر خدمات الاستضافة الخارجية أو توقّفها.
               </p>
             </article>
             <article className={styles.storyCard}>
@@ -255,7 +255,7 @@ const About = () => {
             <div className={styles.visionContent}>
               <h2>أكثر من مجرد مكتبة تحميل</h2>
               <p>
-                أطمح أن تتطور{" "}
+                أطمح إلى أن تتطور{" "}
                 <span className={styles.inlineBrand}>
                   Arabic L10 <strong>Hub</strong>
                 </span>{" "}
@@ -287,7 +287,7 @@ const About = () => {
                 <span>03</span>
                 <div>
                   <strong>تثبيت أبسط</strong>
-                  <p>توفير حزم Mods واضحة وسهلة التثبيت قدر الإمكان.</p>
+                  <p>توفير حزم تعديلات واضحة وسهلة التثبيت قدر الإمكان.</p>
                 </div>
               </div>
               <div className={styles.visionItem}>
@@ -326,7 +326,7 @@ const About = () => {
                 والحفاظ على مشاريع التعريب.
               </p>
               <p>
-                تم تصميم الموقع ليكون خفيفًا ويعمل كموقع ثابت، ويتم استضافته عبر
+                صُمّم الموقع ليكون خفيفًا ويعمل بوصفه موقعًا ثابتًا، ويُستضاف عبر
                 <strong> GitHub Pages</strong>، مما يقلل تكاليف التشغيل ويساعد
                 على استمرار المنصة دون الحاجة إلى خادم شهري مدفوع.
               </p>
@@ -342,7 +342,7 @@ const About = () => {
               </div>
               <div>
                 <strong>Free</strong>
-                <span>الوصول للمحتوى</span>
+                <span>الوصول إلى المحتوى</span>
               </div>
             </div>
           </div>

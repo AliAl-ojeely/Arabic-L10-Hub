@@ -248,10 +248,10 @@ export default function CinematicHero({ games = [] }) {
       >
         <div className={styles.inner}>
           <div className={styles.content}>
-            <h1>ألعابك... الآن بالعربية</h1>
-            <p>تصفح التعريبات العربية واكتشف لعبتك التالية.</p>
+            <h1>ألعابك… الآن بالعربية</h1>
+            <p>تصفّح التعريبات العربية واكتشف لعبتك التالية.</p>
             <Link to="/translations" className={styles.primaryButton}>
-              تصفح مكتبة التعريبات
+              تصفّح مكتبة التعريبات
             </Link>
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function CinematicHero({ games = [] }) {
 
       <div className={styles.inner}>
         <div className={styles.content}>
-          <h1 className={styles.headline}>ألعابك... الآن بالعربية</h1>
+          <h1 className={styles.headline}>ألعابك… الآن بالعربية</h1>
           <div className={styles.gameDetails} key={active.folderName}>
             <h2 className={styles.gameTitle}>{active.title}</h2>
             <p className={styles.gameDescription}>{active.description}</p>

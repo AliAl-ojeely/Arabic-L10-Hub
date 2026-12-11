@@ -39,7 +39,7 @@ function App() {
         return (
             <div className="global-loading-screen">
                 <div className="custom-spinner"></div>
-                <h2 className="loading-text">جاري تجهيز المنصة...</h2>
+                <h2 className="loading-text">جارٍ تجهيز المنصة…</h2>
             </div>
         );
     }
