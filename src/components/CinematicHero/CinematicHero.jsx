@@ -372,7 +372,7 @@ export default function CinematicHero({ games = [] }) {
             type="button"
             onClick={() => setPaused((value) => !value)}
             aria-label={
-              paused ? "تشغيل التبديل التلقائي" : "إيقاف التبديل التلقائي"
+              paused ? "تشغيل التنقّل التلقائي" : "إيقاف التنقّل التلقائي"
             }
             aria-pressed={paused}
             title={paused ? "تشغيل تلقائي" : "إيقاف مؤقت"}
