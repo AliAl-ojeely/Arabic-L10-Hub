@@ -123,7 +123,8 @@ export const fetchTranslationsData = async () => {
       backgroundImage: "gothic-1-remake.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الخطوط"],
-      downloadFile: "Gothic 1 Remake-Arabic-Patch.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/gothic-1-remake-arabic-v1.0/Gothic.1.Remake.-Arabic-Patch.zip",
       addedDate: "2026-07-22",
       nexusModsUrl: "https://www.nexusmods.com/gothic1remake/mods/523",
       trailerUrl: "https://www.youtube.com/watch?v=n0R7BmfpD7k",
@@ -174,7 +175,8 @@ export const fetchTranslationsData = async () => {
       backgroundImage: "the-mound-omen-of-cthulhu.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الواجهة"],
-      downloadFile: "The Mound Omen of Cthulhu-Arabic-Patch.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-mound-omen-of-cthulhu-arabic-v1.0/The.Mound.Omen.of.Cthulhu-Arabic-Patch.zip",
       addedDate: "2026-07-29",
       nexusModsUrl: "https://www.nexusmods.com/themoundomenofcthulhu/mods/15",
       trailerUrl: "https://www.youtube.com/watch?v=I_scYSAcSiY",
@@ -199,7 +201,8 @@ export const fetchTranslationsData = async () => {
       backgroundImage: "eriksholm-the-stolen-dream.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الخطوط"],
-      downloadFile: "Eriksholm - The Stolen Dream-Arabic-Patch.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/eriksholm-the-stolen-dream-arabic-v1.0/Eriksholm.-.The.Stolen.Dream-Arabic-Patch.zip",
       addedDate: "2026-07-18",
       nexusModsUrl: "https://www.nexusmods.com/eriksholmthestolendream/mods/21",
       trailerUrl: "https://www.youtube.com/watch?v=ivQJwQRQQqw",
@@ -232,7 +235,8 @@ export const fetchTranslationsData = async () => {
         "7.webp",
       ],
       technologies: ["توطين النصوص", "تعديل الواجهة"],
-      downloadFile: "This Bed We Made - Arabic.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/this-bed-we-made-arabic-v1.0/This.Bed.We.Made.-.Arabic.zip",
       addedDate: "2026-07-28",
       nexusModsUrl: "https://www.nexusmods.com/thisbedeemade/mods/2",
       trailerUrl: "https://www.youtube.com/watch?v=Ngeelwlov9o",
@@ -266,7 +270,8 @@ export const fetchTranslationsData = async () => {
         "7.webp",
       ],
       technologies: ["توطين النصوص", "تعديل الواجهة"],
-      downloadFile: "The Relic First Guardian (Arabic).rar",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-relic-first-guardian-arabic-v1.0/The.Relic.First.Guardian.Arabic.zip",
       addedDate: "2026-08-05",
       nexusModsUrl: "https://www.nexusmods.com/therelicthefirstguardian/mods/3",
       trailerUrl: "https://www.youtube.com/watch?v=3_Mycb8_VU4",
@@ -298,7 +303,8 @@ export const fetchTranslationsData = async () => {
         "7.webp",
       ],
       technologies: ["توطين النصوص", "تعريب القوائم"],
-      downloadFile: "Beast of Reincarnation_v2.5_(Arabic).7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/beast-of-reincarnation-arabic-v2.5/Beast.of.Reincarnation_v2.5.zip",
       addedDate: "2026-08-06",
       nexusModsUrl: "https://www.nexusmods.com/beastofreincarnation/mods/64",
       trailerUrl: "https://www.youtube.com/watch?v=YBAuVSnS0ls",
@@ -323,7 +329,8 @@ export const fetchTranslationsData = async () => {
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
       technologies: ["توطين النصوص", "تعريب القوائم"],
-      downloadFile: "Lost_and_Found_A_This_Bed_We_Made_Story_(Arabic).7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/lost-and-found-a-this-bed-we-made-story-arabic-v1.0/Lost_and_Found_A_This_Bed_We_Made_Story_.Arabic.zip",
       addedDate: "2026-08-11",
       trailerUrl: "https://www.youtube.com/watch?v=4bgODeXJV0w",
     },
@@ -354,7 +361,8 @@ export const fetchTranslationsData = async () => {
         "7.webp",
       ],
       technologies: ["توطين النصوص", "تعريب القوائم", "دعم الخط العربي"],
-      downloadFile: "Grounded_2_(Arabic).7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/grounded-2-arabic-v1.0/Grounded_2_.Arabic.zip",
       addedDate: "2026-08-15",
       nexusModsUrl: "https://www.nexusmods.com/grounded2/mods/162",
       trailerUrl: "https://www.youtube.com/watch?v=5Yq9nmIXaDs",
@@ -397,7 +405,8 @@ export const fetchTranslationsData = async () => {
         "معالجة النصوص متعددة الأسطر",
         "تحسين واجهة المستخدم",
       ],
-      downloadFile: "Men_of_War_Arabic.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/men-of-war-arabic-v1.0/Men_of_War_Arabic.zip",
       addedDate: "2026-08-16",
       nexusModsUrl: "https://www.nexusmods.com/menofwar/mods/12",
       trailerUrl: "https://www.youtube.com/watch?v=MuuWdTav6d0",
@@ -440,7 +449,8 @@ export const fetchTranslationsData = async () => {
         "نظام التعديلات (Mods)",
         "مثبّت آلي",
       ],
-      downloadFile: "JA3_Arabic.rar",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/jagged-alliance-3-arabic-v1.0/Jagged_Alliance_3_Arabic.zip",
       addedDate: "2026-08-24",
       nexusModsUrl: "https://www.nexusmods.com/jaggedalliance3/mods/325",
       trailerUrl: "https://www.youtube.com/watch?v=rza9Oou-XP8",
@@ -485,7 +495,8 @@ export const fetchTranslationsData = async () => {
         "مثبّت آلي",
         "SHA-256",
       ],
-      downloadFile: "Cursed_Mountain_Arabic.rar",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/cursed-mountain-arabic-v1.0/Cursed_Mountain_Arabic.zip",
       addedDate: "2026-08-24",
       nexusModsUrl: "https://www.nexusmods.com/cursedmountain/mods/1",
       trailerUrl: "https://www.youtube.com/watch?v=D9jZ7YeC61w",
@@ -524,7 +535,8 @@ export const fetchTranslationsData = async () => {
         "دعم اللغة العربية",
         "Unity",
       ],
-      downloadFile: "Help_Will_Come_Tomorrow_Arabic.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/help-will-come-tomorrow-arabic-v1.0/Help_Will_Come_Tomorrow_Arabic.zip",
       addedDate: "2026-08-27",
       isUnique: false,
       trailerUrl: "https://www.youtube.com/watch?v=UeaNRGK4GDc",
@@ -608,7 +620,8 @@ export const fetchTranslationsData = async () => {
         "Artemis Engine",
         "PFS / PF8",
       ],
-      downloadFile: "Stella_of_The_End.7z",
+      downloadUrl:
+        "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/stella-of-the-end-arabic-v1.0/Stella_of_The_End.zip",
       addedDate: "2026-08-23",
       isUnique: false,
       trailerUrl: "https://www.youtube.com/watch?v=CozHHU_yhwo",
