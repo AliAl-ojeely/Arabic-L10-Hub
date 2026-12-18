@@ -906,64 +906,7 @@
   .themeButton { transition: none; }
   .themeButton:hover { transform: none; }
 }
-/* AL10_LIGHT_NAVBAR_TRANSPARENT_FIX_V1 */
-/* Preserve the original transparent overlay over the cinematic hero. */
-:global(html[data-theme="light"]) .navbar {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-/* Desktop wordmark stays readable over cinematic backgrounds. */
-/* Only the wordmark gets a small contrast surface, not the navbar itself. */
-:global(html[data-theme="light"]) .navInner > .logo {
-  background: rgba(7, 12, 22, .64);
-  border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 12px;
-  padding: 3px 10px 3px 5px;
-}
-:global(html[data-theme="light"]) .logoText > span { color: #ffffff; }
-/* Sidebar has a light surface and therefore needs dark typography. */
-:global(html[data-theme="light"]) .mobileLogoText > span { color: #1b2940; }
-:global(html[data-theme="light"]) .desktopNav .navLink {
-  color: #f8fafc;
-  background: rgba(7, 12, 22, .45);
-  border-color: rgba(255, 255, 255, .13);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
-}
-:global(html[data-theme="light"]) .desktopNav .navLink:hover {
-  color: #ffffff;
-  background: rgba(7, 12, 22, .76);
-  border-color: rgba(255, 255, 255, .25);
-}
-:global(html[data-theme="light"]) .desktopNav .activeLink {
-  color: #ffffff;
-  background: rgba(37, 99, 235, .3);
-  border-color: rgba(86, 149, 255, .48);
-}
-/* Each control has its own contrast surface, not a full-width navbar bar. */
-:global(html[data-theme="light"]) .themeButton {
-  color: #ffffff;
-  background: rgba(7, 12, 22, .65);
-  border-color: rgba(255, 255, 255, .28);
-}
-:global(html[data-theme="light"]) .discordButton {
-  color: #bfc8ff;
-  background: rgba(23, 26, 69, .65);
-  border-color: rgba(136, 149, 255, .52);
-}
-:global(html[data-theme="light"]) .discordButton:hover {
-  color: #ffffff;
-  background: rgba(47, 55, 124, .83);
-}
-:global(html[data-theme="light"]) .burgerButton {
-  background: rgba(7, 12, 22, .65);
-  border-color: rgba(255, 255, 255, .3);
-}
-:global(html[data-theme="light"]) .burgerButton span {
-  background: #ffffff;
-}
+
 /* The actual drawer remains light, including its close/theme controls. */
 :global(html[data-theme="light"]) .closeButton,
 :global(html[data-theme="light"]) .mobileThemeButton {
@@ -994,95 +937,109 @@
   :global(html[data-theme="light"]) .navInner > .logo { display: none; }
   :global(html[data-theme="light"]) .navInner { justify-content: flex-end; }
 }
-/* AL10_LIGHT_NAVBAR_BORDERLESS_CONTROLS_V2 */
-/* The fixed navbar is fully transparent above cinematic artwork.
-   Scope to desktop/topbar only; do NOT restyle the mobile drawer. */
-:global(html[data-theme="light"]) .navInner > .logo,
-:global(html[data-theme="light"]) .desktopNav .navLink,
-:global(html[data-theme="light"]) .desktopNav .activeLink,
-:global(html[data-theme="light"]) .navActions .discordButton,
-:global(html[data-theme="light"]) .navActions .themeButton,
-:global(html[data-theme="light"]) .navActions .burgerButton {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
+
+/* ADAPTIVE NAVBAR */
+
+:global(html[data-theme="light"]) .navbar {
+    --nav-text: #18243a;
+    --nav-muted: #44546b;
+    --nav-brand: #99651e;
+    --nav-border: rgba(24, 36, 58, 0.18);
+    --nav-discord: #434bb5;
+    --nav-scrim: 246, 248, 252;
+    --nav-scrim-opacity: 0.90;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    isolation: isolate;
 }
 
-/* No dark tiles or outlined pills on hover / active states. */
-:global(html[data-theme="light"]) .desktopNav .navLink:hover,
-:global(html[data-theme="light"]) .desktopNav .activeLink:hover,
-:global(html[data-theme="light"]) .navActions .discordButton:hover,
-:global(html[data-theme="light"]) .navActions .themeButton:hover,
-:global(html[data-theme="light"]) .navActions .burgerButton:hover {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
+/* Cinematic appearance */
+
+:global(html[data-theme="light"]) .navbar[data-nav-surface="cinematic"] {
+    --nav-text: #ffffff;
+    --nav-muted: #e1e5ed;
+    --nav-brand: #e6b66e;
+    --nav-border: rgba(255, 255, 255, 0.28);
+    --nav-discord: #bfc8ff;
+    --nav-scrim: 5, 7, 12;
+    --nav-scrim-opacity: 0.65;
 }
 
-/* Keep controls readable above changing background images. */
-:global(html[data-theme="light"]) .desktopNav .navLink,
-:global(html[data-theme="light"]) .desktopNav .activeLink,
-:global(html[data-theme="light"]) .navActions .themeButton,
-:global(html[data-theme="light"]) .navActions .burgerButton {
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .72);
-}
-:global(html[data-theme="light"]) .navActions .discordButton {
-  color: #cbd3ff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-}
-:global(html[data-theme="light"]) .navActions .discordButton:hover {
-  color: #fff;
-}
-:global(html[data-theme="light"]) .navActions .burgerButton span {
-  background: #fff;
+/* Smooth contrast gradient */
+
+:global(html[data-theme="light"]) .navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -24px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(var(--nav-scrim), var(--nav-scrim-opacity)) 0%,
+        rgba(var(--nav-scrim), var(--nav-scrim-opacity)) 55%,
+        transparent 100%
+    );
 }
 
+/* Local colors — top navbar only */
 
-/* ============================================
-   LIGHT MODE - NAVBAR CONTROL REFINEMENT
-   Preserve transparent navbar
-   ============================================ */
+:global(html[data-theme="light"]) .navbar .navInner {
+    --text-primary: var(--nav-text);
+    --text-secondary: var(--nav-muted);
+    --surface-color-light: var(--nav-border);
+}
+
+/* Brand */
+
+:global(html[data-theme="light"]) .navbar .logoText strong {
+    color: var(--nav-brand);
+}
+
+/* Navigation links */
+
+:global(html[data-theme="light"]) .navbar .navLink:hover {
+    color: var(--nav-text);
+    background: rgba(37, 99, 235, 0.06);
+}
+
+:global(html[data-theme="light"]) .navbar .activeLink,
+:global(html[data-theme="light"]) .navbar .activeLink:hover {
+    color: var(--nav-text);
+    background: rgba(37, 99, 235, 0.12);
+    border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* Discord button */
+
+:global(html[data-theme="light"]) .navbar .discordButton {
+    color: var(--nav-discord);
+    background: rgba(88, 101, 242, 0.08);
+    border-color: rgba(88, 101, 242, 0.35);
+}
+
+:global(html[data-theme="light"]) .navbar .discordButton:hover {
+    color: var(--nav-discord);
+    background: rgba(88, 101, 242, 0.18);
+    border-color: rgba(88, 101, 242, 0.65);
+}
+
+/* Theme button and mobile burger */
+
+:global(html[data-theme="light"]) .navbar .themeButton,
+:global(html[data-theme="light"]) .navbar .burgerButton {
+    color: var(--nav-text);
+    background: transparent;
+    border-color: var(--nav-border);
+}
+
+/* Preserve transparent theme button in Dark Mode */
 
 @media (min-width: 821px) {
-
-  /* Active navigation link - same visual style as Dark Mode */
-  :global(html[data-theme="light"]) .navbar .desktopNav .activeLink,
-  :global(html[data-theme="light"]) .navbar .desktopNav .activeLink:hover {
-    background: rgba(37, 99, 235, 0.13) !important;
-    border: 1px solid rgba(37, 99, 235, 0.42) !important;
-    box-shadow: inset 0 0 15px rgba(37, 99, 235, 0.05) !important;
-  }
-
-  /* Discord - restore its outlined appearance */
-  :global(html[data-theme="light"]) .navbar .navActions .discordButton {
-    background: rgba(88, 101, 242, 0.10) !important;
-    border: 1px solid rgba(88, 101, 242, 0.48) !important;
-    box-shadow: none !important;
-  }
-
-  :global(html[data-theme="light"]) .navbar .navActions .discordButton:hover {
-    background: rgba(88, 101, 242, 0.18) !important;
-    border-color: rgba(88, 101, 242, 0.75) !important;
-  }
-
-  /* Sun / Moon - remove black background completely */
-  :global(html[data-theme="light"]) .navbar .navActions .themeButton,
-  :global(html[data-theme="light"]) .navbar .navActions .themeButton:hover {
-    background: transparent !important;
-    background-color: transparent !important;
-    border-color: rgba(148, 163, 184, 0.4) !important;
-    box-shadow: none !important;
-  }
-
+    .navbar .navActions .themeButton {
+        background: transparent;
+        box-shadow: none;
+    }
 }
-
-@media (min-width: 821px) {
-  .navbar .navActions .themeButton,
-  .navbar .navActions .themeButton:hover {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-  }
-}
-

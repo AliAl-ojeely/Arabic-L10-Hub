@@ -36,6 +36,35 @@ function prepareImage(src) {
 }
 
 export default function CommunityCinematic({ sites = [] }) {
+  const [isPaused, setIsPaused] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  // Reset slide state only when the displayed site data changes.
+  // Keep the user's pause preference independent of the slide collection.
+  const sitesKey = JSON.stringify(
+    sites.map((site) => [
+      site.id,
+      site.name,
+      site.description,
+      site.image,
+      site.link,
+    ]),
+  );
+
+  return (
+    <CommunityCinematicSlides
+      key={sitesKey}
+      sites={sites}
+      isPaused={isPaused}
+      setIsPaused={setIsPaused}
+    />
+  );
+}
+
+function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
   const sectionRef = useRef(null);
   const activeRef = useRef(0);
   const requestedRef = useRef(0);
@@ -45,14 +74,11 @@ export default function CommunityCinematic({ sites = [] }) {
   const [outgoingIndex, setOutgoingIndex] = useState(null);
   const [pendingIndex, setPendingIndex] = useState(null);
   const [imageFailed, setImageFailed] = useState(false);
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const [isPageVisible, setIsPageVisible] = useState(
     () => typeof document === "undefined" || !document.hidden,
-  );
-  const [isPaused, setIsPaused] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
   const count = sites.length;
@@ -68,16 +94,6 @@ export default function CommunityCinematic({ sites = [] }) {
     pendingIndex === null;
 
   useEffect(() => {
-    requestIdRef.current += 1;
-    activeRef.current = 0;
-    requestedRef.current = 0;
-    setActiveIndex(0);
-    setOutgoingIndex(null);
-    setPendingIndex(null);
-    setImageFailed(false);
-  }, [sites]);
-
-  useEffect(() => {
     const update = () => setIsPageVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
@@ -87,7 +103,6 @@ export default function CommunityCinematic({ sites = [] }) {
     const element = sectionRef.current;
     if (!element) return undefined;
     if (typeof IntersectionObserver === "undefined") {
-      setIsInView(true);
       return undefined;
     }
     const observer = new IntersectionObserver(

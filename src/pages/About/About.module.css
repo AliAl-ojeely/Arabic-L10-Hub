@@ -30,6 +30,20 @@
     pointer-events: none;
 }
 
+.heroSection::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(3rem, 8vw, 6rem);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--bg-color)
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
 .heroGlowOne, .heroGlowTwo {
     position: absolute;
     border-radius: 50%;
@@ -271,9 +285,7 @@
 }
 
 .storySection {
-    border-top: 1px solid rgba(255, 255, 255, 0.025);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.025);
-    background: linear-gradient( 180deg, rgba(255, 255, 255, 0.01), transparent );
+    background: var(--bg-color);
 }
 
 .sectionHeader {
@@ -386,7 +398,6 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1rem;
     padding: 1.4rem 1.5rem;
-    border-bottom: 1px solid var(--surface-color-light);
 }
 
 .visionItem:last-child {
@@ -723,13 +734,6 @@
     background: #f0f4fa;
 }
 
-:global(html[data-theme="light"]) .storySection {
-    border-color: #e0e6f0;
-    background: linear-gradient(180deg, #f2f6fc, #f7f9fd);
-}
-
-/* AL10_LIGHT_THEME_END */
-
 /* Royal crown in the author profile */
 
 .royalIconScene {
@@ -1019,4 +1023,12 @@
     .royalShine::before {
         display: none;
     }
+}
+
+.heroSection {
+    border-bottom: none !important;
+}
+
+.heroSection + section {
+    border-top: none !important;
 }

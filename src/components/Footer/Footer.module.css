@@ -1,6 +1,6 @@
 /* ============================================================
    ARABIC L10 HUB
-   CINEMATIC FOOTER — FULL VERSION
+   CINEMATIC FOOTER — DARK & LIGHT THEMES
    ============================================================ */
 
 .footer {
@@ -19,13 +19,7 @@
   overflow: hidden;
   background: var(--footer-bg);
   color: var(--footer-text);
-  border-top: 1px solid var(--footer-line);
-}
-
-:global(html[data-theme="light"]) .footer {
-  background: var(--footer-bg);
-  color: var(--footer-text);
-  border-top-color: var(--footer-line);
+  border-top: none;
 }
 
 /* ============================================================
@@ -33,17 +27,7 @@
    ============================================================ */
 
 .accentLine {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(
-    to left,
-    var(--footer-gold) 0,
-    var(--footer-gold) 130px,
-    rgba(255, 255, 255, 0.075) 130px,
-    rgba(255, 255, 255, 0.075) 100%
-  );
+  display: none;
 }
 
 /* ============================================================
@@ -85,6 +69,19 @@
   backface-visibility: hidden;
   will-change: transform;
   pointer-events: none;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    transparent 100%
+  );
 }
 
 .waveArtwork {
@@ -96,7 +93,7 @@
 /* Gold Wave */
 .waveGold {
   top: 2px;
-  color: rgba(214, 173, 117, 0.21);
+  color: rgba(214, 161, 85, 0.42);
   opacity: 0.95;
   animation: waveGoldDrift 34s linear infinite;
 }
@@ -104,16 +101,16 @@
 /* Blue Wave */
 .waveBlue {
   top: 58px;
-  color: rgba(37, 99, 235, 0.12);
-  opacity: 0.7;
+  color: rgba(37, 99, 235, 0.26);
+  opacity: 0.85;
   filter: blur(7px);
   animation: waveBlueDrift 44s linear infinite;
 }
 
-/* New Dark Wave */
+/* Dark Wave */
 .waveDark {
   top: 98px;
-  color: rgba(6, 6, 6, 0.98);
+  color: rgba(23, 30, 43, 0.90);
   opacity: 1;
   filter: blur(1px);
   animation: waveDarkDrift 52s linear infinite;
@@ -439,15 +436,6 @@
    ============================================================ */
 
 @media (max-width: 1050px) {
-  .footer,
-  :global(html[data-theme="light"]) .footer {
-    border-top: 0 !important;
-  }
-
-  .accentLine {
-    display: none !important;
-  }
-
   .waveTrack {
     height: 235px;
   }
@@ -506,14 +494,11 @@
 
   .waveBlue {
     top: 48px;
-    color: rgba(37, 99, 235, 0.11);
-    opacity: 0.66;
     filter: blur(5px);
   }
 
   .waveDark {
     top: 86px;
-    color: rgba(6, 6, 6, 0.99);
   }
 
   .footerContent {
@@ -636,4 +621,61 @@
   .exploreLink:hover {
     transform: none;
   }
+}
+
+/* ============================================================
+   LIGHT THEME — CINEMATIC FOOTER
+   ============================================================ */
+
+:global(html[data-theme="light"]) .footer {
+  --footer-bg: #eef2f8;
+  --footer-text: #18243a;
+  --footer-muted: #49596f;
+  --footer-line: rgba(24, 36, 58, 0.14);
+  --footer-gold: #916020;
+  --footer-link: #1d4ed8;
+
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+/* The gold and blue waves use the shared colors and opacity. */
+:global(html[data-theme="light"]) .waveDark {
+  color: rgba(207, 220, 239, 0.90);
+}
+
+/* Explore link */
+
+:global(html[data-theme="light"]) .exploreLink:hover {
+  color: #70450f;
+}
+
+/* Social media buttons */
+
+:global(html[data-theme="light"]) .linkItem {
+  background: rgba(255, 255, 255, 0.65);
+  color: #334155;
+  border-color: rgba(24, 36, 58, 0.14);
+}
+
+:global(html[data-theme="light"]) .linkItem:hover {
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.45);
+  background: rgba(37, 99, 235, 0.07);
+  box-shadow: 0 8px 22px rgba(24, 36, 58, 0.09);
+}
+
+/* Copyright */
+
+:global(html[data-theme="light"]) .bottomBar p {
+  color: #55647a;
+}
+
+/* Keyboard navigation */
+
+:global(html[data-theme="light"]) .logo:focus-visible,
+:global(html[data-theme="light"]) .exploreLink:focus-visible,
+:global(html[data-theme="light"]) .pageLinks a:focus-visible,
+:global(html[data-theme="light"]) .linkItem:focus-visible {
+  outline-color: #2563eb;
 }

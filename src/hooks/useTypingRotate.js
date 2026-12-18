@@ -42,6 +42,16 @@ export const useTypingRotate = (
   const [isDeleting, setIsDeleting] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
 
+  const [previousWordsKey, setPreviousWordsKey] = useState(wordsKey);
+
+  if (previousWordsKey !== wordsKey) {
+    setPreviousWordsKey(wordsKey);
+    setWordIndex(0);
+    setCharacterIndex(0);
+    setIsDeleting(false);
+    setHasStarted(false);
+  }
+
   const currentWord =
     stableWords.length > 0 ? stableWords[wordIndex % stableWords.length] : "";
 
@@ -54,13 +64,6 @@ export const useTypingRotate = (
     () => characters.slice(0, characterIndex).join(""),
     [characters, characterIndex],
   );
-
-  useEffect(() => {
-    setWordIndex(0);
-    setCharacterIndex(0);
-    setIsDeleting(false);
-    setHasStarted(false);
-  }, [wordsKey]);
 
   useEffect(() => {
     if (stableWords.length === 0) {

@@ -9,6 +9,7 @@ export default class Translation {
     appVersion = "غير محدد",
     installationSteps = [],
     coverImage,
+    backgroundImage = null,
     screenshots = [],
     technologies = [],
     downloadFile = "patch.zip",
@@ -40,6 +41,10 @@ export default class Translation {
     const basePath = `${baseUrl}games/${folderName}`;
 
     this.coverImage = `${basePath}/${coverImage}`;
+
+    this.backgroundImage = backgroundImage
+      ? `${baseUrl}background/${encodeURIComponent(backgroundImage)}`
+      : null;
 
     this.screenshots = screenshots.map((img) => `${basePath}/${img}`);
 

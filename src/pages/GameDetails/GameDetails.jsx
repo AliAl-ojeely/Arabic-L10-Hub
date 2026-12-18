@@ -271,11 +271,18 @@ const GameDetails = () => {
     coverImage,
   } = game;
 
+  const heroBackground = game.backgroundImage;
+
   return (
     <main className={styles.page} dir="rtl">
-      <section className={styles.heroSection}>
-        <div className={styles.heroGlow} />
-
+      <section
+        className={styles.heroSection}
+        style={{
+          "--hero-image": heroBackground
+            ? `url(${JSON.stringify(heroBackground)})`
+            : "none",
+        }}
+      >
         <div className={styles.heroInner}>
           <div className={styles.topNavigation}>
             <Link to="/translations" className={styles.backLink}>
@@ -332,7 +339,9 @@ const GameDetails = () => {
               </div>
 
               <div className={styles.titleRow}>
-                <h1 className={styles.gameTitle}><bdi dir="ltr">{title}</bdi></h1>
+                <h1 className={styles.gameTitle}>
+                  <bdi dir="ltr">{title}</bdi>
+                </h1>
 
                 {releaseYear && (
                   <span className={styles.releaseYear}>{releaseYear}</span>
@@ -571,7 +580,9 @@ const GameDetails = () => {
 
                 <h2>صور من اللعبة بعد التعريب</h2>
 
-                <p>اضغط على أي صورة لعرضها بالحجم الكامل، ثم تنقّل بين الصور.</p>
+                <p>
+                  اضغط على أي صورة لعرضها بالحجم الكامل، ثم تنقّل بين الصور.
+                </p>
               </div>
 
               <div className={styles.galleryCount}>
@@ -637,7 +648,9 @@ const GameDetails = () => {
               onClick={(event) => event.stopPropagation()}
             >
               <div className={styles.modalTitle}>
-                <strong><bdi dir="ltr">{title}</bdi></strong>
+                <strong>
+                  <bdi dir="ltr">{title}</bdi>
+                </strong>
 
                 <span>
                   {currentIndex + 1} من {screenshots.length}

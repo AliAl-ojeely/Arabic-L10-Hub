@@ -1996,6 +1996,7 @@ export const fetchTranslationsData = async () => {
         "لا يُضمن التوافق مع إصدارات اللعبة الأخرى أو التعديلات الخارجية، ولم يُختبر التعريب على Linux أو Steam Deck.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "the-great-ace-attorney-chronicles.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -2281,6 +2282,7 @@ export const fetchTranslationsData = async () => {
         "لم يُختبر التعريب على Linux أو Steam Deck، ولا يُضمن توافقه مع إصدارات اللعبة الأخرى.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "desperados-iii.webp",
       screenshots: [
         "1.webp",
         "2.webp",

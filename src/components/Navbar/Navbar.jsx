@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
 
@@ -29,21 +29,31 @@ const ThemeToggle = ({ theme, onClick, className }) => {
 };
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+
+  const [isOverHero, setIsOverHero] = useState(
+    () => window.scrollY + 74 < window.innerHeight,
+  );
+
   const [isOpen, setIsOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const burgerRef = useRef(null);
-  const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme === "light" ? "light" : "dark"
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
   );
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next === "light" ? "light" : "";
-    try { localStorage.setItem("arabic-l10-theme", next); } catch { /* Storage may be disabled. */ }
+    document.documentElement.style.colorScheme =
+      next === "light" ? "light" : "";
+    try {
+      localStorage.setItem("arabic-l10-theme", next);
+    } catch {
+      /* Storage may be disabled. */
+    }
     setTheme(next);
   };
-
 
   const closeMenu = () => {
     setIsOpen(false);
@@ -99,6 +109,10 @@ const Navbar = () => {
     const updateNavbarFade = () => {
       frameId = null;
 
+      const navbarHeight = window.innerWidth <= 820 ? 68 : 74;
+
+      setIsOverHero(window.scrollY + navbarHeight < window.innerHeight);
+
       if (window.innerWidth <= 820 || isOpen) {
         setScrollProgress(0);
         return;
@@ -124,9 +138,12 @@ const Navbar = () => {
       frameId = window.requestAnimationFrame(updateNavbarFade);
     };
 
-    updateNavbarFade();
+    requestFadeUpdate();
 
-    window.addEventListener("scroll", requestFadeUpdate, { passive: true });
+    window.addEventListener("scroll", requestFadeUpdate, {
+      passive: true,
+    });
+
     window.addEventListener("resize", requestFadeUpdate);
 
     return () => {
@@ -137,11 +154,13 @@ const Navbar = () => {
       window.removeEventListener("scroll", requestFadeUpdate);
       window.removeEventListener("resize", requestFadeUpdate);
     };
-  }, [isOpen]);
+  }, [isOpen, pathname]);
 
   const navbarOpacity = isOpen ? 1 : 1 - scrollProgress;
   const navbarShift = isOpen ? 0 : -18 * scrollProgress;
   const navbarHidden = !isOpen && scrollProgress >= 0.995;
+
+  const navbarSurface = pathname === "/" && isOverHero ? "cinematic" : "light";
 
   const getNavLinkClass = ({ isActive }) =>
     isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink;
@@ -150,6 +169,7 @@ const Navbar = () => {
     <>
       <header
         className={styles.navbar}
+        data-nav-surface={navbarSurface}
         style={{
           opacity: navbarOpacity,
           transform: `translate3d(0, ${navbarShift}px, 0)`,
@@ -208,7 +228,11 @@ const Navbar = () => {
           </nav>
 
           <div className={styles.navActions}>
-            <ThemeToggle theme={theme} onClick={toggleTheme} className={`${styles.themeButton} ${styles.desktopThemeButton}`} />
+            <ThemeToggle
+              theme={theme}
+              onClick={toggleTheme}
+              className={`${styles.themeButton} ${styles.desktopThemeButton}`}
+            />
             <a
               href="https://discord.gg/THPYXggyz"
               target="_blank"
@@ -273,7 +297,11 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <ThemeToggle theme={theme} onClick={toggleTheme} className={`${styles.themeButton} ${styles.mobileThemeButton}`} />
+          <ThemeToggle
+            theme={theme}
+            onClick={toggleTheme}
+            className={`${styles.themeButton} ${styles.mobileThemeButton}`}
+          />
           <button
             type="button"
             className={styles.closeButton}

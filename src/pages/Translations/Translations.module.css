@@ -17,7 +17,6 @@
     width: 100%;
     overflow: hidden;
     padding: clamp(5rem, 9vw, 8rem) 2rem clamp(3rem, 6vw, 4.5rem);
-    border-bottom: 1px solid var(--surface-color-light);
     background:
         radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.12), transparent 32%),
         radial-gradient(circle at 85% 80%, rgba(0, 242, 254, 0.05), transparent 28%),
@@ -35,6 +34,20 @@
     background-size: 65px 65px;
     mask-image: linear-gradient(to bottom, #000, transparent);
     pointer-events: none;
+}
+
+.heroSection::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(3rem, 8vw, 6rem);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--bg-color)
+    );
+    pointer-events: none;
+    z-index: 0;
 }
 
 .heroGlow {

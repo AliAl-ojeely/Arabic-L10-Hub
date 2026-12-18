@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./TrailerPlayer.module.css";
 
 const VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
@@ -26,7 +26,6 @@ function getYoutubeVideoId(value) {
         "www.youtube.com",
         "m.youtube.com",
         "www.youtube-nocookie.com",
-        "youtube-nocookie.com",
       ].includes(host)
     ) {
       const parts = url.pathname.split("/").filter(Boolean);
@@ -45,26 +44,25 @@ function getYoutubeVideoId(value) {
 }
 
 export default function TrailerPlayer({ title, url }) {
-  const [isPlaying, setIsPlaying] = useState(false);
   const videoId = getYoutubeVideoId(url);
-  
-  
-const fallbackThumbnail = (img) => {
-  if (img.src.includes("/maxresdefault.jpg")) {
-    img.src = `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;
-  } else if (img.src.includes("/sddefault.jpg")) {
-    img.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-  }
-};
-
-
-  useEffect(() => {
-    setIsPlaying(false);
-  }, [videoId]);
 
   if (!videoId) {
     return null;
   }
+
+  return <TrailerVideo key={videoId} title={title} videoId={videoId} />;
+}
+
+function TrailerVideo({ title, videoId }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const fallbackThumbnail = (img) => {
+    if (img.src.includes("/maxresdefault.jpg")) {
+      img.src = `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;
+    } else if (img.src.includes("/sddefault.jpg")) {
+      img.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    }
+  };
 
   const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const embedUrl =
