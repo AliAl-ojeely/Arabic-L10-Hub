@@ -1,3 +1,4 @@
+import { slugify } from "../../seo/routes.js";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
@@ -8,7 +9,7 @@ import TrailerPlayer from "../../components/TrailerPlayer/TrailerPlayer";
 const MIN_SWIPE_DISTANCE = 50;
 
 const GameDetails = () => {
-  const { folderName } = useParams();
+  const { slug } = useParams();
 
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +33,7 @@ const GameDetails = () => {
         const allGames = await fetchTranslationsData();
 
         const foundGame = allGames.find(
-          (item) => item.folderName === folderName,
+          (item) => slugify(item.folderName) === slug,
         );
 
         if (!cancelled) {
@@ -56,7 +57,7 @@ const GameDetails = () => {
     return () => {
       cancelled = true;
     };
-  }, [folderName]);
+  }, [slug]);
 
   const screenshots = game?.screenshots ?? [];
 
@@ -250,7 +251,7 @@ const GameDetails = () => {
 
           <p>لم نتمكن من العثور على صفحة التعريب المطلوبة.</p>
 
-          <Link to="/translations" className={styles.retryButton}>
+          <Link to="/translations/" className={styles.retryButton}>
             العودة إلى التعريبات
           </Link>
         </div>
@@ -285,7 +286,7 @@ const GameDetails = () => {
       >
         <div className={styles.heroInner}>
           <div className={styles.topNavigation}>
-            <Link to="/translations" className={styles.backLink}>
+            <Link to="/translations/" className={styles.backLink}>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

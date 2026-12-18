@@ -1,3 +1,4 @@
+import { gamePath } from "../../seo/routes.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchTranslationsData } from "../../services/dataLoader";
@@ -234,7 +235,7 @@ const Home = () => {
             <div className={styles.gamesGrid}>
               {latestGames.map((game, index) => (
                 <Link
-                  to={`/translations/${game.folderName}`}
+                  to={gamePath(game.folderName)}
                   key={game.folderName}
                   className={styles.gameCard}
                 >
@@ -266,7 +267,7 @@ const Home = () => {
           )}
 
           <div className={styles.centerAction}>
-            <Link to="/translations" className={styles.viewAllButton}>
+            <Link to="/translations/" className={styles.viewAllButton}>
               عرض جميع التعريبات
               {totalGamesCount > 0 && <span>{totalGamesCount}</span>}
             </Link>

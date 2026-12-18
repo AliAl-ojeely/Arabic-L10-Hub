@@ -1,8 +1,19 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './styles/main.css'
+import { navigationTarget } from './seo/routes.js'
+
+const base = import.meta.env.BASE_URL;
+const initialTarget = navigationTarget(window.location, base);
+if (initialTarget) window.history.replaceState(window.history.state, '', initialTarget);
+
+// Handle historical links pasted into an already open tab.
+window.addEventListener('hashchange', () => {
+    const target = navigationTarget(window.location, base);
+    if (target) window.location.replace(target);
+});
 
 // Set the saved theme BEFORE mounting React; dark is always the default.
 let initialTheme = "dark";
@@ -16,8 +27,8 @@ document.documentElement.style.colorScheme = initialTheme === "light" ? "light" 
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
-        <HashRouter>
+        <BrowserRouter basename={base}>
             <App />
-        </HashRouter>
+        </BrowserRouter>
     </React.StrictMode>,
 )

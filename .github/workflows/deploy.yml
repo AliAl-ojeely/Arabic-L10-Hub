@@ -44,6 +44,7 @@ jobs:
       - name: Verify build output
         run: |
           test -f dist/index.html
+          npm run verify:seo
           du -sh dist
 
       - name: Configure GitHub Pages
@@ -62,6 +63,8 @@ jobs:
           retention-days: 7
 
   deploy:
+    # Never publish a feature branch to the production GitHub Pages site.
+    if: github.ref == 'refs/heads/main'
     name: Deploy website
     needs: build
     runs-on: ubuntu-latest

@@ -1,3 +1,4 @@
+import { gamePath } from "../../seo/routes.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchTranslationsData } from "../../services/dataLoader";
@@ -222,7 +223,7 @@ const Translations = () => {
 
                 return (
                   <Link
-                    to={`/translations/${game.folderName}`}
+                    to={gamePath(game.folderName)}
                     key={game.folderName}
                     className={`${styles.gameCard} ${
                       game.isUnique ? styles.uniqueCard : ""

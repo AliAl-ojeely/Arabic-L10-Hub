@@ -93,7 +93,7 @@ const Footer = () => {
             موثوقة لكل لاعب يبحث عن تجربة عربية أفضل.
           </p>
 
-          <Link to="/translations" className={styles.exploreLink}>
+          <Link to="/translations/" className={styles.exploreLink}>
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -118,13 +118,13 @@ const Footer = () => {
               <Link to="/">الرئيسية</Link>
             </li>
             <li>
-              <Link to="/translations">التعريبات</Link>
+              <Link to="/translations/">التعريبات</Link>
             </li>
             <li>
-              <Link to="/about">عن المشروع</Link>
+              <Link to="/about/">عن المشروع</Link>
             </li>
             <li>
-              <Link to="/contact">تواصل معي</Link>
+              <Link to="/contact/">تواصل معي</Link>
             </li>
           </ul>
         </nav>

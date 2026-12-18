@@ -1,0 +1,50 @@
+name: SEO and dual-host validation
+on:
+  push:
+    branches: ['feature/seo-v1']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: SEO (${{ matrix.host }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: Cloudflare Pages
+            cf_pages: '1'
+            artifact: cloudflare-preview
+          - host: GitHub Pages
+            cf_pages: '0'
+            artifact: github-pages-preview
+    env:
+      CF_PAGES: ${{ matrix.cf_pages }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:seo
+      - run: npm run build
+      - run: npm run verify:seo
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      # These are inspection artifacts only, never production deployments.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-${{ matrix.artifact }}
+          path: test-results/
+          retention-days: 7

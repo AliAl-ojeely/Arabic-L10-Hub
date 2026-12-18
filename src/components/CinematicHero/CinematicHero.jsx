@@ -1,3 +1,4 @@
+import { gamePath } from "../../seo/routes.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./CinematicHero.module.css";
@@ -255,7 +256,7 @@ export default function CinematicHero({ games = [] }) {
           <div className={styles.content}>
             <h1>ألعابك… الآن بالعربية</h1>
             <p>تصفّح التعريبات العربية واكتشف لعبتك التالية.</p>
-            <Link to="/translations" className={styles.primaryButton}>
+            <Link to="/translations/" className={styles.primaryButton}>
               تصفّح مكتبة التعريبات
             </Link>
           </div>
@@ -310,12 +311,12 @@ export default function CinematicHero({ games = [] }) {
           </div>
           <div className={styles.actions}>
             <Link
-              to={`/translations/${active.folderName}`}
+              to={gamePath(active.folderName)}
               className={styles.primaryButton}
             >
               استعراض تعريب اللعبة <span aria-hidden="true">←</span>
             </Link>
-            <Link to="/translations" className={styles.secondaryButton}>
+            <Link to="/translations/" className={styles.secondaryButton}>
               جميع التعريبات
             </Link>
           </div>
@@ -323,7 +324,7 @@ export default function CinematicHero({ games = [] }) {
 
         {showPoster && (
           <Link
-            to={`/translations/${active.folderName}`}
+            to={gamePath(active.folderName)}
             className={styles.posterLink}
             aria-label={`الانتقال إلى تعريب ${active.title}`}
           >

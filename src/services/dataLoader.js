@@ -1,7 +1,7 @@
-import Translation from "../models/Translation";
+import Translation from "../models/Translation.js";
 
-export const fetchTranslationsData = async () => {
-  const data = [
+// Shared catalog for the browser and the static SEO build.
+export const rawTranslations = [
     {
       id: 1,
       folderName: "Partisans 1941",
@@ -1855,7 +1855,7 @@ export const fetchTranslationsData = async () => {
         "عند مواجهة مشكلة لغوية أو تقنية، أرسل صورة أو مقطعًا يوضّح المشكلة، واذكر إصدارَي اللعبة والتعريب والتعديلات الأخرى المثبّتة.",
       ],
       coverImage: "poster.webp",
-      backgroundImage: "battle-brothers-2.webp",
+      backgroundImage: "battle-brothers.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -2506,5 +2506,5 @@ export const fetchTranslationsData = async () => {
     },
   ];
 
-  return data.map((item) => new Translation(item));
-};
+export const fetchTranslationsData = async () =>
+  rawTranslations.map((item) => new Translation(item));

@@ -208,19 +208,19 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink to="/translations" className={getNavLinkClass}>
+                <NavLink to="/translations/" className={getNavLinkClass}>
                   التعريبات
                 </NavLink>
               </li>
 
               <li>
-                <NavLink to="/about" className={getNavLinkClass}>
+                <NavLink to="/about/" className={getNavLinkClass}>
                   عن المشروع
                 </NavLink>
               </li>
 
               <li>
-                <NavLink to="/contact" className={getNavLinkClass}>
+                <NavLink to="/contact/" className={getNavLinkClass}>
                   تواصل معي
                 </NavLink>
               </li>
@@ -356,7 +356,7 @@ const Navbar = () => {
 
               <li>
                 <NavLink
-                  to="/translations"
+                  to="/translations/"
                   className={getNavLinkClass}
                   onClick={closeMenu}
                 >
@@ -381,7 +381,7 @@ const Navbar = () => {
 
               <li>
                 <NavLink
-                  to="/about"
+                  to="/about/"
                   className={getNavLinkClass}
                   onClick={closeMenu}
                 >
@@ -407,7 +407,7 @@ const Navbar = () => {
 
               <li>
                 <NavLink
-                  to="/contact"
+                  to="/contact/"
                   className={getNavLinkClass}
                   onClick={closeMenu}
                 >
