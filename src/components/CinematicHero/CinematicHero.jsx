@@ -40,7 +40,10 @@ const BACKGROUNDS = {
   "Homura Hime": "homura-hime.webp",
   "Battle Brothers": "battle-brothers.webp",
   "The Great Ace Attorney Chronicles": "the-great-ace-attorney-chronicles.webp",
-  "Desperados III": "desperados-iii.webp"
+  "Desperados III": "desperados-iii.webp",
+  "Stella of The End": "stella-of-the-end.webp",
+  "The Relic First Guardian": "the-relic-first-guardian.webp",
+  "Cursed Mountain": "cursed-mountain.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.

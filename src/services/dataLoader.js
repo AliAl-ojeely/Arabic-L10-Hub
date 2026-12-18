@@ -19,6 +19,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بالتجربة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "partisans-1941.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -54,6 +55,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بمغامرتك في مملكة فارلوم باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "hollow-knight-silksong.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -118,6 +120,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بتجربة تقمّص الأدوار باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "gothic-1-remake.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الخطوط"],
       downloadFile: "Gothic 1 Remake-Arabic-Patch.7z",
@@ -142,6 +145,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بالمغامرة باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "spongebob-squarepants-titans-of-the-tide.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
       technologies: ["توطين النصوص", "تعديل الواجهة"],
       downloadFile: "SpongeBob SquarePants Titans of the Tide-Arabic-Patch.7z",
@@ -167,6 +171,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بتجربة الرعب باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "the-mound-omen-of-cthulhu.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الواجهة"],
       downloadFile: "The Mound Omen of Cthulhu-Arabic-Patch.7z",
@@ -191,6 +196,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بالتجربة باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "eriksholm-the-stolen-dream.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: ["توطين النصوص", "تعديل الخطوط"],
       downloadFile: "Eriksholm - The Stolen Dream-Arabic-Patch.7z",
@@ -215,6 +221,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بتجربة التحقيق باللغة العربية!",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "this-bed-we-made.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -248,6 +255,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع! (ملاحظة: لإلغاء التعريب والعودة إلى اللغة الأصلية، احذف هذه الملفات فقط من المجلد).",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "the-relic-first-guardian.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -278,6 +286,7 @@ export const fetchTranslationsData = async () => {
         "توجّه إلى مجلد تثبيت اللعبة الرئيسي، وضع ملفات التعريب في المجلد المخصص للتعديلات (Mods).",
         "شغّل اللعبة واستمتع باللعب باللغة العربية.",
       ],
+      backgroundImage: "beast-of-reincarnation.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -310,6 +319,7 @@ export const fetchTranslationsData = async () => {
         "انتقل إلى مجلد تثبيت اللعبة الرئيسي، ثم ألصق ملف التعريب في مجلد Paks على المسار التالي: ThisBedWeMade\\Content\\Paks",
         "شغّل اللعبة واستمتع باللعب باللغة العربية.",
       ],
+      backgroundImage: "lost-found-a-this-bed-we-made-story.webp",
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
       technologies: ["توطين النصوص", "تعريب القوائم"],
@@ -332,6 +342,7 @@ export const fetchTranslationsData = async () => {
         "انسخ ملفات التعريب الثلاثة إلى مجلد Paks داخل مسار اللعبة: Augusta\\Content\\Paks",
         "شغّل اللعبة واستمتع باللعب باللغة العربية.",
       ],
+      backgroundImage: "grounded-2.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -367,6 +378,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بتجربة Men of War باللغة العربية.",
         "لإزالة التعريب واستعادة الملفات الأصلية، افتح Original\\Game_Root وانسخ جميع محتوياته إلى مجلد اللعبة الرئيسي، ثم وافق على استبدال الملفات.",
       ],
+      backgroundImage: "men-of-war.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -410,6 +422,7 @@ export const fetchTranslationsData = async () => {
         "إذا لم يظهر التعريب مباشرة، أغلق اللعبة ثم شغّلها مرة أخرى.",
         "لا تحتاج إلى نسخ أي ملفات داخل مجلد تثبيت اللعبة الأصلي؛ فالمثبّت يضع التعديل تلقائيًا في %APPDATA%\\Jagged Alliance 3\\mods\\JA3 Arabic Lab.",
       ],
+      backgroundImage: "jagged-alliance-3.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -452,6 +465,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة واستمتع بالتجربة باللغة العربية.",
         "لإزالة التعريب، شغّل REMOVE_ARABIC.bat وأدخل مسار اللعبة نفسه للتحقق من النسخة الاحتياطية الأصلية واستعادتها.",
       ],
+      backgroundImage: "cursed-mountain.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -492,6 +506,7 @@ export const fetchTranslationsData = async () => {
         "اتبع تعليمات التثبيت الموجودة داخل حزمة التعريب.",
         "بعد اكتمال التثبيت، شغّل اللعبة واستمتع بالتجربة باللغة العربية.",
       ],
+      backgroundImage: "help-will-come-tomorrow.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -534,6 +549,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة، وإذا ظهر خيار اللغة، فاختر اللغة الإنجليزية؛ لأن التعريب يعتمد عليها.",
         "لإزالة التعريب، استخدم خيار Verify integrity of game files في Steam أو استعد الملفات الأصلية من نسخة احتياطية.",
       ],
+      backgroundImage: "kill-the-shadow.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -580,6 +596,7 @@ export const fetchTranslationsData = async () => {
         "اتبع تعليمات التثبيت المرفقة بحزمة التعريب، وانسخ الملفات إلى مجلد اللعبة عند الطلب.",
         "بعد اكتمال التثبيت، شغّل اللعبة واختر اللغة الإنجليزية لعرض النصوص العربية.",
       ],
+      backgroundImage: "stella-of-the-end.webp",
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: [
@@ -613,6 +630,7 @@ export const fetchTranslationsData = async () => {
         "عند ظهور رسالة الاستبدال في Windows، اختر Replace the files in the destination لاستبدال الملفات المطلوبة.",
         "بعد اكتمال النسخ، شغّل اللعبة من Steam بالطريقة المعتادة واختر اللغة الإنجليزية لعرض النصوص العربية.",
       ],
+      backgroundImage: "all-quiet-in-the-trenches.webp",
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: [
@@ -653,6 +671,7 @@ export const fetchTranslationsData = async () => {
         "فعّل Banished Arabic Translation، ثم اضغط OK.",
         "وافق على إعادة تحميل موارد اللعبة إذا طلبت اللعبة ذلك، وسيعمل التعريب بعدها.",
       ],
+      backgroundImage: "banished.webp",
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp"],
       technologies: [
@@ -693,6 +712,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة وابدأ اللعب.",
         "ستظهر النصوص العربية داخل الحوارات والقضايا والقوائم المدعومة.",
       ],
+      backgroundImage: "phoenix-wright-ace-attorney-trilogy.webp",
       coverImage: "poster.webp",
       screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
       technologies: [
@@ -735,6 +755,7 @@ export const fetchTranslationsData = async () => {
         "شغّل اللعبة وابدأ اللعب.",
         "ستظهر النصوص العربية داخل القوائم والحوارات والعناصر المدعومة.",
       ],
+      backgroundImage: "have-a-nice-death.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -789,6 +810,7 @@ export const fetchTranslationsData = async () => {
         "تأكد من نسخ الملف sharedassets0.assets.resS مع sharedassets0.assets؛ فكلا الملفين ضروري لعمل التعريب بصورة سليمة.",
         "شغّل اللعبة وابدأ اللعب باللغة العربية.",
       ],
+      backgroundImage: "laika-aged-through-blood.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -848,6 +870,7 @@ export const fetchTranslationsData = async () => {
         "عند إنشاء الشخصية، استخدم لوحة المفاتيح الإنجليزية ENG لكتابة اسم الشخصية؛ إذ إن إدخال الاسم بالعربية غير مدعوم في هذا الحقل.",
         "شغّل اللعبة بالطريقة المعتادة وابدأ اللعب باللغة العربية.",
       ],
+      backgroundImage: "enderal-forgotten-stories.webp",
       coverImage: "poster.webp",
       screenshots: [
         "1.webp",
@@ -925,6 +948,7 @@ export const fetchTranslationsData = async () => {
         "لإزالة التعريب، أغلق اللعبة ثم احذف re_chunk_000.pak.patch_000.pak وأعد ملف النسخة الاحتياطية السابق إن وُجد.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "ghost-trick-phantom-detective.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1016,6 +1040,7 @@ export const fetchTranslationsData = async () => {
         "إذا كانت ملفات اللعبة معدّلة مسبقًا أو غير متوافقة، فلن يسمح المثبّت بتطبيق التعريب عليها بصورة غير آمنة.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "danganronpa-trigger-happy-havoc.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1142,6 +1167,7 @@ export const fetchTranslationsData = async () => {
         "احتفظ بالنسخة الاحتياطية وملفات تعليمات التثبيت والإزالة للرجوع إليها عند الحاجة.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "chrono-ark.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1247,6 +1273,7 @@ export const fetchTranslationsData = async () => {
         "لا تحذف مجلدات اللعبة بالكامل أو ملفات الحفظ، واحتفظ بتعليمات التثبيت والاستعادة للرجوع إليها.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "the-necromancers-tale.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1356,6 +1383,7 @@ export const fetchTranslationsData = async () => {
         "اتبع تعليمات الاسترداد المرفقة إذا انقطعت المعاملة. لا تحذف ملفات الحفظ أو تستعد DR2_us.exe وحده مع إبقاء موارد الألغاز العربية.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "danganronpa-2-goodbye-despair.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1490,6 +1518,7 @@ export const fetchTranslationsData = async () => {
         "التوافق مرهون بمطابقة بصمات الملفات المدعومة. ولا يزال تشغيل اللعبة عبر Proton أو Wine أو Steam Deck أو Winlator بحاجة إلى تحقق فعلي.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "ace-attorney-investigations-collection.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1645,6 +1674,7 @@ export const fetchTranslationsData = async () => {
         "لا يزال دعم Linux وSteam Deck وProton وWine تجريبيًا، ولم تكتمل اختبارات التشغيل الفعلية على هذه البيئات.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "homura-hime.webp",
       screenshots: [
         "1.webp",
         "2.webp",
@@ -1812,6 +1842,7 @@ export const fetchTranslationsData = async () => {
         "عند مواجهة مشكلة لغوية أو تقنية، أرسل صورة أو مقطعًا يوضّح المشكلة، واذكر إصدارَي اللعبة والتعريب والتعديلات الأخرى المثبّتة.",
       ],
       coverImage: "poster.webp",
+      backgroundImage: "battle-brothers-2.webp",
       screenshots: [
         "1.webp",
         "2.webp",
