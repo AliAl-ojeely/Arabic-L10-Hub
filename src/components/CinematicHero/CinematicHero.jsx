@@ -45,6 +45,8 @@ const BACKGROUNDS = {
   "Stella of The End": "stella-of-the-end.webp",
   "The Relic First Guardian": "the-relic-first-guardian.webp",
   "Cursed Mountain": "cursed-mountain.webp",
+  "Guacamelee Super Turbo Championship Edition":
+    "guacamelee-super-turbo-championship-edition.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.
