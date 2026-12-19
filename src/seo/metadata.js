@@ -4,10 +4,10 @@ const HOME_DESCRIPTION = 'منصة عربية مستقلة لحفظ تعريبا
 const LOGO = `${SITE_ORIGIN}/brand/arabic-l10-logo.webp`;
 const siteId = `${SITE_ORIGIN}/#website`;
 const pages = {
-  '/': { title: `${SITE_NAME} | منصة تعريب الألعاب`, description: HOME_DESCRIPTION, heading: 'ألعابك… الآن بالعربية', type: 'WebPage' },
-  '/translations/': { title: `مكتبة تعريبات الألعاب | ${SITE_NAME}`, description: 'استعرض جميع تعريبات الألعاب المتاحة وابحث عن لعبتك للوصول إلى ملفات التعريب وتفاصيله وطريقة تثبيته.', heading: 'مكتبة التعريبات', type: 'CollectionPage' },
-  '/about/': { title: `عن المشروع | ${SITE_NAME}`, description: 'تعرّف على قصة مشروع Arabic L10 Hub ورؤيته وأهدافه، ومنهج علي العجيلي في تعريب الألعاب وحفظ مشاريع المجتمع العربي.', heading: 'عن المشروع', type: 'AboutPage' },
-  '/contact/': { title: `تواصل معي | ${SITE_NAME}`, description: 'للاستفسارات والدعم الفني والإبلاغ عن المشكلات واقتراح التعريبات أو متابعة أحدث مشاريع Arabic L10 Hub.', heading: 'تواصل معي', type: 'ContactPage' },
+  '/': { title: `${SITE_NAME} | تعريب الألعاب`, description: HOME_DESCRIPTION, heading: 'ألعابك… الآن بالعربية', type: 'WebPage' },
+  '/translations/': { title: `مكتبة تعريب الألعاب`, description: 'استعرض جميع تعريبات الألعاب المتاحة وابحث عن لعبتك للوصول إلى ملفات التعريب وتفاصيله وطريقة تثبيته.', heading: 'مكتبة التعريبات', type: 'CollectionPage' },
+  '/about/': { title: `عن المشروع`, description: 'تعرّف على قصة مشروع Arabic L10 Hub ورؤيته وأهدافه، ومنهج علي العجيلي في تعريب الألعاب وحفظ مشاريع المجتمع العربي.', heading: 'عن المشروع', type: 'AboutPage' },
+  '/contact/': { title: `تواصل معي`, description: 'للاستفسارات والدعم الفني والإبلاغ عن المشكلات واقتراح التعريبات أو متابعة أحدث مشاريع Arabic L10 Hub.', heading: 'تواصل معي', type: 'ContactPage' },
 };
 
 export const encodeAssetPath = (...segments) => segments.map(encodeURIComponent).join('/');
@@ -26,11 +26,11 @@ function websiteSchema() {
 
 export function pageMetadata(pathname) {
   const route = resolveRoute(pathname);
-  if (!route) return { title: `الصفحة غير موجودة | ${SITE_NAME}`, heading: 'الصفحة غير موجودة', description: 'لم نتمكن من العثور على الصفحة المطلوبة.', canonical: null, image: LOGO, robots: 'noindex, follow', schema: null };
+  if (!route) return { title: `الصفحة غير موجودة`, heading: 'الصفحة غير موجودة', description: 'لم نتمكن من العثور على الصفحة المطلوبة.', canonical: null, image: LOGO, robots: 'noindex, follow', schema: null };
   const { game, path } = route;
   const canonical = `${SITE_ORIGIN}${path}`;
   const staticPage = pages[path];
-  const title = game ? `تعريب ${game.title} باللغة العربية | ${SITE_NAME}` : staticPage.title;
+  const title = game ? `تعريب ${game.title}` : staticPage.title;
   const description = game ? shorten(`تعريب ${game.title} — ${game.description}`) : staticPage.description;
   const image = game?.backgroundImage
     ? `${SITE_ORIGIN}/background/${encodeAssetPath(game.backgroundImage)}`

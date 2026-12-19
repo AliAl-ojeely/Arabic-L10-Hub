@@ -15,10 +15,8 @@ function App() {
     const location = useLocation();
 
     const [isAppLoading, setIsAppLoading] = useState(() => {
-        // The prerendered document already contains useful content.
-        if (document.querySelector('[data-seo-static]')) return false;
         try { return !sessionStorage.getItem('hasVisitedThisSession'); }
-        catch { return false; }
+        catch { return true; }
     });
 
     // 1. التأثير الخاص بشاشة التحميل
@@ -27,7 +25,7 @@ function App() {
             const timer = setTimeout(() => {
                 setIsAppLoading(false);
                 try { sessionStorage.setItem('hasVisitedThisSession', 'true'); } catch { /* storage unavailable */ }
-            }, 2000);
+            }, 3000);
 
             return () => clearTimeout(timer);
         }
