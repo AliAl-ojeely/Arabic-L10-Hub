@@ -2699,7 +2699,7 @@ export const rawTranslations = [
     addedDate: "2026-12-19",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=KA_LayTuoRo",
-    nexusModsUrl: "",
+    nexusModsUrl: "https://www.nexusmods.com/guacameleesuperturbochampionshipedition/mods/4",
   },
 ];
 
