@@ -154,6 +154,7 @@ export const rawTranslations = [
     nexusModsUrl:
       "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",
     trailerUrl: "https://www.youtube.com/watch?v=MlUJyndva0k",
+    isUnique: true,
   },
   {
     id: 5,
@@ -454,6 +455,7 @@ export const rawTranslations = [
     addedDate: "2026-08-24",
     nexusModsUrl: "https://www.nexusmods.com/jaggedalliance3/mods/325",
     trailerUrl: "https://www.youtube.com/watch?v=rza9Oou-XP8",
+    isUnique: true,
   },
   {
     id: 14,
