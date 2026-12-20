@@ -47,6 +47,7 @@ const BACKGROUNDS = {
   "Cursed Mountain": "cursed-mountain.webp",
   "Guacamelee Super Turbo Championship Edition":
     "guacamelee-super-turbo-championship-edition.webp",
+  "Guacamelee 2": "guacamelee-2.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.
