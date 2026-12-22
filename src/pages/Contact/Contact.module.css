@@ -204,18 +204,7 @@
 
     text-align: center;
 }
-.cardEyebrow,
-.helpEyebrow {
-    display: block;
 
-    margin-bottom: 0.55rem;
-
-    color:
-        var(--accent-color);
-
-    font-size: 0.7rem;
-    font-weight: 800;
-}
 
 .sectionHeader h2 {
     margin:

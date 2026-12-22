@@ -539,39 +539,6 @@
     backdrop-filter: blur(10px);
 }
 
-.openIcon {
-    position: absolute;
-    left: 0.9rem;
-    bottom: 0.9rem;
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50%;
-    background: rgba(6, 6, 10, 0.62);
-    color: white;
-    opacity: 0;
-    transform: translateY(8px);
-    backdrop-filter: blur(10px);
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        background-color 0.3s ease;
-}
-
-.openIcon svg {
-    width: 17px;
-    height: 17px;
-}
-
-.gameCard:hover .openIcon {
-    opacity: 1;
-    transform: translateY(0);
-    background: var(--accent-color);
-}
-
 .gameInfo {
     flex: 1;
     min-width: 0;
@@ -890,7 +857,6 @@
 @media (prefers-reduced-motion: reduce) {
     .posterImage,
     .gameCard,
-    .openIcon,
     .clearButton,
     .stateButton {
         transition: none;

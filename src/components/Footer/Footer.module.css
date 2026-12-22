@@ -233,32 +233,6 @@
   text-wrap: pretty;
 }
 
-.exploreLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  margin-top: 1.15rem;
-  color: var(--footer-gold);
-  font-size: 0.93rem;
-  font-weight: 700;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: color 180ms ease, gap 180ms ease, transform 180ms ease;
-}
-
-.exploreLink svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.exploreLink:hover {
-  color: #f4d5a8;
-  gap: 0.9rem;
-  transform: translateX(-2px);
-}
-
 /* ============================================================
    COLUMNS
    ============================================================ */
@@ -423,7 +397,6 @@
    ============================================================ */
 
 .logo:focus-visible,
-.exploreLink:focus-visible,
 .pageLinks a:focus-visible,
 .linkItem:focus-visible {
   outline: 2px solid #93b9ff;
@@ -609,7 +582,6 @@
   }
 
   .logo,
-  .exploreLink,
   .pageLinks a,
   .linkItem {
     transition: none;
@@ -617,8 +589,7 @@
 
   .logo:hover,
   .pageLinks a:hover,
-  .linkItem:hover,
-  .exploreLink:hover {
+  .linkItem:hover{
     transform: none;
   }
 }
@@ -644,11 +615,6 @@
   color: rgba(207, 220, 239, 0.90);
 }
 
-/* Explore link */
-
-:global(html[data-theme="light"]) .exploreLink:hover {
-  color: #70450f;
-}
 
 /* Social media buttons */
 
@@ -674,7 +640,6 @@
 /* Keyboard navigation */
 
 :global(html[data-theme="light"]) .logo:focus-visible,
-:global(html[data-theme="light"]) .exploreLink:focus-visible,
 :global(html[data-theme="light"]) .pageLinks a:focus-visible,
 :global(html[data-theme="light"]) .linkItem:focus-visible {
   outline-color: #2563eb;

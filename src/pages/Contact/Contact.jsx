@@ -46,8 +46,6 @@ const Contact = () => {
               </div>
 
               <div className={styles.cardContent}>
-                <span className={styles.cardEyebrow}>تواصل مباشر</span>
-
                 <h2>خادم Discord</h2>
 
                 <p>
@@ -142,8 +140,6 @@ const Contact = () => {
               </div>
 
               <div className={styles.cardContent}>
-                <span className={styles.cardEyebrow}>تواصل رسمي</span>
-
                 <h2>البريد الإلكتروني</h2>
 
                 <p>
@@ -242,8 +238,6 @@ const Contact = () => {
             </div>
 
             <div>
-              <span className={styles.helpEyebrow}>قبل التواصل</span>
-
               <h3>عند الإبلاغ عن مشكلة في أحد التعريبات</h3>
 
               <p>

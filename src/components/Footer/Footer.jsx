@@ -92,22 +92,6 @@ const Footer = () => {
             منصة عربية مستقلة لحفظ تعريبات الألعاب وتعديلاتها ونشرها، وتوفير مساحة
             موثوقة لكل لاعب يبحث عن تجربة عربية أفضل.
           </p>
-
-          <Link to="/translations/" className={styles.exploreLink}>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5" />
-              <path d="m12 19-7-7 7-7" />
-            </svg>
-            استكشف مكتبة التعريبات
-          </Link>
         </div>
 
         <nav className={styles.quickLinksSection} aria-label="روابط الموقع">

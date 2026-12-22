@@ -334,10 +334,6 @@ const GameDetails = () => {
             </div>
 
             <div className={styles.heroContent}>
-              <div className={styles.heroEyebrow}>
-                <span className={styles.statusDot} />
-                متاح للتحميل
-              </div>
 
               <div className={styles.titleRow}>
                 <h1 className={styles.gameTitle}>
