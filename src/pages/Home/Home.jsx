@@ -269,7 +269,6 @@ const Home = () => {
           <div className={styles.centerAction}>
             <Link to="/translations/" className={styles.viewAllButton}>
               عرض جميع التعريبات
-              {totalGamesCount > 0 && <span>{totalGamesCount}</span>}
             </Link>
           </div>
         </div>
