@@ -48,6 +48,8 @@ const BACKGROUNDS = {
   "Guacamelee Super Turbo Championship Edition":
     "guacamelee-super-turbo-championship-edition.webp",
   "Guacamelee 2": "guacamelee-2.webp",
+  "Shadowrun Dragonfall - Director's Cut":
+    "shadowrun-dragonfall-director's-cut.webp",
 };
 
 // Always render native-resolution WebP. Portrait uses a native crop, never an upscaled copy.
