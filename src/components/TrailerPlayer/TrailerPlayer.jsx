@@ -3,6 +3,8 @@ import styles from "./TrailerPlayer.module.css";
 
 const VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
 
+
+// يستخرج معرّف الفيديو من الرابط
 function getYoutubeVideoId(value) {
   if (typeof value !== "string" || !value.trim()) {
     return null;
@@ -21,12 +23,7 @@ function getYoutubeVideoId(value) {
     if (host === "youtu.be" || host === "www.youtu.be") {
       id = url.pathname.split("/")[1];
     } else if (
-      [
-        "youtube.com",
-        "www.youtube.com",
-        "m.youtube.com",
-        "www.youtube-nocookie.com",
-      ].includes(host)
+      ["youtube.com", "www.youtube.com", "m.youtube.com", "www.youtube-nocookie.com"].includes(host)
     ) {
       const parts = url.pathname.split("/").filter(Boolean);
 
@@ -43,6 +40,8 @@ function getYoutubeVideoId(value) {
   }
 }
 
+
+// يتحقق من رابط المقطع الدعائي
 export default function TrailerPlayer({ title, url }) {
   const videoId = getYoutubeVideoId(url);
 
@@ -53,9 +52,13 @@ export default function TrailerPlayer({ title, url }) {
   return <TrailerVideo key={videoId} title={title} videoId={videoId} />;
 }
 
+
+// يعرض المعاينة ويشغّل المقطع عند الطلب
 function TrailerVideo({ title, videoId }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
+
+  // يجرّب صورة معاينة بديلة
   const fallbackThumbnail = (img) => {
     if (img.src.includes("/maxresdefault.jpg")) {
       img.src = `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;
@@ -66,15 +69,10 @@ function TrailerVideo({ title, videoId }) {
 
   const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const embedUrl =
-    `https://www.youtube-nocookie.com/embed/${videoId}` +
-    "?autoplay=1&playsinline=1&rel=0";
+    `https://www.youtube-nocookie.com/embed/${videoId}` + "?autoplay=1&playsinline=1&rel=0";
 
   return (
-    <section
-      className={styles.section}
-      aria-labelledby="game-trailer-title"
-      dir="rtl"
-    >
+    <section className={styles.section} aria-labelledby="game-trailer-title" dir="rtl">
       <div className={styles.container}>
         <div className={styles.header}>
           <h2 id="game-trailer-title">المقطع الدعائي للعبة</h2>
@@ -109,15 +107,9 @@ function TrailerVideo({ title, videoId }) {
                 onLoad={(e) => {
                   const img = e.currentTarget;
 
-                  if (
-                    img.src.includes("/maxresdefault.jpg") &&
-                    img.naturalWidth < 640
-                  ) {
+                  if (img.src.includes("/maxresdefault.jpg") && img.naturalWidth < 640) {
                     fallbackThumbnail(img);
-                  } else if (
-                    img.src.includes("/sddefault.jpg") &&
-                    img.naturalWidth < 320
-                  ) {
+                  } else if (img.src.includes("/sddefault.jpg") && img.naturalWidth < 320) {
                     fallbackThumbnail(img);
                   }
                 }}
@@ -134,12 +126,7 @@ function TrailerVideo({ title, videoId }) {
           )}
         </div>
 
-        <a
-          className={styles.youtubeLink}
-          href={watchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className={styles.youtubeLink} href={watchUrl} target="_blank" rel="noopener noreferrer">
           مشاهدة المقطع على YouTube
           <svg
             viewBox="0 0 24 24"

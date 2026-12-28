@@ -1,19 +1,19 @@
+import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
 import { gamePath } from "../../seo/routes.js";
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { fetchTranslationsData } from "../../services/dataLoader";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { byAddition as games } from "../../services/catalog";
+import { indexLibrary, searchLibrary, sortLibrary } from "./search";
 import styles from "./Translations.module.css";
 
-const normalizeSearchText = (value = "") =>
-  String(value)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .trim();
+const dateFormatter = new Intl.DateTimeFormat("ar", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
 
+
+// ينسّق تاريخ الإضافة بالعربية
 const formatDate = (value) => {
   if (!value) {
     return null;
@@ -25,89 +25,207 @@ const formatDate = (value) => {
     return null;
   }
 
-  return new Intl.DateTimeFormat("ar", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  }).format(date);
+  return dateFormatter.format(date);
 };
 
-const Translations = () => {
-  const [games, setGames] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+const sortLabels = {
+  newest: "الأحدث إضافةً",
+  oldest: "الأقدم إضافةً",
+  az: "الاسم A–Z",
+  za: "الاسم Z–A",
+  latestYear: "الأحدث إصدارًا",
+  earliestYear: "الأقدم إصدارًا",
+};
 
+
+// يعرض خيارات الترتيب والتصفية
+function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
+  const [open, setOpen] = useState(false);
+  const container = useRef(null);
+  const trigger = useRef(null);
+
+
+  // يراقب النقر والتركيز خارج القائمة
   useEffect(() => {
-    let cancelled = false;
+    if (!open) return;
+    container.current.querySelector("#library-filters").scrollIntoView({ block: "nearest" });
 
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        setError(false);
 
-        const data = await fetchTranslationsData();
-
-        const sortedData = [...data].sort(
-          (a, b) => new Date(b.addedDate) - new Date(a.addedDate),
-        );
-
-        if (!cancelled) {
-          setGames(sortedData);
-        }
-      } catch (err) {
-        console.error("Failed to load translations:", err);
-
-        if (!cancelled) {
-          setError(true);
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
+    // يغلق القائمة عند مغادرتها
+    const dismiss = (event) => {
+      if (!container.current?.contains(event.target)) setOpen(false);
     };
-
-    loadData();
-
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
     return () => {
-      cancelled = true;
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
     };
-  }, []);
+  }, [open]);
 
-  const filteredGames = useMemo(() => {
-    const query = normalizeSearchText(searchQuery);
 
-    if (!query) {
-      return games;
-    }
-
-    return games.filter((game) =>
-      normalizeSearchText(game.title).includes(query),
-    );
-  }, [games, searchQuery]);
-
-  const hasSearch = searchQuery.trim().length > 0;
-  const visibleCount = hasSearch ? filteredGames.length : games.length;
-
-  const clearSearch = () => {
-    setSearchQuery("");
+  // يغلق القائمة ويعيد التركيز إلى زرها
+  const close = () => {
+    setOpen(false);
+    trigger.current.focus({ preventScroll: true });
   };
 
   return (
-    <main className={styles.page} dir="rtl">
-      <section className={styles.heroSection}>
-        <div className={styles.heroGlow} />
+    <div
+      ref={container}
+      className={styles.filters}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") close();
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        className={styles.filterTrigger}
+        data-active={featuredOnly || order !== "newest"}
+        aria-expanded={open}
+        aria-controls="library-filters"
+        aria-label={`الترتيب والتصفية، ${sortLabels[order]}${featuredOnly ? "، المميزة فقط" : ""}`}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+          <circle cx="9" cy="7" r="2" />
+          <circle cx="15" cy="17" r="2" />
+        </svg>
+        <span>{sortLabels[order]}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
 
-        <div className={styles.heroContent}>
-          <h1 className={styles.pageTitle}>مكتبة التعريبات</h1>
-
-          <p className={styles.pageDescription}>
-            استعرض جميع تعريبات الألعاب المتاحة، وابحث عن لعبتك للوصول سريعًا
-            إلى صفحة التعريب وتفاصيله وطريقة تثبيته.
-          </p>
+      <div className={styles.filterPanel} id="library-filters" hidden={!open}>
+        <label className={styles.onlyFeatured}>
+          <input
+            type="checkbox"
+            checked={featuredOnly}
+            onChange={(event) => setFeaturedOnly(event.target.checked)}
+          />
+          التعريبات المميزة فقط
+        </label>
+        <div className={styles.orderOptions} role="group" aria-label="ترتيب الألعاب">
+          {Object.entries(sortLabels).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={value === order}
+              onClick={() => {
+                setOrder(value);
+                close();
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      </section>
+        <button
+          className={styles.reset}
+          type="button"
+          onClick={() => {
+            setOrder("newest");
+            setFeaturedOnly(false);
+            close();
+          }}
+        >
+          إعادة ضبط الترتيب والتصفية
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const index = indexLibrary(games);
+const newest = new Set(games.slice(0, 3));
+const views = new Map();
+
+
+// يحفظ حالة المكتبة وموضع التمرير
+function rememberView(key, view) {
+  views.set(key, view);
+  if (views.size > 50) views.delete(views.keys().next().value);
+  try {
+    sessionStorage.setItem("lastLibraryView", JSON.stringify({ key, view }));
+  } catch {
+    /* In-memory navigation still works without storage. */
+  }
+}
+
+
+// يستعيد حالة المكتبة من الجلسة
+function readView({ key, state }) {
+  const previous = views.get(key) ?? views.get(state?.libraryKey);
+  if (previous) return previous;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("lastLibraryView"));
+    if (saved && (saved.key === key || saved.key === state?.libraryKey)) {
+      const { searchQuery, featuredOnly, order, top } = saved.view;
+      if (
+        typeof searchQuery === "string" &&
+        typeof featuredOnly === "boolean" &&
+        Object.hasOwn(sortLabels, order) &&
+        Number.isFinite(top)
+      )
+        return saved.view;
+    }
+  } catch {
+    /* A new library visit starts with the default filters. */
+  }
+  return null;
+}
+
+
+// يعرض المكتبة ونتائج البحث
+const Translations = () => {
+  const location = useLocation();
+  const [restored] = useState(() => readView(location));
+  const input = useRef(null);
+  const [searchQuery, setSearchQuery] = useState(restored?.searchQuery ?? "");
+  const [featuredOnly, setFeaturedOnly] = useState(restored?.featuredOnly ?? false);
+  const [order, setOrder] = useState(restored?.order ?? "newest");
+
+
+  // يستعيد موضع المكتبة قبل العرض
+  useLayoutEffect(() => {
+    window.scrollTo({ top: restored?.top ?? 0, behavior: "instant" });
+  }, [restored]);
+
+
+  // يسجّل موضع القارئ قبل فتح اللعبة
+  const saveView = () =>
+    rememberView(location.key, {
+      searchQuery,
+      featuredOnly,
+      order,
+      top: window.scrollY,
+    });
+
+  const filteredGames = useMemo(() => {
+    const matches = searchLibrary(index, searchQuery, featuredOnly);
+    return order === "newest" ? matches : sortLibrary(matches, order);
+  }, [searchQuery, featuredOnly, order]);
+  const hasSearch = searchQuery.trim().length > 0;
+  const filtering = hasSearch || featuredOnly;
+
+
+  // يمسح البحث ويعيد التركيز إلى الحقل
+  const clearSearch = () => {
+    setSearchQuery("");
+    input.current?.focus();
+  };
+
+  return (
+    <div className={styles.page} dir="rtl" data-restored-library={restored ? "" : undefined}>
+      <header className="page-intro">
+        <h1>مكتبة التعريبات</h1>
+        <p>
+          ابحث بالعربية أو الإنجليزية، ثم اختر لعبتك لمعرفة الإصدار المتوافق وطريقة تثبيت التعريب.
+        </p>
+      </header>
 
       <section className={styles.contentSection}>
         <div className={styles.contentInner}>
@@ -130,8 +248,13 @@ const Translations = () => {
 
                 <input
                   type="search"
+                  ref={input}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") clearSearch();
+                  }}
                   className={styles.searchInput}
-                  placeholder="ابحث عن اسم اللعبة…"
+                  dir={hasSearch ? "auto" : "rtl"}
+                  placeholder="اسم اللعبة أو سنة الإصدار…"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   aria-label="البحث في التعريبات"
@@ -160,77 +283,38 @@ const Translations = () => {
               </div>
             </div>
 
-            <div className={styles.resultsBadge}>
-              <strong className={styles.resultsBadgeNumber}>
-                {visibleCount}
-              </strong>
+            <LibraryFilters
+              order={order}
+              setOrder={setOrder}
+              featuredOnly={featuredOnly}
+              setFeaturedOnly={setFeaturedOnly}
+            />
+
+            <div className={styles.resultsBadge} role="status">
+              <strong className={styles.resultsBadgeNumber}>{filteredGames.length}</strong>
               <span className={styles.resultsBadgeLabel}>
-                {hasSearch ? "نتائج البحث" : "التعريبات المتاحة"}
+                {featuredOnly
+                  ? "التعريبات المميزة"
+                  : hasSearch
+                    ? "نتائج البحث"
+                    : "التعريبات المتاحة"}
               </span>
             </div>
           </div>
 
-          {loading && (
+          {filteredGames.length > 0 && (
             <div className={styles.gridContainer}>
-              {Array.from({ length: 8 }).map((_, index) => (
-                <div key={index} className={styles.skeletonCard}>
-                  <div className={styles.skeletonPoster} />
-
-                  <div className={styles.skeletonInfo}>
-                    <span />
-                    <span />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {!loading && error && (
-            <div className={styles.stateCard}>
-              <div className={styles.stateIcon}>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v4" />
-                  <path d="M12 16h.01" />
-                </svg>
-              </div>
-
-              <h2>تعذر تحميل مكتبة التعريبات</h2>
-
-              <p>
-                حدث خطأ أثناء قراءة بيانات الألعاب. جرّب تحديث الصفحة.
-              </p>
-
-              <button
-                type="button"
-                className={styles.stateButton}
-                onClick={() => window.location.reload()}
-              >
-                إعادة المحاولة
-              </button>
-            </div>
-          )}
-
-          {!loading && !error && filteredGames.length > 0 && (
-            <div className={styles.gridContainer}>
-              {filteredGames.map((game, index) => {
+              {filteredGames.map((game) => {
                 const addedDate = formatDate(game.addedDate);
 
                 return (
                   <Link
                     to={gamePath(game.folderName)}
+                    state={{ libraryKey: location.key }}
+                    onClick={saveView}
                     key={game.folderName}
-                    className={`${styles.gameCard} ${
-                      game.isUnique ? styles.uniqueCard : ""
-                    }`}
+                    className={`${styles.gameCard} ${game.isUnique ? styles.uniqueCard : ""}`}
                   >
-
-
                     <div className={styles.posterContainer}>
                       <img
                         src={game.coverImage}
@@ -241,35 +325,23 @@ const Translations = () => {
 
                       <div className={styles.posterGradient} />
 
-                      {game.isUnique && (
-                        <>
-                          <span
-                            className={styles.uniqueRibbons}
-                            role="img"
-                            aria-label="تعريب مميز"
-                          >
-                            <span className={styles.uniqueRibbon} />
-                            <span className={styles.uniqueRibbon} />
-                          </span>
-                          <span className={styles.uniqueConfetti} aria-hidden="true">
-                            {Array.from({ length: 14 }, (_, pieceIndex) => (
-                              <span key={pieceIndex} />
-                            ))}
-                          </span>
-                        </>
-                      )}
+                      {game.isUnique && <FeaturedAccents />}
 
-                      {index < 3 && !hasSearch && (
+                      {!filtering && newest.has(game) && (
                         <span className={styles.newBadge}>جديد</span>
                       )}
                     </div>
 
                     <div className={styles.gameInfo}>
-                      <span className={styles.translationLabel}>
-                        تعريب
-                      </span>
+                      <h2 className={styles.gameTitle}>
+                        <bdi dir="ltr">{game.title}</bdi>
+                      </h2>
 
-                      <h2 className={styles.gameTitle}><bdi dir="ltr">{game.title}</bdi></h2>
+                      {game.translationVersion && (
+                        <span className={styles.translationLabel}>
+                          <bdi dir="ltr">{game.translationVersion}</bdi>
+                        </span>
+                      )}
 
                       <div className={styles.gameMeta}>
                         {addedDate && (
@@ -299,15 +371,10 @@ const Translations = () => {
             </div>
           )}
 
-          {!loading && !error && filteredGames.length === 0 && (
+          {filteredGames.length === 0 && (
             <div className={styles.stateCard}>
               <div className={styles.stateIcon}>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
@@ -316,15 +383,23 @@ const Translations = () => {
               <h2>لم نعثر على نتائج مطابقة</h2>
 
               <p>
-                لا توجد نتائج مطابقة للبحث عن
-                <strong> «<bdi dir="auto">{searchQuery}</bdi>»</strong>. جرّب كتابة اسم آخر أو مسح
-                البحث.
+                {hasSearch && (
+                  <>
+                    بحثت عن «<bdi dir="auto">{searchQuery}</bdi>».{" "}
+                  </>
+                )}
+                {featuredOnly
+                  ? "جرّب البحث في جميع التعريبات."
+                  : "جرّب جزءًا من اسم اللعبة أو سنة إصدارها."}
               </p>
 
               <button
                 type="button"
                 className={styles.stateButton}
-                onClick={clearSearch}
+                onClick={() => {
+                  setFeaturedOnly(false);
+                  clearSearch();
+                }}
               >
                 عرض جميع التعريبات
               </button>
@@ -332,7 +407,7 @@ const Translations = () => {
           )}
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

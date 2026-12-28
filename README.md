@@ -117,8 +117,11 @@ npm run dev
 
 ### التحقق قبل الدمج
 
+تعمل أوامر الاختبارات على جهاز التطوير الذي يحتوي على مجلد `tests/` وملف `playwright.config.mjs` المحليين. عند استنساخ المستودع، تجاوز أوامر الاختبارات وتثبيت Chromium. يشغّل GitHub Actions تدقيق الكود والبناء والتحقق من صفحات الاستضافتين.
+
 ```powershell
 npm ci
+npm run lint
 npm run test:seo
 $env:CF_PAGES = "1"
 npm run build

@@ -5,7 +5,8 @@ const SLIDE_DURATION = 7500;
 const TRANSITION_DURATION = 900;
 const imageCache = new Map();
 
-// A failed image must never block slide navigation.
+
+// يحمّل الصورة ويحفظ نتيجة المحاولة
 function prepareImage(src) {
   if (!src) return Promise.resolve(false);
   if (imageCache.has(src)) return imageCache.get(src);
@@ -35,6 +36,8 @@ function prepareImage(src) {
   return promise;
 }
 
+
+// يدير عرض مواقع المجتمع
 export default function CommunityCinematic({ sites = [] }) {
   const [isPaused, setIsPaused] = useState(
     () =>
@@ -45,13 +48,7 @@ export default function CommunityCinematic({ sites = [] }) {
   // Reset slide state only when the displayed site data changes.
   // Keep the user's pause preference independent of the slide collection.
   const sitesKey = JSON.stringify(
-    sites.map((site) => [
-      site.id,
-      site.name,
-      site.description,
-      site.image,
-      site.link,
-    ]),
+    sites.map((site) => [site.id, site.name, site.description, site.image, site.link]),
   );
 
   return (
@@ -64,6 +61,8 @@ export default function CommunityCinematic({ sites = [] }) {
   );
 }
 
+
+// يعرض الموقع الحالي وأزرار التنقل
 function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
   const sectionRef = useRef(null);
   const activeRef = useRef(0);
@@ -74,9 +73,7 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
   const [outgoingIndex, setOutgoingIndex] = useState(null);
   const [pendingIndex, setPendingIndex] = useState(null);
   const [imageFailed, setImageFailed] = useState(false);
-  const [isInView, setIsInView] = useState(
-    () => typeof IntersectionObserver === "undefined",
-  );
+  const [isInView, setIsInView] = useState(() => typeof IntersectionObserver === "undefined");
   const [isPageVisible, setIsPageVisible] = useState(
     () => typeof document === "undefined" || !document.hidden,
   );
@@ -87,32 +84,34 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
   const outgoing = outgoingIndex === null ? null : sites[outgoingIndex];
 
   const isAutoplaying =
-    count > 1 &&
-    isInView &&
-    isPageVisible &&
-    !isPaused &&
-    pendingIndex === null;
+    count > 1 && isInView && isPageVisible && !isPaused && pendingIndex === null;
 
+
+  // يتابع ظهور تبويب المتصفح
   useEffect(() => {
+    // يحدّث حالة ظهور التبويب
     const update = () => setIsPageVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
+
+  // يرصد ظهور قسم المجتمع
   useEffect(() => {
     const element = sectionRef.current;
     if (!element) return undefined;
     if (typeof IntersectionObserver === "undefined") {
       return undefined;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
+      threshold: 0.15,
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, [count]);
 
+
+  // يبدّل الموقع بعد تجهيز صورته
   const select = useCallback(
     (index) => {
       if (count < 2) return;
@@ -141,34 +140,39 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
     [count, sites],
   );
 
+
+  // يعرض الموقع التالي
   const next = () => select(requestedRef.current + 1);
+
+
+  // يعرض الموقع السابق
   const previous = () => select(requestedRef.current - 1);
 
+
+  // يجدول الانتقال إلى الموقع التالي
   useEffect(() => {
     if (!isAutoplaying) return undefined;
-    const timer = window.setTimeout(
-      () => select(activeRef.current + 1),
-      SLIDE_DURATION,
-    );
+    const timer = window.setTimeout(() => select(activeRef.current + 1), SLIDE_DURATION);
     return () => window.clearTimeout(timer);
   }, [activeIndex, isAutoplaying, select]);
 
+
+  // يخفي الموقع السابق بعد الانتقال
   useEffect(() => {
     if (outgoingIndex === null) return undefined;
-    const timer = window.setTimeout(
-      () => setOutgoingIndex(null),
-      TRANSITION_DURATION + 80,
-    );
+    const timer = window.setTimeout(() => setOutgoingIndex(null), TRANSITION_DURATION + 80);
     return () => window.clearTimeout(timer);
   }, [activeIndex, outgoingIndex]);
 
-  // Preload just the next site, and only when the section is near the viewport.
+
+  // يجهّز صورة الموقع التالي
   useEffect(() => {
     if (!isInView || count < 2) return;
     prepareImage(sites[(currentIndex + 1) % count].image);
   }, [isInView, count, currentIndex, sites]);
 
-  // Prevent late image requests from updating an unmounted component.
+
+  // يلغي طلبات الصور المتأخرة
   useEffect(
     () => () => {
       requestIdRef.current += 1;
@@ -191,12 +195,7 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
       >
         <div className={styles.backdrops} aria-hidden="true">
           {outgoing && (
-            <img
-              className={styles.previousBackdrop}
-              src={outgoing.image}
-              alt=""
-              decoding="async"
-            />
+            <img className={styles.previousBackdrop} src={outgoing.image} alt="" decoding="async" />
           )}
           {!imageFailed && (
             <img
@@ -295,8 +294,7 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
                   loading="lazy"
                   decoding="async"
                   onError={() => {
-                    if (activeRef.current === currentIndex)
-                      setImageFailed(true);
+                    if (activeRef.current === currentIndex) setImageFailed(true);
                   }}
                 />
               )}
@@ -310,11 +308,7 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
         </div>
 
         <div className={styles.bottomBar}>
-          <div
-            className={styles.controls}
-            role="group"
-            aria-label="التحكم في المواقع"
-          >
+          <div className={styles.controls} role="group" aria-label="التحكم في المواقع">
             <button
               type="button"
               onClick={previous}
@@ -358,9 +352,7 @@ function CommunityCinematicSlides({ sites, isPaused, setIsPaused }) {
               onClick={() => setIsPaused((value) => !value)}
               disabled={count < 2}
               aria-pressed={isPaused}
-              aria-label={
-                isPaused ? "تشغيل التنقّل التلقائي" : "إيقاف التنقّل التلقائي"
-              }
+              aria-label={isPaused ? "تشغيل التنقّل التلقائي" : "إيقاف التنقّل التلقائي"}
               title={isPaused ? "تشغيل تلقائي" : "إيقاف مؤقت"}
             >
               {isPaused ? (

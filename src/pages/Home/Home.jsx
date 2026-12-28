@@ -1,7 +1,7 @@
 import { gamePath } from "../../seo/routes.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { fetchTranslationsData } from "../../services/dataLoader";
+import { byAddition } from "../../services/catalog";
 import CinematicHero from "../../components/CinematicHero/CinematicHero";
 import styles from "./Home.module.css";
 import CommunityCinematic from "../../components/CommunityCinematic/CommunityCinematic";
@@ -19,24 +19,21 @@ const teams = [
   {
     id: 2,
     name: "مكتبة أسمر",
-    description:
-      "منصة توفر تعريبات حصرية بروابط تحميل مباشرة وتحديثات مستمرة.",
+    description: "منصة توفر تعريبات حصرية بروابط تحميل مباشرة وتحديثات مستمرة.",
     image: `${baseUrl}asmar.webp`,
     link: "https://asmar-ar.com/",
   },
   {
     id: 3,
     name: "فريق الحلم المتجدد",
-    description:
-      "من أعرق الفرق المتخصصة في تعريب الألعاب القصصية والروايات البصرية.",
+    description: "من أعرق الفرق المتخصصة في تعريب الألعاب القصصية والروايات البصرية.",
     image: `${baseUrl}dream.webp`,
     link: "https://etrdream.com/",
   },
   {
     id: 4,
     name: "فريق فلته",
-    description:
-      "فريق يقدّم تعريبات متقنة لمجموعة من الألعاب المستقلة والشهيرة.",
+    description: "فريق يقدّم تعريبات متقنة لمجموعة من الألعاب المستقلة والشهيرة.",
     image: `${baseUrl}fltah.webp`,
     link: "https://fltah-translator.com/",
   },
@@ -61,8 +58,7 @@ const teams = [
   {
     id: 7,
     name: "تعريبات",
-    description:
-      "منصة عربية مميزة يديرها الأخ فاضل، ويعرض فيها مكتبته الخاصة بتعريبات الألعاب، مع إتاحة تحميلها بسهولة.",
+    description: "يعرض فاضل في هذه المنصة مكتبته الخاصة لتعريبات الألعاب ويتيح تحميلها.",
     image: `${baseUrl}ta3reebat.webp`,
     link: "https://ta3reebat.com/",
   },
@@ -70,8 +66,7 @@ const teams = [
   {
     id: 8,
     name: "اي حاكة",
-    description:
-      "منصة متخصصة في تقديم تعريبات عالية الجودة للألعاب المستقلة والشهيرة.",
+    description: "منصة متخصصة في تقديم تعريبات عالية الجودة للألعاب المستقلة والشهيرة.",
     image: `${baseUrl}anything-ar.webp`,
     link: "https://kking-ar.github.io/anything-ar/",
   },
@@ -79,8 +74,7 @@ const teams = [
   {
     id: 9,
     name: "محفظة للتعريبات",
-    description:
-      "أرشيف منظّم لتعريبات الألعاب، يتيح لك البحث عن لعبتك والوصول إلى تعريبها بسهولة.",
+    description: "أرشيف منظّم لتعريبات الألعاب، يتيح لك البحث عن لعبتك والوصول إلى تعريبها بسهولة.",
     image: `${baseUrl}mahfda.blogspot.webp`,
     link: "https://mahfda.blogspot.com/",
   },
@@ -88,8 +82,7 @@ const teams = [
   {
     id: 10,
     name: "مدونة تعريب لتعريبات ألعاب الكونسول",
-    description:
-      "أرشيف مميز يختص بتعريبات ألعاب أجهزة الألعاب المنزلية، ولا سيما ألعاب PS4.",
+    description: "أرشيف لتعريبات ألعاب الأجهزة المنزلية، ولا سيما ألعاب PS4.",
     image: `${baseUrl}t3reeb.games.webp`,
     link: "https://www.t3reeb.games/",
   },
@@ -99,98 +92,75 @@ const redditReviews = [
   {
     id: 1,
     user: "u/Disastrous_Tip_7759",
-    text: "شكرا اخي حبيت ان اخبرك ان تعريبك هو الوحيد اللي يعمل على نسخه لينكس من اللعبة بدون مشاكل",
+    text: "شكرًا أخي، حبيت أن أخبرك أن تعريبك هو الوحيد اللي يعمل على نسخة لينكس من اللعبة بدون مشاكل.",
   },
   {
     id: 2,
     user: "u/BadOrange8",
-    text: "ممتاز يا شيخ الله يباركلك ❤️ رغم ان اللعبة لها اكثر من تعريب بس ما توقعت احد يعربها لنا بشكل يدوي",
+    text: "ممتاز يا شيخ، الله يبارك لك ❤️ رغم أن اللعبة لها أكثر من تعريب، بس ما توقعت أحد يعرّبها لنا يدويًا.",
   },
   {
     id: 3,
     user: "u/Chance_Pop_235",
-    text: "عجبني انك غير الاسماء لاسماء الدبلجه 😆",
+    text: "عجبني أنك غيّرت الأسماء لأسماء الدبلجة 😆",
   },
   {
     id: 4,
     user: "u/BadOrange8",
-    text: "الله يجزيك خير تعرب العاب وتعرفنا كمان على العاب جديدة ممتازة اول مرة اسمع عنها",
+    text: "الله يجزيك خيرًا، تعرّب ألعاب وتعرّفنا كمان على ألعاب جديدة ممتازة، أول مرة أسمع عنها.",
   },
   {
     id: 5,
     user: "لاعب عربي (اسم مستعار)",
-    text: "اسطورتي انت ياريت ترجع تنزل لنا تعريبات 🙂 💔",
+    text: "أسطورتي أنت، يا ريت ترجع تنزّل لنا تعريبات 🙂 💔",
   },
   {
     id: 6,
     user: "u/OddMoney951",
-    text: "دائمن مبدع كا عادتك وتهمك جودة واذا اختفى علي العجيلي فترة يعني is cooking 🔥👌",
+    text: "دائمًا مبدع كعادتك، وتهمّك الجودة، وإذا اختفى علي العجيلي فترة يعني is cooking 🔥👌",
   },
   {
     id: 7,
     user: "u/OddMoney951",
-    text: "دائمن اتحمس لي تعريباتك 🔥",
+    text: "دائمًا أتحمّس لتعريباتك 🔥",
   },
   {
     id: 8,
     user: "محب التعريب (اسم مستعار)",
-    text: "الحق يقال مشتاق لتعريباتك . 💔 🙂",
+    text: "الحق يُقال، مشتاق لتعريباتك. 💔 🙂",
   },
 ];
 
 const highlights = [
   {
     id: 1,
-    title: "تعريبات منظمة",
-    description:
-      "صفحات منظّمة لكل لعبة تعرض معلومات التعريب وصوره وطريقة الوصول إليه.",
+    title: "تعريبات منظّمة",
+    description: "لكل لعبة صفحة تعرض تفاصيل التعريب وصورًا منه وخطوات تثبيته.",
   },
   {
     id: 2,
     title: "تجربة عربية",
-    description:
-      "واجهة صُمّمت خصيصًا للمحتوى العربي، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL) والأجهزة المحمولة.",
+    description: "واجهة عربية تُقرأ من اليمين إلى اليسار وتتكيف مع شاشات الهواتف.",
   },
   {
     id: 3,
     title: "مجتمع واحد",
-    description:
-      "مساحة تجمع اللاعبين والمهتمين بالتعريب وتساعد على إبقاء المشاريع متاحة.",
+    description: "مساحة تجمع اللاعبين والمهتمين بالتعريب وتساعد على إبقاء المشاريع متاحة.",
   },
 ];
 
+const latestGames = byAddition.slice(0, 3);
+
+
+// يعرض أحدث التعريبات ومحتوى المجتمع
 const Home = () => {
-  const [latestGames, setLatestGames] = useState([]);
-  const [totalGamesCount, setTotalGamesCount] = useState(0);
   const [currentReview, setCurrentReview] = useState(0);
-  const [allGames, setAllGames] = useState([]);
 
-  useEffect(() => {
-    const loadHomeData = async () => {
-      try {
-        const data = await fetchTranslationsData();
 
-        setAllGames(data);
-
-        const sortedData = [...data].sort(
-          (a, b) => new Date(b.addedDate) - new Date(a.addedDate),
-        );
-
-        setTotalGamesCount(data.length);
-        setLatestGames(sortedData.slice(0, 3));
-      } catch (error) {
-        console.error("Failed to load translations data", error);
-      }
-    };
-
-    loadHomeData();
-  }, []);
-
+  // يبدّل تعليقات اللاعبين تلقائيًا
   useEffect(() => {
     const reviewInterval = setInterval(() => {
-      setCurrentReview((prev) =>
-        prev === redditReviews.length - 1 ? 0 : prev + 1,
-      );
+      setCurrentReview((prev) => (prev === redditReviews.length - 1 ? 0 : prev + 1));
     }, 9000);
 
     return () => clearInterval(reviewInterval);
@@ -198,16 +168,14 @@ const Home = () => {
 
   return (
     <div className={styles.homeContainer} dir="rtl">
-      <CinematicHero games={allGames} />
+      <CinematicHero slides={byAddition} />
 
       <section className={styles.highlightsSection}>
         <div className={styles.highlightsGrid}>
           {highlights.map((item) => (
             <article key={item.id} className={styles.highlightCard}>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </article>
           ))}
         </div>
@@ -216,22 +184,11 @@ const Home = () => {
       <section className={`${styles.section} ${styles.latestSection}`}>
         <div className={styles.sectionInner}>
           <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>أحدث الإضافات</h2>
-              <p className={styles.sectionDescription}>
-                أحدث الألعاب المضافة إلى مكتبة التعريبات.
-              </p>
-            </div>
-
-            {totalGamesCount > 0 && (
-              <div className={styles.totalGamesBadge}>
-                <span>{totalGamesCount}</span>
-                عدد الألعاب في المكتبة
-              </div>
-            )}
+            <h2 className={`${styles.sectionTitle} cursor-title`}>أحدث الإضافات</h2>
+            <p className={styles.sectionDescription}>آخر ما أُضيف إلى مكتبة التعريبات.</p>
           </div>
 
-          {latestGames.length > 0 ? (
+          {latestGames.length > 0 && (
             <div className={styles.gamesGrid}>
               {latestGames.map((game, index) => (
                 <Link
@@ -240,28 +197,18 @@ const Home = () => {
                   className={styles.gameCard}
                 >
                   <div className={styles.posterContainer}>
-                    <img
-                      src={game.coverImage}
-                      alt={game.title}
-                      loading="lazy"
-                    />
+                    <img src={game.coverImage} alt={game.title} loading="lazy" />
 
-                    {index === 0 && (
-                      <span className={styles.latestBadge}>الأحدث</span>
-                    )}
+                    {index === 0 && <span className={styles.latestBadge}>الأحدث</span>}
                   </div>
 
                   <div className={styles.gameInfo}>
-                    <h3><bdi dir="ltr">{game.title}</bdi></h3>
+                    <h3>
+                      <bdi dir="ltr">{game.title}</bdi>
+                    </h3>
                     <div className={styles.gameLink}>عرض التفاصيل</div>
                   </div>
                 </Link>
-              ))}
-            </div>
-          ) : (
-            <div className={styles.loadingGrid}>
-              {[1, 2, 3].map((item) => (
-                <div key={item} className={styles.loadingCard} />
               ))}
             </div>
           )}
@@ -277,10 +224,9 @@ const Home = () => {
       <section className={styles.section}>
         <div className={styles.sectionInner}>
           <div className={styles.centerSectionHeader}>
-            <h2 className={styles.sectionTitle}>مجتمع التعريب العربي</h2>
+            <h2 className={`${styles.sectionTitle} cursor-title`}>مجتمع التعريب العربي</h2>
             <p className={styles.sectionDescription}>
-              مجموعة من الفرق والمواقع التي أسهمت في إثراء تجربة الألعاب باللغة
-              العربية.
+              مجموعة من الفرق والمواقع التي أسهمت في إثراء تجربة الألعاب باللغة العربية.
             </p>
           </div>
 
@@ -291,7 +237,10 @@ const Home = () => {
       <section className={`${styles.section} ${styles.reviewsSection}`}>
         <div className={styles.sectionInner}>
           <div className={styles.centerSectionHeader}>
-            <h2 className={styles.sectionTitle}>ماذا يقول اللاعبون؟</h2>
+            <h2 className={`${styles.sectionTitle} cursor-title`}>ماذا يقول اللاعبون؟</h2>
+            <small className={styles.reviewNote}>
+              رُوجعت التعليقات لغويًا مع الحفاظ على لهجة أصحابها.
+            </small>
           </div>
 
           <div className={styles.reviewContainer}>
@@ -306,11 +255,7 @@ const Home = () => {
                 >
                   <div className={styles.redditUser}>
                     <div className={styles.redditIcon}>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-2.5-11.5c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5 1.5-.672 1.5-1.5-.672-1.5-1.5-1.5zm5 0c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5 1.5-.672 1.5-1.5-.672-1.5-1.5-1.5zm-2.5 5c-1.933 0-3.5-1.119-3.5-2.5h7c0 1.381-1.567 2.5-3.5 2.5z" />
                       </svg>
                     </div>
@@ -331,9 +276,7 @@ const Home = () => {
                 <button
                   type="button"
                   key={review.id}
-                  className={`${styles.dot} ${
-                    index === currentReview ? styles.activeDot : ""
-                  }`}
+                  className={`${styles.dot} ${index === currentReview ? styles.activeDot : ""}`}
                   onClick={() => setCurrentReview(index)}
                   aria-label={`عرض التعليق ${index + 1}`}
                 />
@@ -356,8 +299,8 @@ const Home = () => {
           <div className={styles.discordText}>
             <h2>انضم إلى مجتمعنا على Discord</h2>
             <p>
-              تابع آخر أخبار التعريبات، وشارك اقتراحاتك، واحصل على المساعدة، وتواصل
-              مباشرةً مع المجتمع.
+              تابع آخر أخبار التعريبات، وشارك اقتراحاتك، واحصل على المساعدة، وتواصل مباشرةً مع
+              المجتمع.
             </p>
           </div>
 

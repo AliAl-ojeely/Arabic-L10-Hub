@@ -1,6 +1,7 @@
 export default class Translation {
+  // يجهّز بيانات اللعبة وروابط ملفاتها
   constructor({
-    id,
+    translationVersion,
     folderName,
     title,
     description,
@@ -11,7 +12,6 @@ export default class Translation {
     coverImage,
     backgroundImage = null,
     screenshots = [],
-    technologies = [],
     downloadFile = "patch.zip",
     downloadUrl = null,
     nexusModsUrl = null,
@@ -20,7 +20,7 @@ export default class Translation {
     addedDate,
     isUnique = false,
   }) {
-    this.id = id;
+    this.translationVersion = translationVersion?.trim() || "1.0.0";
     this.folderName = folderName;
     this.title = title;
     this.description = description;
@@ -28,25 +28,25 @@ export default class Translation {
     this.translator = translator;
     this.appVersion = appVersion;
     this.installationSteps = installationSteps;
-    this.technologies = technologies;
     this.addedDate = addedDate;
     this.nexusModsUrl = nexusModsUrl;
     this.linuxDownload = linuxDownload;
     this.isUnique = Boolean(isUnique);
 
-    this.trailerUrl =
-      typeof trailerUrl === "string" ? trailerUrl.trim() || null : null;
+    this.trailerUrl = typeof trailerUrl === "string" ? trailerUrl.trim() || null : null;
 
     const baseUrl = import.meta.env.BASE_URL;
     const basePath = `${baseUrl}games/${folderName}`;
 
     this.coverImage = `${basePath}/${coverImage}`;
 
-    this.backgroundImage = backgroundImage
-      ? `${baseUrl}background/${encodeURIComponent(backgroundImage)}`
-      : null;
-
     this.screenshots = screenshots.map((img) => `${basePath}/${img}`);
+
+    const artwork = backgroundImage && encodeURIComponent(backgroundImage);
+    this.backgroundImage = artwork
+      ? `${baseUrl}background/${artwork}`
+      : this.screenshots[0] || this.coverImage;
+    this.mobileBackground = artwork ? `${baseUrl}background/mobile/${artwork}` : null;
 
     this.downloadUrl = downloadUrl || `${basePath}/${downloadFile}`;
   }

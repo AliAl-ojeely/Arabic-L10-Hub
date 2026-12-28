@@ -1,7 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Footer.module.css";
 
+
+// يعرض روابط الموقع ووسائل التواصل
 const Footer = () => {
+  const { state } = useLocation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -72,11 +75,7 @@ const Footer = () => {
 
       <div className={styles.footerContent}>
         <div className={styles.brand}>
-          <Link
-            to="/"
-            className={styles.logo}
-            aria-label="Arabic L10 Hub - الصفحة الرئيسية"
-          >
+          <Link to="/" className={styles.logo} aria-label="Arabic L10 Hub - الصفحة الرئيسية">
             <img
               className={styles.brandLogoImage}
               src={`${import.meta.env.BASE_URL}brand/arabic-l10-logo.webp`}
@@ -89,8 +88,8 @@ const Footer = () => {
           </Link>
 
           <p>
-            منصة عربية مستقلة لحفظ تعريبات الألعاب وتعديلاتها ونشرها، وتوفير مساحة
-            موثوقة لكل لاعب يبحث عن تجربة عربية أفضل.
+            منصة عربية مستقلة لحفظ تعريبات الألعاب وتعديلاتها ونشرها، وتوفير مساحة موثوقة لكل لاعب
+            يبحث عن تجربة عربية أفضل.
           </p>
         </div>
 
@@ -102,7 +101,9 @@ const Footer = () => {
               <Link to="/">الرئيسية</Link>
             </li>
             <li>
-              <Link to="/translations/">التعريبات</Link>
+              <Link to="/translations/" state={state}>
+                التعريبات
+              </Link>
             </li>
             <li>
               <Link to="/about/">عن المشروع</Link>
@@ -117,8 +118,8 @@ const Footer = () => {
           <h4 className={styles.sectionTitle}>ابقَ على تواصل</h4>
 
           <p className={styles.contactText}>
-            تابع أحدث التعريبات، وتواصل للاستفسار أو طلب الدعم الفني أو تقديم الاقتراحات
-            عبر القنوات التالية.
+            تابع أحدث التعريبات، وراسلني للاستفسار أو طلب الدعم الفني أو تقديم اقتراحاتك عبر القنوات
+            التالية.
           </p>
 
           <div className={styles.socialLinks}>
@@ -204,14 +205,7 @@ const Footer = () => {
                   stroke="currentColor"
                   strokeWidth="2"
                 />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
                 <circle cx="17.5" cy="6.5" r="1.2" />
               </svg>
               <span>Instagram</span>
@@ -230,8 +224,6 @@ const Footer = () => {
               </svg>
               <span>X (Twitter)</span>
             </a>
-
-            
           </div>
         </div>
       </div>
@@ -239,9 +231,7 @@ const Footer = () => {
       <div className={styles.bottomBar}>
         <p>© {currentYear} Ali Al-ojeely. جميع الحقوق محفوظة.</p>
 
-        <p className={styles.nonProfit}>
-          مشروع مستقل وغير ربحي لخدمة مجتمع تعريب الألعاب العربي.
-        </p>
+        <p className={styles.nonProfit}>مشروع مستقل غير ربحي يخدم مجتمع تعريب الألعاب العربي.</p>
       </div>
     </footer>
   );

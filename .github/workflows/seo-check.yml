@@ -31,20 +31,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run test:seo
+      - run: npm run lint
       - run: npm run build
       - run: npm run verify:seo
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
       # These are inspection artifacts only, never production deployments.
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
           path: dist/
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: test-results-${{ matrix.artifact }}
-          path: test-results/
           retention-days: 7

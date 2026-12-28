@@ -1,43 +1,25 @@
 import styles from "./Contact.module.css";
 
+
+// يعرض وسائل التواصل والدعم
 const Contact = () => {
   return (
-    <main className={styles.page} dir="rtl">
-      <section className={styles.heroSection}>
-        <div className={styles.heroGlowOne} />
-        <div className={styles.heroGlowTwo} />
-
-        <div className={styles.heroContent}>
-          <h1 className={styles.pageTitle}>تواصل معي</h1>
-
-          <p className={styles.heroDescription}>
-            للاستفسارات والدعم الفني والإبلاغ عن المشكلات واقتراح التعريبات أو
-            متابعة أحدث المشاريع.
-          </p>
-        </div>
-      </section>
+    <div className={styles.page} dir="rtl">
+      <header className="page-intro">
+        <h1>تواصل معي</h1>
+        <p>
+          للدعم الفني والإبلاغ عن مشكلة في التعريب، راسلني على Discord. للمقترحات المفصّلة والرسائل
+          الرسمية، استخدم البريد الإلكتروني.
+        </p>
+      </header>
 
       <section className={styles.contactSection}>
         <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}>
-            <h2>اختر الطريقة المناسبة لك</h2>
-
-            <p>
-              إذا كنت تحتاج إلى دعم سريع أو ترغب في مناقشة مشروع تعريب، فإن
-              Discord هو الخيار الأفضل. أما الرسائل الرسمية والمقترحات الطويلة
-              فيمكن إرسالها عبر البريد الإلكتروني.
-            </p>
-          </div>
-
           <div className={styles.contactGrid}>
             <article className={`${styles.contactCard} ${styles.discordCard}`}>
               <div className={styles.cardTop}>
                 <div className={`${styles.iconWrapper} ${styles.discordIcon}`}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M20.317 4.3698A19.7913 19.7913 0 0015.885 3a13.687 13.687 0 00-.566 1.169 18.27 18.27 0 00-5.658 0A12.594 12.594 0 009.089 3a19.736 19.736 0 00-4.432 1.373C1.854 8.57 1.095 12.661 1.475 16.692a17.992 17.992 0 005.431 2.743 13.953 13.953 0 001.307-1.676 11.46 11.46 0 01-2.056-.988c.173-.126.342-.257.506-.391a14.223 14.223 0 0012.454 0c.166.135.335.266.506.391a11.66 11.66 0 01-2.06.989 13.961 13.961 0 001.307 1.675 17.977 17.977 0 005.433-2.742c.446-4.673-.762-8.727-3.986-12.323zM8.02 14.222c-1.183 0-2.157-1.085-2.157-2.419s.955-2.428 2.157-2.428 2.176 1.094 2.157 2.428c0 1.334-.955 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.428 2.157-2.428 2.176 1.094 2.157 2.428c0 1.334-.955 2.419-2.157 2.419z" />
                   </svg>
                 </div>
@@ -49,33 +31,22 @@ const Contact = () => {
                 <h2>خادم Discord</h2>
 
                 <p>
-                  انضم إلى خادم Discord للتواصل المباشر ومتابعة أخبار
-                  التعريبات والإبلاغ عن المشكلات وطلب المساعدة في التثبيت ومناقشة
-                  المشاريع القادمة.
+                  انضم إلى خادم Discord للتواصل المباشر ومتابعة أخبار التعريبات والإبلاغ عن المشكلات
+                  وطلب المساعدة في التثبيت ومناقشة المشاريع القادمة.
                 </p>
               </div>
 
               <div className={styles.featureList}>
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
-                  <span>دعم مباشر ومساعدة</span>
+                  <span>مساعدة مباشرة في التثبيت</span>
                 </div>
 
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
@@ -83,12 +54,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
@@ -143,19 +109,14 @@ const Contact = () => {
                 <h2>البريد الإلكتروني</h2>
 
                 <p>
-                  وسيلة مناسبة للرسائل الطويلة والمقترحات التفصيلية والاستفسارات
-                  الرسمية وإرسال تفاصيل المشكلات التي تحتاج إلى شرح موسّع.
+                  وسيلة مناسبة للرسائل الطويلة والمقترحات التفصيلية والاستفسارات الرسمية وإرسال
+                  تفاصيل المشكلات التي تحتاج إلى شرح موسّع.
                 </p>
               </div>
 
               <div className={styles.featureList}>
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
@@ -163,12 +124,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
@@ -176,12 +132,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m5 12 4 4L19 6" />
                   </svg>
 
@@ -189,10 +140,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <a
-                href="mailto:alialojeely@gmail.com"
-                className={styles.contactButton}
-              >
+              <a href="mailto:alialojeely@gmail.com" className={styles.contactButton}>
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -223,12 +171,7 @@ const Contact = () => {
 
           <div className={styles.helpPanel}>
             <div className={styles.helpIcon}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
 
                 <path d="M9.1 9a3 3 0 1 1 5.8 1c-.8 1.1-2.9 1.6-2.9 3" />
@@ -238,18 +181,17 @@ const Contact = () => {
             </div>
 
             <div>
-              <h3>عند الإبلاغ عن مشكلة في أحد التعريبات</h3>
+              <h3>كيف تُبلّغ عن مشكلة في التعريب؟</h3>
 
               <p>
-                اذكر اسم اللعبة وإصدارها الذي تستخدمه، وصِف المشكلة، وأرفق
-                صورة توضّح الخطأ إن أمكن. تساعد هذه المعلومات على تحديد سبب
-                المشكلة بسرعة أكبر.
+                اذكر اسم اللعبة ورقم الإصدار الذي تستخدمه، وصِف المشكلة، وأرفق صورة توضّح الخطأ إن
+                أمكن. تساعد هذه المعلومات على تحديد سبب المشكلة بسرعة أكبر.
               </p>
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

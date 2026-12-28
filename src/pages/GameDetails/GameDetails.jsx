@@ -1,19 +1,21 @@
+import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
 import { slugify } from "../../seo/routes.js";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useParams } from "react-router-dom";
-import { fetchTranslationsData } from "../../services/dataLoader";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { catalog } from "../../services/catalog";
 import styles from "./GameDetails.module.css";
 import TrailerPlayer from "../../components/TrailerPlayer/TrailerPlayer";
 
+const gamesBySlug = new Map(catalog.map((game) => [slugify(game.folderName), game]));
 const MIN_SWIPE_DISTANCE = 50;
 
+
+// يعرض تفاصيل التعريب وملفات التحميل
 const GameDetails = () => {
   const { slug } = useParams();
 
-  const [game, setGame] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const { state } = useLocation();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -22,51 +24,20 @@ const GameDetails = () => {
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadGameDetails = async () => {
-      try {
-        setLoading(true);
-        setError(false);
-
-        const allGames = await fetchTranslationsData();
-
-        const foundGame = allGames.find(
-          (item) => slugify(item.folderName) === slug,
-        );
-
-        if (!cancelled) {
-          setGame(foundGame ?? null);
-        }
-      } catch (err) {
-        console.error("Failed to load game details:", err);
-
-        if (!cancelled) {
-          setError(true);
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadGameDetails();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [slug]);
-
+  const game = gamesBySlug.get(slug);
   const screenshots = game?.screenshots ?? [];
+  const imageCount = screenshots.length;
 
+
+  // يفتح الصورة المحددة
   const openModal = (index) => {
     setCurrentIndex(index);
     setIsPlaying(false);
     setIsModalOpen(true);
   };
 
+
+  // يغلق المعرض ويوقف العرض التلقائي
   const closeModal = useCallback(() => {
     setIsModalOpen(false);
     setIsPlaying(false);
@@ -74,35 +45,41 @@ const GameDetails = () => {
     setTouchEnd(null);
   }, []);
 
+
+  // يعرض الصورة التالية
   const nextImage = useCallback(() => {
-    if (screenshots.length === 0) {
+    if (imageCount === 0) {
       return;
     }
 
-    setCurrentIndex((current) =>
-      current >= screenshots.length - 1 ? 0 : current + 1,
-    );
-  }, [screenshots.length]);
+    setCurrentIndex((current) => (current >= imageCount - 1 ? 0 : current + 1));
+  }, [imageCount]);
 
+
+  // يعرض الصورة السابقة
   const prevImage = useCallback(() => {
-    if (screenshots.length === 0) {
+    if (imageCount === 0) {
       return;
     }
 
-    setCurrentIndex((current) =>
-      current <= 0 ? screenshots.length - 1 : current - 1,
-    );
-  }, [screenshots.length]);
+    setCurrentIndex((current) => (current <= 0 ? imageCount - 1 : current - 1));
+  }, [imageCount]);
 
+
+  // يسجّل بداية السحب
   const onTouchStart = (event) => {
     setTouchEnd(null);
     setTouchStart(event.targetTouches[0].clientX);
   };
 
+
+  // يتتبّع موضع الإصبع
   const onTouchMove = (event) => {
     setTouchEnd(event.targetTouches[0].clientX);
   };
 
+
+  // يبدّل الصورة حسب اتجاه السحب
   const onTouchEnd = () => {
     if (touchStart === null || touchEnd === null) {
       return;
@@ -120,6 +97,8 @@ const GameDetails = () => {
     setTouchEnd(null);
   };
 
+
+  // يمنع تمرير الخلفية أثناء عرض الصور
   useEffect(() => {
     if (!isModalOpen) {
       return undefined;
@@ -134,19 +113,22 @@ const GameDetails = () => {
     };
   }, [isModalOpen]);
 
+
+  // يجدول تبديل الصور تلقائيًا
   useEffect(() => {
-    if (!isPlaying || !isModalOpen || screenshots.length <= 1) {
+    if (!isPlaying || !isModalOpen || imageCount <= 1) {
       return undefined;
     }
 
-    const interval = setInterval(() => {
-      nextImage();
-    }, 3000);
+    const interval = setInterval(nextImage, 3000);
 
     return () => clearInterval(interval);
-  }, [isPlaying, isModalOpen, screenshots.length, nextImage]);
+  }, [isPlaying, isModalOpen, imageCount, nextImage]);
 
+
+  // يربط اختصارات لوحة المفاتيح بالمعرض
   useEffect(() => {
+    // يتحكم في المعرض بلوحة المفاتيح
     const handleKeyDown = (event) => {
       if (!isModalOpen) {
         return;
@@ -167,7 +149,7 @@ const GameDetails = () => {
       if (event.key === " ") {
         event.preventDefault();
 
-        if (screenshots.length > 1) {
+        if (imageCount > 1) {
           setIsPlaying((current) => !current);
         }
       }
@@ -178,69 +160,14 @@ const GameDetails = () => {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isModalOpen, screenshots.length, nextImage, prevImage, closeModal]);
-
-  if (loading) {
-    return (
-      <main className={styles.page} dir="rtl">
-        <div className={styles.loadingPage}>
-          <div className={styles.loadingPoster} />
-
-          <div className={styles.loadingContent}>
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className={styles.page} dir="rtl">
-        <div className={styles.stateContainer}>
-          <div className={styles.stateIcon}>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 8v4" />
-              <path d="M12 16h.01" />
-            </svg>
-          </div>
-
-          <h1>تعذر تحميل بيانات اللعبة</h1>
-
-          <p>حدث خطأ أثناء قراءة بيانات التعريب. جرّب تحديث الصفحة.</p>
-
-          <button
-            type="button"
-            className={styles.retryButton}
-            onClick={() => window.location.reload()}
-          >
-            إعادة المحاولة
-          </button>
-        </div>
-      </main>
-    );
-  }
+  }, [isModalOpen, imageCount, nextImage, prevImage, closeModal]);
 
   if (!game) {
     return (
-      <main className={styles.page} dir="rtl">
+      <div className={styles.page} dir="rtl">
         <div className={styles.stateContainer}>
           <div className={styles.stateIcon}>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
               <path d="M9 9a3 3 0 1 1 5.2 2c-.9.8-2.2 1.4-2.2 3" />
               <path d="M12 17h.01" />
@@ -251,11 +178,11 @@ const GameDetails = () => {
 
           <p>لم نتمكن من العثور على صفحة التعريب المطلوبة.</p>
 
-          <Link to="/translations/" className={styles.retryButton}>
+          <Link to="/translations/" state={state} className={styles.retryButton}>
             العودة إلى التعريبات
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -275,24 +202,17 @@ const GameDetails = () => {
   const heroBackground = game.backgroundImage;
 
   return (
-    <main className={styles.page} dir="rtl">
+    <div className={styles.page} dir="rtl">
       <section
         className={styles.heroSection}
         style={{
-          "--hero-image": heroBackground
-            ? `url(${JSON.stringify(heroBackground)})`
-            : "none",
+          "--hero-image": heroBackground ? `url(${JSON.stringify(heroBackground)})` : "none",
         }}
       >
         <div className={styles.heroInner}>
           <div className={styles.topNavigation}>
-            <Link to="/translations/" className={styles.backLink}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
+            <Link to="/translations/" state={state} className={styles.backLink}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
@@ -303,46 +223,37 @@ const GameDetails = () => {
 
           <div className={styles.heroGrid}>
             <div className={styles.posterColumn}>
-              <div className={styles.posterWrapper}>
-                <img
-                  src={coverImage}
-                  alt={`غلاف لعبة ${title}`}
-                  className={styles.posterImage}
-                />
+              <div
+                className={`${styles.posterWrapper} ${game.isUnique ? styles.featuredPoster : ""}`}
+              >
+                <img src={coverImage} alt={`غلاف لعبة ${title}`} className={styles.posterImage} />
+                {game.isUnique && <FeaturedAccents />}
               </div>
 
-              {screenshots.length > 0 && (
+              {imageCount > 0 && (
                 <button
                   type="button"
                   className={styles.galleryShortcut}
                   onClick={() => openModal(0)}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <circle cx="8.5" cy="8.5" r="1.5" />
                     <path d="m21 15-5-5L5 21" />
                   </svg>
 
-                  <span>صور من اللعبة بعد التعريب: {screenshots.length}</span>
+                  <span>صور من اللعبة بعد التعريب: {imageCount}</span>
                 </button>
               )}
             </div>
 
             <div className={styles.heroContent}>
-
               <div className={styles.titleRow}>
                 <h1 className={styles.gameTitle}>
                   <bdi dir="ltr">{title}</bdi>
                 </h1>
 
-                {releaseYear && (
-                  <span className={styles.releaseYear}>{releaseYear}</span>
-                )}
+                {releaseYear && <span className={styles.releaseYear}>{releaseYear}</span>}
               </div>
 
               <p className={styles.description}>{description}</p>
@@ -350,12 +261,7 @@ const GameDetails = () => {
               <div className={styles.metaGrid}>
                 <div className={styles.metaCard}>
                   <div className={styles.metaIcon}>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M20 21a8 8 0 0 0-16 0" />
                       <circle cx="12" cy="7" r="4" />
                     </svg>
@@ -370,12 +276,7 @@ const GameDetails = () => {
 
                 <div className={styles.metaCard}>
                   <div className={styles.metaIcon}>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <rect x="3" y="4" width="18" height="16" rx="2" />
                       <path d="M8 2v4" />
                       <path d="M16 2v4" />
@@ -392,12 +293,7 @@ const GameDetails = () => {
 
                 <div className={styles.metaCard}>
                   <div className={styles.metaIcon}>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                       <path d="m16 5 3 3" />
                       <path d="M14 10 21 3" />
@@ -419,14 +315,10 @@ const GameDetails = () => {
                       href={downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.downloadButton}
+                      className={`${styles.downloadButton} ${game.isUnique ? styles.royalDownload : ""}`}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
+                      {game.isUnique && <FeaturedAccents compact />}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 3v12" />
                         <path d="m7 10 5 5 5-5" />
                         <path d="M5 21h14" />
@@ -441,14 +333,10 @@ const GameDetails = () => {
                       href={linuxDownload}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.downloadButton}
+                      className={`${styles.downloadButton} ${game.isUnique ? styles.royalDownload : ""}`}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
+                      {game.isUnique && <FeaturedAccents compact />}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 3v12" />
                         <path d="m7 10 5 5 5-5" />
                         <path d="M5 21h14" />
@@ -465,12 +353,7 @@ const GameDetails = () => {
                       rel="noopener noreferrer"
                       className={styles.nexusButton}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M14 3h7v7" />
                         <path d="M10 14 21 3" />
                         <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
@@ -491,23 +374,16 @@ const GameDetails = () => {
           <div className={styles.contentHeader}>
             <span className={styles.sectionEyebrow}>دليل الاستخدام</span>
 
-            <h2>عن التعريب والتثبيت</h2>
+            <h2>تفاصيل التعريب وطريقة تثبيته</h2>
 
-            <p>
-              اقرأ معلومات التعريب وخطوات التثبيت قبل تحميل ملفاته أو تشغيلها.
-            </p>
+            <p>تحقّق من توافق التعريب مع إصدار لعبتك، ثم اتّبع خطوات التثبيت.</p>
           </div>
 
           <div className={styles.detailsGrid}>
             <article className={styles.infoPanel}>
               <div className={styles.panelHeader}>
                 <div className={styles.panelIcon}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 16v-4" />
                     <path d="M12 8h.01" />
@@ -527,12 +403,7 @@ const GameDetails = () => {
               <article className={styles.installPanel}>
                 <div className={styles.panelHeader}>
                   <div className={styles.panelIcon}>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M9 11 12 14 22 4" />
                       <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                     </svg>
@@ -562,13 +433,9 @@ const GameDetails = () => {
         </div>
       </section>
 
-      <TrailerPlayer
-        key={game.folderName}
-        title={game.title}
-        url={game.trailerUrl}
-      />
+      <TrailerPlayer key={game.folderName} title={game.title} url={game.trailerUrl} />
 
-      {screenshots.length > 0 && (
+      {imageCount > 0 && (
         <section className={styles.gallerySection}>
           <div className={styles.galleryInner}>
             <div className={styles.galleryHeader}>
@@ -577,13 +444,11 @@ const GameDetails = () => {
 
                 <h2>صور من اللعبة بعد التعريب</h2>
 
-                <p>
-                  اضغط على أي صورة لعرضها بالحجم الكامل، ثم تنقّل بين الصور.
-                </p>
+                <p>اضغط على أي صورة لعرضها بالحجم الكامل، ثم تنقّل بين الصور.</p>
               </div>
 
               <div className={styles.galleryCount}>
-                <strong>{screenshots.length}</strong>
+                <strong>{imageCount}</strong>
                 <span>عدد الصور</span>
               </div>
             </div>
@@ -597,20 +462,11 @@ const GameDetails = () => {
                   onClick={() => openModal(index)}
                   aria-label={`فتح الصورة ${index + 1}`}
                 >
-                  <img
-                    src={image}
-                    alt={`صورة من تعريب ${title} رقم ${index + 1}`}
-                    loading="lazy"
-                  />
+                  <img src={image} alt={`صورة من تعريب ${title} رقم ${index + 1}`} loading="lazy" />
 
                   <div className={styles.thumbnailOverlay}>
                     <div className={styles.zoomButton}>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.35-4.35" />
                         <path d="M11 8v6" />
@@ -640,27 +496,22 @@ const GameDetails = () => {
             aria-modal="true"
             aria-label={`معرض صور ${title}`}
           >
-            <div
-              className={styles.modalTopBar}
-              onClick={(event) => event.stopPropagation()}
-            >
+            <div className={styles.modalTopBar} onClick={(event) => event.stopPropagation()}>
               <div className={styles.modalTitle}>
                 <strong>
                   <bdi dir="ltr">{title}</bdi>
                 </strong>
 
                 <span>
-                  {currentIndex + 1} من {screenshots.length}
+                  {currentIndex + 1} من {imageCount}
                 </span>
               </div>
 
               <div className={styles.modalActions}>
-                {screenshots.length > 1 && (
+                {imageCount > 1 && (
                   <button
                     type="button"
-                    className={`${styles.modalActionButton} ${
-                      isPlaying ? styles.activePlay : ""
-                    }`}
+                    className={`${styles.modalActionButton} ${isPlaying ? styles.activePlay : ""}`}
                     onClick={() => setIsPlaying((current) => !current)}
                     title="تشغيل تلقائي"
                   >
@@ -685,12 +536,7 @@ const GameDetails = () => {
                   onClick={closeModal}
                   aria-label="إغلاق"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M18 6 6 18" />
                     <path d="m6 6 12 12" />
                   </svg>
@@ -698,7 +544,7 @@ const GameDetails = () => {
               </div>
             </div>
 
-            {screenshots.length > 1 && (
+            {imageCount > 1 && (
               <>
                 <button
                   type="button"
@@ -709,12 +555,7 @@ const GameDetails = () => {
                   }}
                   aria-label="الصورة السابقة"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="m9 18 6-6-6-6" />
                   </svg>
                 </button>
@@ -728,12 +569,7 @@ const GameDetails = () => {
                   }}
                   aria-label="الصورة التالية"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="m15 18-6-6 6-6" />
                   </svg>
                 </button>
@@ -754,17 +590,12 @@ const GameDetails = () => {
                 draggable="false"
               />
 
-              {screenshots.length > 1 && (
-                <div className={styles.mobileSwipeHint}>
-                  اسحب للتنقل بين الصور
-                </div>
+              {imageCount > 1 && (
+                <div className={styles.mobileSwipeHint}>اسحب للتنقل بين الصور</div>
               )}
             </div>
 
-            <div
-              className={styles.modalProgress}
-              onClick={(event) => event.stopPropagation()}
-            >
+            <div className={styles.modalProgress} onClick={(event) => event.stopPropagation()}>
               {screenshots.map((_, index) => (
                 <button
                   type="button"
@@ -783,7 +614,7 @@ const GameDetails = () => {
           </div>,
           document.body,
         )}
-    </main>
+    </div>
   );
 };
 

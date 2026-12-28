@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
 
+// يعرض زر تبديل المظهر
 const ThemeToggle = ({ theme, onClick, className }) => {
   const isLight = theme === "light";
   return (
@@ -15,11 +16,27 @@ const ThemeToggle = ({ theme, onClick, className }) => {
       aria-pressed={isLight}
     >
       {isLight ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z" />
         </svg>
       ) : (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
         </svg>
@@ -28,12 +45,12 @@ const ThemeToggle = ({ theme, onClick, className }) => {
   );
 };
 
-const Navbar = () => {
-  const { pathname } = useLocation();
 
-  const [isOverHero, setIsOverHero] = useState(
-    () => window.scrollY + 74 < window.innerHeight,
-  );
+// يعرض شريط التنقل وقائمة الهاتف
+const Navbar = () => {
+  const { pathname, state } = useLocation();
+
+  const [isOverHero, setIsOverHero] = useState(() => window.scrollY + 74 < window.innerHeight);
 
   const [isOpen, setIsOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -42,11 +59,12 @@ const Navbar = () => {
     document.documentElement.dataset.theme === "light" ? "light" : "dark",
   );
 
+
+  // يبدّل المظهر ويحفظ الاختيار
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme =
-      next === "light" ? "light" : "";
+    document.documentElement.style.colorScheme = next === "light" ? "light" : "";
     try {
       localStorage.setItem("arabic-l10-theme", next);
     } catch {
@@ -55,19 +73,27 @@ const Navbar = () => {
     setTheme(next);
   };
 
+
+  // يغلق قائمة الهاتف
   const closeMenu = () => {
     setIsOpen(false);
   };
 
+
+  // يفتح قائمة الهاتف أو يغلقها
   const toggleMenu = () => {
     setIsOpen((prev) => !prev);
   };
 
+
+  // يمنع تمرير الخلفية أثناء فتح القائمة
   useEffect(() => {
     if (!isOpen) {
       return undefined;
     }
 
+
+    // يغلق القائمة بمفتاح الهروب
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setIsOpen(false);
@@ -89,7 +115,10 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
+
+  // يتابع تغيّر عرض النافذة
   useEffect(() => {
+    // يغلق قائمة الهاتف عند اتساع الشاشة
     const handleResize = () => {
       if (window.innerWidth > 820) {
         setIsOpen(false);
@@ -103,9 +132,13 @@ const Navbar = () => {
     };
   }, []);
 
+
+  // يربط ظهور الشريط بالتمرير وحجم الشاشة
   useEffect(() => {
     let frameId = null;
 
+
+    // يضبط ظهور الشريط حسب التمرير
     const updateNavbarFade = () => {
       frameId = null;
 
@@ -122,14 +155,13 @@ const Navbar = () => {
       const fadeEnd = 280;
       const scrollY = window.scrollY;
 
-      const progress = Math.min(
-        1,
-        Math.max(0, (scrollY - fadeStart) / (fadeEnd - fadeStart)),
-      );
+      const progress = Math.min(1, Math.max(0, (scrollY - fadeStart) / (fadeEnd - fadeStart)));
 
       setScrollProgress(progress);
     };
 
+
+    // يجدول تحديث الشريط للإطار التالي
     const requestFadeUpdate = () => {
       if (frameId !== null) {
         return;
@@ -162,6 +194,8 @@ const Navbar = () => {
 
   const navbarSurface = pathname === "/" && isOverHero ? "cinematic" : "light";
 
+
+  // يميّز رابط الصفحة الحالية
   const getNavLinkClass = ({ isActive }) =>
     isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink;
 
@@ -178,12 +212,7 @@ const Navbar = () => {
         }}
       >
         <div className={styles.navInner}>
-          <Link
-            to="/"
-            className={styles.logo}
-            onClick={closeMenu}
-            aria-label="Arabic L10 Hub"
-          >
+          <Link to="/" className={styles.logo} onClick={closeMenu} aria-label="Arabic L10 Hub">
             <img
               className={styles.logoMark}
               src={`${import.meta.env.BASE_URL}brand/arabic-l10-mark.webp`}
@@ -208,7 +237,7 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink to="/translations/" className={getNavLinkClass}>
+                <NavLink to="/translations/" state={state} className={getNavLinkClass}>
                   التعريبات
                 </NavLink>
               </li>
@@ -250,9 +279,7 @@ const Navbar = () => {
             <button
               ref={burgerRef}
               type="button"
-              className={`${styles.burgerButton} ${
-                isOpen ? styles.activeBurger : ""
-              }`}
+              className={`${styles.burgerButton} ${isOpen ? styles.activeBurger : ""}`}
               onClick={toggleMenu}
               aria-label={isOpen ? "إغلاق القائمة" : "فتح القائمة"}
               aria-expanded={isOpen}
@@ -329,12 +356,7 @@ const Navbar = () => {
           <nav aria-label="التنقل للجوال">
             <ul className={styles.mobileLinks}>
               <li>
-                <NavLink
-                  to="/"
-                  end
-                  className={getNavLinkClass}
-                  onClick={closeMenu}
-                >
+                <NavLink to="/" end className={getNavLinkClass} onClick={closeMenu}>
                   <span className={styles.mobileLinkIcon}>
                     <svg
                       viewBox="0 0 24 24"
@@ -357,6 +379,7 @@ const Navbar = () => {
               <li>
                 <NavLink
                   to="/translations/"
+                  state={state}
                   className={getNavLinkClass}
                   onClick={closeMenu}
                 >
@@ -380,11 +403,7 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink
-                  to="/about/"
-                  className={getNavLinkClass}
-                  onClick={closeMenu}
-                >
+                <NavLink to="/about/" className={getNavLinkClass} onClick={closeMenu}>
                   <span className={styles.mobileLinkIcon}>
                     <svg
                       viewBox="0 0 24 24"
@@ -406,11 +425,7 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink
-                  to="/contact/"
-                  className={getNavLinkClass}
-                  onClick={closeMenu}
-                >
+                <NavLink to="/contact/" className={getNavLinkClass} onClick={closeMenu}>
                   <span className={styles.mobileLinkIcon}>
                     <svg
                       viewBox="0 0 24 24"

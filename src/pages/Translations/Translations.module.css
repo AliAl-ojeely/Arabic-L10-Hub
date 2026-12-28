@@ -1,894 +1,728 @@
 .page {
-    width: 100%;
-    min-width: 0;
-    overflow-x: clip;
-    color: var(--text-primary);
-    background-color: var(--bg-color);
+  --intro-width: 1250px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
 }
 
 .page *,
 .page *::before,
 .page *::after {
-    box-sizing: border-box;
-}
-
-.heroSection {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: clamp(5rem, 9vw, 8rem) 2rem clamp(3rem, 6vw, 4.5rem);
-    background:
-        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.12), transparent 32%),
-        radial-gradient(circle at 85% 80%, rgba(0, 242, 254, 0.05), transparent 28%),
-        var(--bg-color);
-}
-
-.heroSection::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.18;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 65px 65px;
-    mask-image: linear-gradient(to bottom, #000, transparent);
-    pointer-events: none;
-}
-
-.heroSection::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: clamp(3rem, 8vw, 6rem);
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        var(--bg-color)
-    );
-    pointer-events: none;
-    z-index: 0;
-}
-
-.heroGlow {
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    top: -250px;
-    right: 12%;
-    border-radius: 50%;
-    background: rgba(37, 99, 235, 0.2);
-    filter: blur(100px);
-    pointer-events: none;
-}
-
-.heroContent {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.pageTitle {
-    margin: 0 0 1.25rem;
-    color: var(--text-primary);
-    font-size: clamp(2.7rem, 6vw, 4.8rem);
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-}
-
-.pageDescription {
-    max-width: 760px;
-    margin: 0 auto;
-    color: var(--text-secondary);
-    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-    line-height: 2;
+  box-sizing: border-box;
 }
 
 .contentSection {
-    width: 100%;
-    padding: clamp(2.5rem, 5vw, 4rem) 2rem clamp(5rem, 8vw, 8rem);
+  width: 100%;
+  padding: clamp(2.5rem, 5vw, 4rem) 2rem clamp(5rem, 8vw, 8rem);
 }
 
 .contentInner {
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
 }
 
 .toolbar {
-    width: 100%;
-    margin-bottom: 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .searchArea {
-    width: min(100%, 620px);
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
 }
 
 .searchInputWrapper {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .searchIcon {
-    position: absolute;
-    top: 50%;
-    right: 1.15rem;
-    width: 19px;
-    height: 19px;
-    transform: translateY(-50%);
-    color: var(--text-secondary);
-    pointer-events: none;
-    transition: color 0.25s ease;
+  position: absolute;
+  top: 50%;
+  right: 1.15rem;
+  width: 19px;
+  height: 19px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: color 0.25s ease;
 }
 
 .searchInput {
-    width: 100%;
-    height: 54px;
-    padding: 0 3.15rem 0 3rem;
-    border: 1px solid var(--surface-color-light);
-    border-radius: 14px;
-    outline: none;
-    background: var(--surface-color);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 0.95rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    transition:
-        border-color 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.25s ease;
+  width: 100%;
+  height: 54px;
+  padding: 0 3.15rem 0 3rem;
+  border: 1px solid var(--surface-color-light);
+  border-radius: 14px;
+  outline: none;
+  background: var(--surface-color);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .searchInput:hover {
-    border-color: rgba(37, 99, 235, 0.32);
+  border-color: rgba(37, 99, 235, 0.32);
 }
 
 .searchInput:focus {
-    border-color: rgba(37, 99, 235, 0.75);
-    background: rgba(37, 99, 235, 0.025);
-    box-shadow:
-        0 0 0 4px rgba(37, 99, 235, 0.09),
-        0 10px 30px rgba(0, 0, 0, 0.15);
+  border-color: rgba(37, 99, 235, 0.75);
+  background: rgba(37, 99, 235, 0.025);
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.09),
+    0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .searchInputWrapper:focus-within .searchIcon {
-    color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 .searchInput::placeholder {
-    color: var(--text-secondary);
-    opacity: 0.72;
+  color: var(--text-secondary);
+  opacity: 0.72;
 }
 
 .searchInput::-webkit-search-cancel-button {
-    display: none;
+  display: none;
 }
 
 .clearButton {
-    position: absolute;
-    top: 50%;
-    left: 0.75rem;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transform: translateY(-50%);
-    border: none;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.035);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition:
-        color 0.25s ease,
-        background-color 0.25s ease,
-        transform 0.25s ease;
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .clearButton svg {
-    width: 16px;
-    height: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 .clearButton:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-50%) scale(1.05);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-50%) scale(1.05);
 }
 
 .resultsBadge {
-    min-width: 124px;
-    padding: 0.85rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    border: 1px solid var(--surface-color-light);
-    border-radius: 16px;
-    background: var(--surface-color);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
-    flex-shrink: 0;
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .resultsBadgeNumber {
-    color: var(--accent-color);
-    font-size: 1.35rem;
-    font-weight: 900;
-    line-height: 1;
+  color: var(--ink-gold);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .resultsBadgeLabel {
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.4;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .gridContainer {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .gameCard {
-    position: relative;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--surface-color-light);
-    border-radius: 18px;
-    background: var(--surface-color);
-    color: inherit;
-    text-decoration: none;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
-    transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--surface-color-light);
+  border-radius: 8px;
+  background: var(--surface-color);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
-.gameCard:hover {
-    transform: translateY(-8px);
-    border-color: rgba(37, 99, 235, 0.6);
-    box-shadow:
-        0 22px 45px rgba(0, 0, 0, 0.28),
-        0 0 25px rgba(37, 99, 235, 0.08);
+.gameCard:not(.uniqueCard):is(:hover, :focus-visible) {
+  border-color: #3883ff;
+  outline-color: #3883ff;
+  box-shadow:
+    0 8px 28px #2563eb38,
+    0 0 0 1px #3883ff;
 }
-
 
 .uniqueCard {
-    border-color: rgba(245, 190, 60, 0.72);
+  border-color: rgba(245, 190, 60, 0.72);
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(245, 190, 60, 0.035),
-            transparent 30%
-        ),
-        var(--surface-color);
+  background:
+    linear-gradient(180deg, rgba(245, 190, 60, 0.035), transparent 30%), var(--surface-color);
 
-    box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.22),
-        0 0 0 1px rgba(245, 190, 60, 0.14),
-        0 0 30px rgba(245, 190, 60, 0.14);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(245, 190, 60, 0.14),
+    0 0 30px rgba(245, 190, 60, 0.14);
 
-    animation:
-        uniqueCardGlow
-        3.6s
-        ease-in-out
-        infinite;
+  animation: uniqueCardGlow 3.6s ease-in-out infinite;
 }
 
 .uniqueCard::after {
-    content: '';
+  content: "";
 
-    position: absolute;
-    inset: 0;
-    z-index: 2;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
 
-    border-radius: inherit;
+  border-radius: inherit;
 
-    box-shadow:
-        inset 0 0 28px rgba(245, 190, 60, 0.055);
+  box-shadow: inset 0 0 28px rgba(245, 190, 60, 0.055);
 
-    pointer-events: none;
+  pointer-events: none;
 }
 
-.uniqueCard:hover {
-    border-color: rgba(255, 205, 82, 0.92);
+.uniqueCard:is(:hover, :focus-visible) {
+  animation: none;
+  border-color: #ffcd52;
+  outline-color: var(--ink-gold);
 
-    box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.3),
-        0 0 0 1px rgba(255, 214, 107, 0.2),
-        0 0 38px rgba(245, 190, 60, 0.2);
+  box-shadow:
+    0 15px 36px #9d69122b,
+    0 0 0 1px #ffcd52,
+    0 0 38px rgba(245, 190, 60, 0.2);
 }
 
 .uniqueCard .translationLabel,
 .uniqueCard .viewDetails {
-    color: #f3c75f;
-}
-
-/* Royal ribbon accents echo the About page crown. */
-.uniqueRibbons {
-    position: absolute;
-    top: 0;
-    left: 0.95rem;
-    z-index: 5;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 8px;
-    width: 52px;
-    height: 48px;
-    isolation: isolate;
-    pointer-events: none;
-    filter: drop-shadow(0 0 7px rgba(255, 200, 65, 0.58));
-}
-
-.uniqueRibbons::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -10px -12px -12px;
-    background: radial-gradient(ellipse at 50% 15%, rgba(255, 206, 83, 0.42), transparent 65%);
-    animation: uniqueRibbonAura 3.2s ease-in-out infinite;
-}
-
-.uniqueRibbons::after {
-    content: "✦";
-    position: absolute;
-    top: 18px;
-    right: -4px;
-    color: #fff4c0;
-    font-size: 11px;
-    text-shadow: 0 0 7px rgba(255, 212, 98, 0.9);
-    animation: uniqueRibbonTwinkle 2.2s ease-in-out infinite;
-}
-
-.uniqueRibbon {
-    display: block;
-    width: 15px;
-    height: 38px;
-    flex-shrink: 0;
-    background: linear-gradient(155deg, #fff0b3, #e4ac34 53%, #a36c0c);
-    border: 1px solid rgba(255, 231, 161, 0.65);
-    clip-path: polygon(0 0, 100% 0, 100% 79%, 50% 100%, 0 79%);
-    transform-origin: top center;
-    animation: uniqueRibbonShimmer 3.2s ease-in-out infinite;
-}
-
-.uniqueRibbon:nth-child(2) {
-    height: 32px;
-    animation-delay: -1.6s;
-}
-
-/* Continuous flakes stay within the poster, not the entire card. */
-.uniqueConfetti {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.uniqueConfetti span {
-    position: absolute;
-    top: -12px;
-    left: var(--x, 50%);
-    width: 5px;
-    height: 8px;
-    opacity: 0;
-    border-radius: 1px;
-    background: linear-gradient(145deg, #fff9da, #e1a51b);
-    box-shadow: 0 0 7px rgba(255, 192, 40, 0.55);
-    animation: uniqueGoldenFall var(--duration, 5.5s) linear var(--delay, 0s) infinite;
-}
-
-.uniqueConfetti span:nth-child(3n) {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #ffefaa;
-}
-
-.uniqueConfetti span:nth-child(4n) {
-    width: 7px;
-    height: 7px;
-    clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
-}
-
-.uniqueConfetti span:nth-child(1)  { --x: 8%;  --duration: 4.8s; --delay: -1.0s; --drift: 14px; --rot: 250deg; }
-.uniqueConfetti span:nth-child(2)  { --x: 20%; --duration: 6.0s; --delay: -4.3s; --drift: -20px; --rot: -290deg; }
-.uniqueConfetti span:nth-child(3)  { --x: 33%; --duration: 5.2s; --delay: -2.9s; --drift: 18px; --rot: 320deg; }
-.uniqueConfetti span:nth-child(4)  { --x: 47%; --duration: 5.6s; --delay: -3.4s; --drift: -12px; --rot: -245deg; }
-.uniqueConfetti span:nth-child(5)  { --x: 58%; --duration: 6.4s; --delay: -1.9s; --drift: 16px; --rot: 305deg; }
-.uniqueConfetti span:nth-child(6)  { --x: 70%; --duration: 4.5s; --delay: -2.6s; --drift: -18px; --rot: -270deg; }
-.uniqueConfetti span:nth-child(7)  { --x: 84%; --duration: 5.8s; --delay: -4.9s; --drift: 17px; --rot: 340deg; }
-.uniqueConfetti span:nth-child(8)  { --x: 94%; --duration: 6.2s; --delay: -3.2s; --drift: -23px; --rot: -300deg; }
-.uniqueConfetti span:nth-child(9)  { --x: 12%; --duration: 6.7s; --delay: -5.5s; --drift: 24px; --rot: 280deg; }
-.uniqueConfetti span:nth-child(10) { --x: 25%; --duration: 5.3s; --delay: -0.8s; --drift: 12px; --rot: -350deg; }
-.uniqueConfetti span:nth-child(11) { --x: 43%; --duration: 4.9s; --delay: -3.6s; --drift: -15px; --rot: 260deg; }
-.uniqueConfetti span:nth-child(12) { --x: 61%; --duration: 6.5s; --delay: -4.8s; --drift: 20px; --rot: -325deg; }
-.uniqueConfetti span:nth-child(13) { --x: 77%; --duration: 5.5s; --delay: -1.5s; --drift: -13px; --rot: 305deg; }
-.uniqueConfetti span:nth-child(14) { --x: 91%; --duration: 4.7s; --delay: -2.2s; --drift: 11px; --rot: -280deg; }
-
-@keyframes uniqueGoldenFall {
-    0% {
-        top: -12px;
-        opacity: 0;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.65);
-    }
-    10% { opacity: 0.95; }
-    82% { opacity: 0.8; }
-    100% {
-        top: calc(100% + 12px);
-        opacity: 0;
-        transform: translate3d(var(--drift, 0px), 0, 0) rotate(var(--rot, 290deg)) scale(0.85);
-    }
-}
-
-@keyframes uniqueRibbonAura {
-    0%, 100% { opacity: 0.45; transform: scale(0.85); }
-    50% { opacity: 1; transform: scale(1.13); }
-}
-
-@keyframes uniqueRibbonShimmer {
-    0%, 100% { filter: brightness(0.94); transform: scaleY(1); }
-    50% { filter: brightness(1.22); transform: scaleY(1.07); }
-}
-
-@keyframes uniqueRibbonTwinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  color: #f3c75f;
 }
 
 @keyframes uniqueCardGlow {
-    0%,
-    100% {
-        border-color: rgba(245, 190, 60, 0.62);
+  0%,
+  100% {
+    border-color: rgba(245, 190, 60, 0.62);
 
-        box-shadow:
-            0 16px 38px rgba(0, 0, 0, 0.22),
-            0 0 0 1px rgba(245, 190, 60, 0.11),
-            0 0 22px rgba(245, 190, 60, 0.1);
-    }
+    box-shadow:
+      0 16px 38px rgba(0, 0, 0, 0.22),
+      0 0 0 1px rgba(245, 190, 60, 0.11),
+      0 0 22px rgba(245, 190, 60, 0.1);
+  }
 
-    50% {
-        border-color: rgba(255, 213, 103, 0.9);
+  50% {
+    border-color: rgba(255, 213, 103, 0.9);
 
-        box-shadow:
-            0 18px 42px rgba(0, 0, 0, 0.26),
-            0 0 0 1px rgba(255, 218, 120, 0.2),
-            0 0 38px rgba(245, 190, 60, 0.2);
-    }
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.26),
+      0 0 0 1px rgba(255, 218, 120, 0.2),
+      0 0 38px rgba(245, 190, 60, 0.2);
+  }
 }
 
 .posterContainer {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
-    background: #0b0b0e;
-}
-
-
-.uniqueCard .posterContainer {
-    overflow: hidden;
-
-    border-radius:
-        17px
-        17px
-        0
-        0;
-}
-
-.uniqueCard .posterImage {
-    border-radius:
-        17px
-        17px
-        0
-        0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #0b0b0e;
 }
 
 .posterImage {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    transition:
-        transform 0.65s ease,
-        filter 0.65s ease;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition:
+    transform 0.65s ease,
+    filter 0.65s ease;
 }
 
 .gameCard:hover .posterImage {
-    transform: scale(1.055);
+  transform: scale(1.02);
 }
 
 .posterGradient {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(7, 7, 10, 0.7), transparent 38%);
-    opacity: 0.7;
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 7, 10, 0.7), transparent 38%);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .newBadge {
-    z-index: 4;
-    position: absolute;
-    top: 0.9rem;
-    right: 0.9rem;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    background: rgba(37, 99, 235, 0.92);
-    color: white;
-    font-size: 0.66rem;
-    font-weight: 800;
-    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
-    backdrop-filter: blur(10px);
+  z-index: 4;
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background: #1643a3;
+  color: white;
+  font-size: 0.66rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+  backdrop-filter: blur(10px);
 }
 
 .gameInfo {
-    flex: 1;
-    min-width: 0;
-    padding: 1.25rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1.2rem 1.2rem;
 }
 
 .translationLabel {
-    display: block;
-    margin-bottom: 0.45rem;
-    color: var(--accent-color);
-    font-size: 0.66rem;
-    font-weight: 800;
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 
 .gameTitle {
-    margin: 0 0 1.1rem;
-    color: var(--text-primary);
-    font-size: 1.05rem;
-    font-weight: 750;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .gameMeta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: auto;
-    color: var(--text-secondary);
-    font-size: 0.68rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
 }
 
 .gameMeta > span:first-child {
-    min-width: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .gameMeta svg {
-    width: 13px;
-    height: 13px;
-    flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .viewDetails {
-    flex-shrink: 0;
-    color: var(--text-secondary);
-    font-weight: 600;
-    transition: color 0.25s ease;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: color 0.25s ease;
 }
 
-.gameCard:hover .viewDetails {
-    color: var(--accent-color);
+.gameCard:not(.uniqueCard):is(:hover, :focus-visible) .viewDetails {
+  color: var(--accent-color);
 }
 
 .stateCard {
-    width: min(100%, 680px);
-    margin: 2rem auto;
-    padding: clamp(2.5rem, 5vw, 4rem);
-    border: 1px dashed var(--surface-color-light);
-    border-radius: 20px;
-    background: var(--surface-color);
-    text-align: center;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+  width: min(100%, 680px);
+  margin: 2rem auto;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border: 1px dashed var(--surface-color-light);
+  border-radius: 20px;
+  background: var(--surface-color);
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
 }
 
 .stateIcon {
-    width: 62px;
-    height: 62px;
-    margin: 0 auto 1.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(37, 99, 235, 0.22);
-    border-radius: 18px;
-    background: rgba(37, 99, 235, 0.07);
-    color: var(--accent-color);
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 18px;
+  background: rgba(37, 99, 235, 0.07);
+  color: var(--accent-color);
 }
 
 .stateIcon svg {
-    width: 27px;
-    height: 27px;
+  width: 27px;
+  height: 27px;
 }
 
 .stateCard h2 {
-    margin: 0 0 0.8rem;
-    color: var(--text-primary);
-    font-size: 1.5rem;
+  margin: 0 0 0.8rem;
+  color: var(--text-primary);
+  font-size: 1.5rem;
 }
 
 .stateCard p {
-    max-width: 520px;
-    margin: 0 auto 1.7rem;
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-    line-height: 1.9;
+  max-width: 520px;
+  margin: 0 auto 1.7rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.9;
 }
 
 .stateCard p strong {
-    color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .stateButton {
-    min-height: 44px;
-    padding: 0.7rem 1.15rem;
-    border: 1px solid rgba(37, 99, 235, 0.45);
-    border-radius: 10px;
-    background: rgba(37, 99, 235, 0.08);
-    color: var(--accent-color);
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 750;
-    cursor: pointer;
-    transition:
-        transform 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease,
-        background-color 0.25s ease;
+  min-height: 44px;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid rgba(37, 99, 235, 0.45);
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--accent-color);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .stateButton:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-color);
-    background: var(--accent-color);
-    color: white;
-}
-
-.skeletonCard {
-    overflow: hidden;
-    border: 1px solid var(--surface-color-light);
-    border-radius: 18px;
-    background: var(--surface-color);
-}
-
-.skeletonPoster {
-    aspect-ratio: 3 / 4;
-    background: linear-gradient(100deg, #111 30%, var(--surface-color-light) 45%, #111 60%);
-    background-size: 200% 100%;
-    animation: skeletonLoading 1.4s infinite;
-}
-
-.skeletonInfo {
-    padding: 1.25rem;
-}
-
-.skeletonInfo span {
-    display: block;
-    height: 11px;
-    margin-bottom: 0.8rem;
-    border-radius: 999px;
-    background: var(--surface-color-light);
-}
-
-.skeletonInfo span:first-child {
-    width: 75%;
-}
-
-.skeletonInfo span:last-child {
-    width: 45%;
-}
-
-@keyframes skeletonLoading {
-    to {
-        background-position-x: -200%;
-    }
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: white;
 }
 
 @media (max-width: 1100px) {
-    .gridContainer {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  .gridContainer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 850px) {
-    .heroSection {
-        padding-top: 5rem;
-        padding-bottom: 4rem;
-    }
+  .contentSection {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 
-    .contentSection {
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
 
-    .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
+  .resultsBadge {
+    flex-basis: 100%;
+  }
 
-    .searchArea {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .resultsBadge {
-        align-self: center;
-    }
-
-    .gridContainer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .gridContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
-    .heroSection {
-        padding: 4.5rem 1rem 3.5rem;
-    }
+  .contentSection {
+    padding: 2.5rem 1rem 5rem;
+  }
 
-    .pageTitle {
-        font-size: clamp(2.4rem, 11vw, 3.3rem);
-    }
+  .toolbar {
+    margin-bottom: 1rem;
+  }
 
-    .pageDescription {
-        max-width: 480px;
-        font-size: 0.92rem;
-        line-height: 1.9;
-    }
+  .searchInput {
+    height: 52px;
+    font-size: 0.9rem;
+  }
 
-    .contentSection {
-        padding: 2.5rem 1rem 5rem;
-    }
+  .resultsBadgeNumber {
+    font-size: 1.2rem;
+  }
 
-    .toolbar {
-        margin-bottom: 2rem;
-    }
+  .gridContainer {
+    gap: 0.75rem;
+  }
 
-    .searchInput {
-        height: 52px;
-        font-size: 0.9rem;
-    }
+  .gameCard {
+    width: min(100%, 390px);
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .resultsBadge {
-        min-width: 112px;
-        padding: 0.8rem 1rem;
-    }
+  .gameInfo {
+    padding: 0.75rem;
+  }
 
-    .resultsBadgeNumber {
-        font-size: 1.2rem;
-    }
+  .gameTitle {
+    font-size: 0.95rem;
+  }
 
-    .gridContainer {
-        grid-template-columns: 1fr;
-        gap: 1.35rem;
-    }
+  .gameMeta {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .translationLabel {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .newBadge {
+    top: 0.4rem;
+    right: 0.4rem;
+    padding: 0.25rem 0.45rem;
+  }
 
-    .gameCard,
-    .skeletonCard {
-        width: min(100%, 390px);
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .gameInfo {
-        padding: 1.2rem;
-    }
-
-    .gameTitle {
-        font-size: 1.05rem;
-    }
-
-    .stateCard {
-        padding: 2.5rem 1.25rem;
-        border-radius: 18px;
-    }
+  .stateCard {
+    padding: 2.5rem 1.25rem;
+    border-radius: 18px;
+  }
 }
 
 @media (max-width: 400px) {
-    .heroSection {
-        padding: 4rem 0.75rem 3.25rem;
-    }
+  .contentSection {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
 
-    .pageTitle {
-        font-size: 2.25rem;
-    }
+  .searchInput {
+    padding-right: 2.9rem;
+  }
 
-    .pageDescription {
-        font-size: 0.86rem;
-    }
+  .searchIcon {
+    right: 1rem;
+    width: 18px;
+    height: 18px;
+  }
 
-    .contentSection {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-    }
+  .resultsBadgeLabel {
+    font-size: 0.68rem;
+  }
 
-    .searchInput {
-        padding-right: 2.9rem;
-    }
+  .gameCard {
+    max-width: 340px;
+  }
 
-    .searchIcon {
-        right: 1rem;
-        width: 18px;
-        height: 18px;
-    }
-
-    .resultsBadge {
-        min-width: 104px;
-        border-radius: 14px;
-    }
-
-    .resultsBadgeLabel {
-        font-size: 0.68rem;
-    }
-
-    .gameCard,
-    .skeletonCard {
-        max-width: 340px;
-    }
-
-    .gameMeta {
-        font-size: 0.64rem;
-    }
+  .gameMeta {
+    font-size: 0.64rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .posterImage,
-    .gameCard,
-    .clearButton,
-    .stateButton {
-        transition: none;
-    }
+  .posterImage,
+  .gameCard,
+  .clearButton,
+  .stateButton {
+    transition: none;
+  }
 
-    .skeletonPoster,
-    .uniqueCard,
-    .uniqueRibbons::before,
-    .uniqueRibbons::after,
-    .uniqueRibbon,
-    .uniqueConfetti span {
-        animation: none;
-    }
+  .uniqueCard {
+    animation: none;
+  }
 
-    .uniqueConfetti {
-        display: none;
-    }
-
-    .gameCard:hover,
-    .stateButton:hover {
-        transform: none;
-    }
+  .gameCard:hover,
+  .stateButton:hover {
+    transform: none;
+  }
 }
 
 /* AL10_LIGHT_THEME_START */
-:global(html[data-theme="light"]) .clearButton { background: #edf2fa; }
-:global(html[data-theme="light"]) .clearButton:hover { background: #e4eaf5; }
-:global(html[data-theme="light"]) .posterContainer { background: #edf2f9; }
-:global(html[data-theme="light"]) .skeletonPoster {
-  background: linear-gradient(100deg, #edf1f7 30%, #dee6f0 45%, #edf1f7 60%);
-  background-size: 200% 100%;
+:global(html[data-theme="light"]) .clearButton {
+  background: #edf2fa;
+}
+:global(html[data-theme="light"]) .clearButton:hover {
+  background: #e4eaf5;
+}
+:global(html[data-theme="light"]) .posterContainer {
+  background: #edf2f9;
 }
 :global(html[data-theme="light"]) .uniqueCard .translationLabel,
-:global(html[data-theme="light"]) .uniqueCard .viewDetails { color: #935a0c; }
+:global(html[data-theme="light"]) .uniqueCard .viewDetails {
+  color: #935a0c;
+}
 /* AL10_LIGHT_THEME_END */
+
+.contentSection {
+  padding-block-start: 2rem;
+}
+
+:global(html[data-theme="light"]) .gameCard:not(.uniqueCard):not(:hover, :focus-visible) {
+  box-shadow:
+    0 3px 6px #172a460d,
+    0 14px 26px -10px #172a4647;
+}
+:global(html[data-theme="light"]) .searchInput:not(:focus) {
+  box-shadow: 0 8px 22px -6px #22396130;
+}
+@media (max-width: 480px) {
+  .resultsBadge {
+    gap: 0.35rem;
+  }
+  .searchInput::placeholder {
+    font-size: 0.76rem;
+  }
+}
+
+.filters {
+  position: relative;
+  z-index: 8;
+  flex: none;
+}
+
+.filterTrigger,
+.filterPanel button,
+.onlyFeatured {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filterTrigger {
+  height: 54px;
+  background: var(--surface-color);
+  border-color: var(--surface-color-light);
+  border-radius: 14px;
+  min-width: 11rem;
+  justify-content: space-between;
+}
+
+.filterTrigger svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.filterTrigger svg:last-child {
+  width: 16px;
+}
+.filterTrigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.filterTrigger:is(:hover, [aria-expanded="true"], [data-active="true"]) {
+  border-color: var(--ink-gold);
+  color: var(--ink-gold);
+}
+
+.filterPanel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-start: 0;
+  width: min(20rem, 100vw - 2rem);
+  padding: 0.65rem;
+  max-height: 68svh;
+  overflow-y: auto;
+  background: var(--surface-color);
+  border: 1px solid var(--surface-color-light);
+  border-radius: 16px;
+  box-shadow:
+    0 16px 48px #0004,
+    0 3px 8px #0002;
+}
+
+.onlyFeatured {
+  justify-content: start;
+  font-weight: 600;
+}
+.onlyFeatured input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink-gold);
+}
+.orderOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding-block: 0.6rem;
+  margin-block: 0.3rem;
+  border-block: 1px solid var(--surface-color-light);
+}
+.filterPanel button:hover,
+.onlyFeatured:hover {
+  background: var(--surface-color-light);
+}
+.orderOptions button[aria-pressed="true"] {
+  background: #d29b3017;
+  border-color: var(--ink-gold);
+  color: var(--ink-gold);
+}
+.filterPanel .reset {
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 850px) {
+  .toolbar {
+    position: relative;
+    z-index: 8;
+  }
+  .filters {
+    position: static;
+  }
+  .filterPanel {
+    inset-inline: auto 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .filterTrigger {
+    min-width: 0;
+    height: 52px;
+    gap: 0.25rem;
+    padding-inline: 0.65rem;
+  }
+  .filterTrigger span {
+    display: none;
+  }
+  .orderOptions button {
+    padding-inline: 0.25rem;
+  }
+  .filterPanel {
+    width: min(20rem, 100vw - 2.5rem);
+  }
+  .searchInput {
+    padding-inline: 2.5rem;
+  }
+}

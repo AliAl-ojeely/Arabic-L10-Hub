@@ -1,81 +1,151 @@
-@keyframes pageFadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(15px);
-    }
+.page-transition {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
 
-    100% {
-        opacity: 1;
-        transform: none;
-    }
+.seo-static,
+.seo-not-found {
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto;
+  line-height: 1.8;
+}
+.seo-static a,
+.seo-not-found a {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+.seo-static nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.seo-static img {
+  max-width: min(100%, 320px);
+  height: auto;
+}
+.seo-static ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+}
+
+.seo-not-found {
+  padding-block: 7rem 4rem;
+  min-height: 60svh;
+}
+
+.page-intro {
+  width: min(100% - 2rem, var(--intro-width));
+  margin-inline: auto;
+  padding-block: clamp(6rem, 9vw, 8rem) 1.5rem;
+  border-block-end: 1px solid var(--surface-color-light);
+}
+
+.page-intro h1,
+.seo-not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.45;
+}
+
+.page-intro p {
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin: 0.5rem 0 0;
+}
+
+@media (min-width: 769px) {
+  .page-intro {
+    width: min(100% - 4rem, var(--intro-width));
+  }
+}
+
+.seo-not-found a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-gold);
+}
+
+.library-splash {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.2rem;
+  width: 100%;
+  margin: 0;
+  font-weight: 600;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at center, #d9a34915, transparent 55%), var(--bg-color);
+}
+
+.library-splash::after {
+  content: "";
+  width: 12rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ink-gold), #d6a14d);
+  transform-origin: right;
+  animation: fill-library 3s linear both;
+}
+
+@keyframes fill-library {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+main[data-entrance="rise"] {
+  --entry: rise;
+}
+main[data-entrance="glide"] {
+  --entry: glide;
+}
+main[data-entrance="settle"] {
+  --entry: settle;
+}
+main[data-entrance="focus-in"] {
+  --entry: focus-in;
+}
+main[data-entrance="unfold"] {
+  --entry: unfold;
 }
 
 .page-transition {
-    animation: pageFadeInUp 0.8s ease-out forwards;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  animation: var(--entry) 440ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transform-origin: center top;
 }
 
-.global-loading-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: var(--bg-color);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes glide {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 0 100%);
+  }
 }
 
-.custom-spinner {
-    width: 60px;
-    height: 60px;
-    border: 4px solid var(--surface-color-light);
-    border-top: 4px solid var(--accent-color);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 2rem;
+.page-transition:has([data-restored-library]) {
+  animation: none;
 }
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-.loading-text {
-    color: var(--text-primary);
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-    animation: pulseText 1.5s infinite;
-}
-
-@keyframes pulseText {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.5;
-    }
-}
-.seo-static, .seo-not-found {
-    width: min(100% - 2rem, 72rem);
-    margin: 2rem auto;
-    line-height: 1.8;
-}
-.seo-static a, .seo-not-found a { color: var(--accent-color); text-decoration: underline; }
-.seo-static nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-.seo-static img { max-width: min(100%, 320px); height: auto; }
-.seo-static ul { list-style: disc; padding-inline-start: 1.5rem; }

@@ -1,0 +1,263 @@
+/* Royal ribbon accents echo the About page crown. */
+.uniqueRibbons {
+  position: absolute;
+  top: 0;
+  left: 0.95rem;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  width: 52px;
+  height: 48px;
+  isolation: isolate;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(255, 200, 65, 0.58));
+}
+
+.uniqueRibbons::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px -12px -12px;
+  background: radial-gradient(ellipse at 50% 15%, rgba(255, 206, 83, 0.42), transparent 65%);
+  animation: uniqueRibbonAura 3.2s ease-in-out infinite;
+}
+
+.uniqueRibbons::after {
+  content: "✦";
+  position: absolute;
+  top: 18px;
+  right: -4px;
+  color: #fff4c0;
+  font-size: 11px;
+  text-shadow: 0 0 7px rgba(255, 212, 98, 0.9);
+  animation: uniqueRibbonTwinkle 2.2s ease-in-out infinite;
+}
+
+.uniqueRibbon {
+  display: block;
+  width: 15px;
+  height: 38px;
+  flex-shrink: 0;
+  background: linear-gradient(155deg, #fff0b3, #e4ac34 53%, #a36c0c);
+  border: 1px solid rgba(255, 231, 161, 0.65);
+  clip-path: polygon(0 0, 100% 0, 100% 79%, 50% 100%, 0 79%);
+  transform-origin: top center;
+  animation: uniqueRibbonShimmer 3.2s ease-in-out infinite;
+}
+
+.uniqueRibbon:nth-child(2) {
+  height: 32px;
+  animation-delay: -1.6s;
+}
+
+.uniqueConfetti {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.uniqueConfetti span {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: 5px;
+  height: 8px;
+  opacity: 0;
+  border-radius: 1px;
+  background: linear-gradient(145deg, #fff9da, #e1a51b);
+  box-shadow: 0 0 7px rgba(255, 192, 40, 0.55);
+  animation: uniqueGoldenFall var(--duration, 5.5s) linear var(--delay, 0s) infinite;
+}
+
+.uniqueConfetti span:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffefaa;
+}
+
+.uniqueConfetti span:nth-child(4n) {
+  width: 7px;
+  height: 7px;
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+}
+
+.uniqueConfetti span:nth-child(1) {
+  --x: 8%;
+  --duration: 4.8s;
+  --delay: -1s;
+  --drift: 14px;
+  --rot: 250deg;
+}
+.uniqueConfetti span:nth-child(2) {
+  --x: 20%;
+  --duration: 6s;
+  --delay: -4.3s;
+  --drift: -20px;
+  --rot: -290deg;
+}
+.uniqueConfetti span:nth-child(3) {
+  --x: 33%;
+  --duration: 5.2s;
+  --delay: -2.9s;
+  --drift: 18px;
+  --rot: 320deg;
+}
+.uniqueConfetti span:nth-child(4) {
+  --x: 47%;
+  --duration: 5.6s;
+  --delay: -3.4s;
+  --drift: -12px;
+  --rot: -245deg;
+}
+.uniqueConfetti span:nth-child(5) {
+  --x: 58%;
+  --duration: 6.4s;
+  --delay: -1.9s;
+  --drift: 16px;
+  --rot: 305deg;
+}
+.uniqueConfetti span:nth-child(6) {
+  --x: 70%;
+  --duration: 4.5s;
+  --delay: -2.6s;
+  --drift: -18px;
+  --rot: -270deg;
+}
+.uniqueConfetti span:nth-child(7) {
+  --x: 84%;
+  --duration: 5.8s;
+  --delay: -4.9s;
+  --drift: 17px;
+  --rot: 340deg;
+}
+.uniqueConfetti span:nth-child(8) {
+  --x: 94%;
+  --duration: 6.2s;
+  --delay: -3.2s;
+  --drift: -23px;
+  --rot: -300deg;
+}
+.uniqueConfetti span:nth-child(9) {
+  --x: 12%;
+  --duration: 6.7s;
+  --delay: -5.5s;
+  --drift: 24px;
+  --rot: 280deg;
+}
+.uniqueConfetti span:nth-child(10) {
+  --x: 25%;
+  --duration: 5.3s;
+  --delay: -0.8s;
+  --drift: 12px;
+  --rot: -350deg;
+}
+.uniqueConfetti span:nth-child(11) {
+  --x: 43%;
+  --duration: 4.9s;
+  --delay: -3.6s;
+  --drift: -15px;
+  --rot: 260deg;
+}
+.uniqueConfetti span:nth-child(12) {
+  --x: 61%;
+  --duration: 6.5s;
+  --delay: -4.8s;
+  --drift: 20px;
+  --rot: -325deg;
+}
+.uniqueConfetti span:nth-child(13) {
+  --x: 77%;
+  --duration: 5.5s;
+  --delay: -1.5s;
+  --drift: -13px;
+  --rot: 305deg;
+}
+.uniqueConfetti span:nth-child(14) {
+  --x: 91%;
+  --duration: 4.7s;
+  --delay: -2.2s;
+  --drift: 11px;
+  --rot: -280deg;
+}
+
+@keyframes uniqueGoldenFall {
+  0% {
+    top: -12px;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.65);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.8;
+  }
+  100% {
+    top: calc(100% + 12px);
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 0, 0) rotate(var(--rot, 290deg)) scale(0.85);
+  }
+}
+
+@keyframes uniqueRibbonAura {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.13);
+  }
+}
+
+@keyframes uniqueRibbonShimmer {
+  0%,
+  100% {
+    filter: brightness(0.94);
+    transform: scaleY(1);
+  }
+  50% {
+    filter: brightness(1.22);
+    transform: scaleY(1.07);
+  }
+}
+
+@keyframes uniqueRibbonTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+.compact {
+  left: 7px;
+  transform: scale(0.68);
+  transform-origin: top left;
+}
+
+.compact + .uniqueConfetti {
+  opacity: 0.55;
+  mask-image: linear-gradient(to right, black, transparent 35% 78%, black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uniqueRibbons::before,
+  .uniqueRibbons::after,
+  .uniqueRibbon {
+    animation: none;
+  }
+  .uniqueConfetti {
+    display: none;
+  }
+}

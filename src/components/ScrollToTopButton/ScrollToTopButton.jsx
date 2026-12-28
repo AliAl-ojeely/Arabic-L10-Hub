@@ -3,18 +3,25 @@ import styles from "./ScrollToTopButton.module.css";
 
 const SHOW_AFTER_PX = 360;
 
-/** One floating button for every route, mounted once from App.jsx. */
+
+// يعرض زر العودة إلى الأعلى
 export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
 
+
+  // يتابع التمرير وينظّف مستمعاته
   useEffect(() => {
     let frameId = 0;
 
+
+    // يحدّد متى يظهر الزر
     const updateVisibility = () => {
       frameId = 0;
       setVisible(window.scrollY > SHOW_AFTER_PX);
     };
 
+
+    // يجدول تحديث الزر عند التمرير
     const onScroll = () => {
       if (frameId === 0) {
         frameId = window.requestAnimationFrame(updateVisibility);
@@ -33,10 +40,10 @@ export default function ScrollToTopButton() {
     };
   }, []);
 
+
+  // يعيد الصفحة إلى الأعلى
   const scrollToTop = () => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     window.scrollTo({
       top: 0,
