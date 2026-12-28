@@ -1,9 +1,8 @@
-import Translation from "../models/Translation.js";
-
 // Shared catalog for the browser and the static SEO build.
 export const rawTranslations = [
   {
     id: 1,
+    translationVersion: "1.0.0",
     folderName: "Partisans 1941",
     title: "Partisans 1941",
     releaseYear: "2020",
@@ -12,7 +11,7 @@ export const rawTranslations = [
     description:
       "لعبة تخفٍّ وتكتيك في الوقت الفعلي، تدور أحداثها على الجبهة الشرقية خلال الحرب العالمية الثانية. يشمل التعريب ترجمة شاملة للقوائم والمهام وحوارات الشخصيات، لتقديم تجربة لعب متكاملة وواضحة باللغة العربية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج WinRAR أو 7-Zip لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -20,15 +19,7 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "partisans-1941.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: ["توطين النصوص", "تعديل الخطوط"],
     downloadFile: "Partisans1941-Arabic-Patch.7z",
     addedDate: "2026-07-29",
@@ -37,6 +28,7 @@ export const rawTranslations = [
 
   {
     id: 2,
+    translationVersion: "1.7.1",
     folderName: "Hollow Knight Silksong",
     title: "Hollow Knight: Silksong – Sea of Sorrow",
     releaseYear: "2026",
@@ -45,7 +37,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Hollow Knight: Silksong، يتيح لك خوض مغامرة هورنت في مملكة فارلوم باللغة العربية، ويشمل ترجمة الحوارات والقوائم والمهام وأوصاف الأدوات والخرائط. يتضمن الإصدار v1.7.1 تحسينات في عرض اللغة العربية وإصلاحات لمشكلات الحوارات والواجهات والمتاجر، إلى جانب مراجعة 147 نصًا بالرجوع إلى الأصل الإنجليزي، مع الحفاظ على روح القصة والطابع الأدبي ونبرة الشخصيات.",
     installationSteps: [
-      "حمّل حزمة التعريب v1.7.1 بصيغة ZIP من زر التحميل أدناه.",
+      "حمّل حزمة التعريب v1.7.1 بصيغة ZIP.",
       "أغلق اللعبة بالكامل قبل بدء التثبيت.",
       "فكّ ضغط الحزمة باستخدام WinRAR أو 7-Zip.",
       "تأكد من وجود بيئة BepInEx الأساسية في مجلد اللعبة.",
@@ -105,6 +97,7 @@ export const rawTranslations = [
 
   {
     id: 3,
+    translationVersion: "1.0",
     folderName: "Gothic 1 Remake",
     title: "Gothic 1 Remake",
     releaseYear: "2026",
@@ -113,7 +106,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة تقمّص الأدوار الكلاسيكية المنتظرة Gothic 1 Remake. يركّز التعريب على دقة ترجمة الحوارات العميقة وواجهة المستخدم وأوصاف العناصر، بما يساعدك على الانغماس في عالم اللعبة المظلم وتفاصيله.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج 7-Zip أو WinRAR لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد تثبيت اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -131,6 +124,7 @@ export const rawTranslations = [
   },
   {
     id: 4,
+    translationVersion: "1.0.0",
     folderName: "SpongeBob SquarePants Titans of the Tide",
     title: "SpongeBob SquarePants: Titans of the Tide",
     releaseYear: "2025",
@@ -139,7 +133,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة المغامرات SpongeBob SquarePants: Titans of the Tide. تُرجمت الحوارات والقوائم والنصوص بالكامل لتقديم تجربة لعب ممتعة وواضحة لعشاق سبونج بوب من جميع الأعمار.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج 7-Zip أو WinRAR لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد تثبيت اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -151,13 +145,13 @@ export const rawTranslations = [
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadFile: "SpongeBob SquarePants Titans of the Tide-Arabic-Patch.7z",
     addedDate: "2026-07-24",
-    nexusModsUrl:
-      "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",
+    nexusModsUrl: "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",
     trailerUrl: "https://www.youtube.com/watch?v=MlUJyndva0k",
     isUnique: true,
   },
   {
     id: 5,
+    translationVersion: "1.0",
     folderName: "The Mound - Omen of Cthulhu",
     title: "The Mound - Omen of Cthulhu",
     releaseYear: "2026",
@@ -166,7 +160,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة الرعب والغموض The Mound - Omen of Cthulhu. تُرجمت القصة والحوارات والمستندات بدقة، لتختبر أجواء الرعب النفسي وتتابع تفاصيل القصص الغامضة باللغة العربية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج 7-Zip أو WinRAR لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد تثبيت اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -184,6 +178,7 @@ export const rawTranslations = [
   },
   {
     id: 6,
+    translationVersion: "1.0",
     folderName: "Eriksholm - The Stolen Dream",
     title: "Eriksholm: The Stolen Dream",
     releaseYear: "2026",
@@ -192,7 +187,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة التخفي والمغامرة Eriksholm: The Stolen Dream. يشمل التعريب ترجمة دقيقة للحوارات والقوائم والنصوص، لتستكشف عالم اللعبة وتكشف أسرار مدينة إريكشهولم باللغة العربية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج 7-Zip أو WinRAR لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد تثبيت اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -210,6 +205,7 @@ export const rawTranslations = [
   },
   {
     id: 7,
+    translationVersion: "1.0",
     folderName: "This Bed We Made",
     title: "This Bed We Made",
     releaseYear: "2023",
@@ -218,7 +214,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة التحقيق والغموض This Bed We Made. تدور أحداث القصة في خمسينيات القرن الماضي حول خادمة في فندق تسعى إلى كشف الأسرار. يغطي التعريب الحوارات والقوائم والمستندات بالكامل.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخدم برنامج 7-Zip أو WinRAR لفك الضغط عن الملف.",
       "انسخ جميع الملفات المستخرجة والصقها في مجلد تثبيت اللعبة الرئيسي.",
       "وافق على استبدال الملفات عند ظهور نافذة التأكيد.",
@@ -226,15 +222,7 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "this-bed-we-made.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/this-bed-we-made-arabic-v1.0/This.Bed.We.Made.-.Arabic.zip",
@@ -244,6 +232,7 @@ export const rawTranslations = [
   },
   {
     id: 8,
+    translationVersion: "1.0",
     folderName: "The Relic First Guardian",
     title: "The Relic: First Guardian",
     releaseYear: "2026",
@@ -252,7 +241,7 @@ export const rawTranslations = [
     description:
       "تندرج لعبة The Relic: First Guardian ضمن ألعاب تقمّص الأدوار والحركة (ARPG) ذات أجواء مظلمة وإيقاع محموم، تأخذ اللاعبين في رحلة ملحمية مليئة بالتحديات. طوّرها استوديو Project Cloud Games ونشرتها شركة Perp Games. يشمل التعريب ترجمة جميع جداول النصوص، بما فيها النطاقات والعناصر والأسماء والمهام والرونز والمهارات، لتوفير تجربة ممتعة وواضحة.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (rar) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (rar).",
       "استخدم برنامج WinRAR لفك الضغط واستخراج الملفات: zArabic_P.pak و zArabic_P.ucas و zArabic_P.utoc.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي، ثم افتح المسار التالي: ProjectCloudGame\\Content\\Paks\\",
       'أنشئ مجلدًا باسم "~mods" داخل مجلد Paks (إن لم يكن موجودًا).',
@@ -261,15 +250,7 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "the-relic-first-guardian.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-relic-first-guardian-arabic-v1.0/The.Relic.First.Guardian.Arabic.zip",
@@ -279,6 +260,7 @@ export const rawTranslations = [
   },
   {
     id: 9,
+    translationVersion: "2.5",
     folderName: "Beast of Reincarnation",
     title: "Beast of Reincarnation",
     releaseYear: "2026",
@@ -287,22 +269,14 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Beast of Reincarnation، يغطي ترجمة القوائم والحوارات والنصوص الداخلية بالكامل لتقديم تجربة لعب واضحة وممتعة باللغة العربية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخرج الملفات باستخدام أحد برامج فك الضغط (مثل 7-Zip أو WinRAR).",
       "توجّه إلى مجلد تثبيت اللعبة الرئيسي، وضع ملفات التعريب في المجلد المخصص للتعديلات (Mods).",
       "شغّل اللعبة واستمتع باللعب باللغة العربية.",
     ],
     backgroundImage: "beast-of-reincarnation.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: ["توطين النصوص", "تعريب القوائم"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/beast-of-reincarnation-arabic-v2.5/Beast.of.Reincarnation_v2.5.zip",
@@ -313,6 +287,7 @@ export const rawTranslations = [
   },
   {
     id: 10,
+    translationVersion: "1.0",
     folderName: "Lost & Found - A This Bed We Made Story",
     title: "Lost & Found - A This Bed We Made Story",
     releaseYear: "2026",
@@ -321,7 +296,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للقصة الفرعية Lost & Found - A This Bed We Made Story، يغطي ترجمة القوائم والحوارات والنصوص الداخلية بالكامل لتقديم تجربة لعب واضحة وممتعة باللغة العربية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخرج الملفات باستخدام أحد برامج فك الضغط (مثل 7-Zip أو WinRAR).",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي، ثم ألصق ملف التعريب في مجلد Paks على المسار التالي: ThisBedWeMade\\Content\\Paks",
       "شغّل اللعبة واستمتع باللعب باللغة العربية.",
@@ -337,30 +312,23 @@ export const rawTranslations = [
   },
   {
     id: 11,
+    translationVersion: "1.0",
     folderName: "Grounded 2",
     title: "Grounded 2",
     releaseYear: "2025",
     translator: "علي العجيلي",
     appVersion: "v0.1.1.1",
     description:
-      "تعريب شامل للعبة Grounded 2، يشمل ترجمة القوائم والحوارات وأسماء العناصر والأشياء والنصوص التعليمية وواجهة المستخدم بالكامل، مع دعم الخط العربي وعرض الأرقام الغربية بصورة سليمة، لتقديم تجربة متكاملة للاعب العربي.",
+      "تعريب للعبة Grounded 2 يشمل ترجمة القوائم والحوارات وأسماء العناصر والأشياء والنصوص التعليمية وواجهة المستخدم بالكامل، مع دعم الخط العربي وعرض الأرقام الغربية بصورة سليمة، لتقديم تجربة متكاملة للاعب العربي.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخرج الملفات باستخدام أحد برامج فك الضغط (مثل 7-Zip أو WinRAR).",
       "انسخ ملفات التعريب الثلاثة إلى مجلد Paks داخل مسار اللعبة: Augusta\\Content\\Paks",
       "شغّل اللعبة واستمتع باللعب باللغة العربية.",
     ],
     backgroundImage: "grounded-2.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: ["توطين النصوص", "تعريب القوائم", "دعم الخط العربي"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/grounded-2-arabic-v1.0/Grounded_2_.Arabic.zip",
@@ -370,15 +338,16 @@ export const rawTranslations = [
   },
   {
     id: 12,
+    translationVersion: "1.0",
     folderName: "Men of War",
     title: "Men of War",
     releaseYear: "2009",
     translator: "علي العجيلي",
     appVersion: "v1.17.5",
     description:
-      "تعريب شامل للعبة Men of War بالإصدار 1.17.5، يشمل ترجمة القوائم والحوارات والمهام والتعليمات ورسائل التحميل وأجزاء من واجهة المستخدم. يوفّر التعريب دعمًا كاملًا لعرض الحروف العربية واتجاه الكتابة من اليمين إلى اليسار (RTL)، ويضم خطوطًا عربية مخصصة وتحسينات في ترتيب الأسطر وعرض النصوص الصغيرة. اختُبر التعريب، ويعمل بكفاءة على دقتي 720p و1080p.",
+      "تعريب للإصدار 1.17.5 من لعبة Men of War يشمل ترجمة القوائم والحوارات والمهام والتعليمات ورسائل التحميل وأجزاء من واجهة المستخدم. يوفّر التعريب دعمًا كاملًا لعرض الحروف العربية واتجاه الكتابة من اليمين إلى اليسار (RTL)، ويضم خطوطًا عربية مخصصة وتحسينات في ترتيب الأسطر وعرض النصوص الصغيرة. اختُبر التعريب، ويعمل بكفاءة على دقتي 720p و1080p.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط (7z) من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط (7z).",
       "استخرج الملفات باستخدام أحد برامج فك الضغط مثل 7-Zip أو WinRAR.",
       "افتح مجلد Mod، ثم انتقل إلى Game_Root.",
       "انسخ جميع الملفات والمجلدات الموجودة داخل Game_Root فقط، ولا تنسخ مجلد Game_Root نفسه.",
@@ -389,15 +358,7 @@ export const rawTranslations = [
     ],
     backgroundImage: "men-of-war.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -414,6 +375,7 @@ export const rawTranslations = [
   },
   {
     id: 13,
+    translationVersion: "1.0",
     folderName: "Jagged Alliance 3",
     title: "Jagged Alliance 3",
     releaseYear: "2023",
@@ -422,27 +384,19 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Jagged Alliance 3 يعتمد على نظام التعديلات الرسمي في اللعبة دون تعديل ملفات اللعبة الأصلية. يشمل التعريب القوائم والواجهات والحوارات والنصوص الداخلية، مع دعم عرض النصوص والخطوط العربية. تأتي الحزمة مع مثبّت آلي يضع تعديل JA3 Arabic Lab في المسار الصحيح تلقائيًا، وتضم أدوات مستقلة لإزالة تعديل التعريب وحده أو إزالة جميع التعديلات.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط JA3_Arabic.rar من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط JA3_Arabic.rar.",
       "فكّ ضغط الحزمة باستخدام WinRAR أو 7-Zip.",
       "أغلق Jagged Alliance 3 بالكامل قبل بدء التثبيت.",
       "شغّل الملف INSTALL_ARABIC.bat الموجود داخل الحزمة.",
       "انتظر حتى تظهر رسالة INSTALLATION COMPLETE.",
       "شغّل Jagged Alliance 3 ثم افتح Mod Manager.",
       "فعّل تعديل JA3 Arabic Lab.",
-      "إذا لم يظهر التعريب مباشرة، أغلق اللعبة ثم شغّلها مرة أخرى.",
+      "إذا لم يظهر التعريب مباشرة، فأغلق اللعبة ثم شغّلها مرة أخرى.",
       "لا تحتاج إلى نسخ أي ملفات داخل مجلد تثبيت اللعبة الأصلي؛ فالمثبّت يضع التعديل تلقائيًا في %APPDATA%\\Jagged Alliance 3\\mods\\JA3 Arabic Lab.",
     ],
     backgroundImage: "jagged-alliance-3.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -459,6 +413,7 @@ export const rawTranslations = [
   },
   {
     id: 14,
+    translationVersion: "1.0",
     folderName: "Cursed Mountain",
     title: "Cursed Mountain",
     releaseYear: "2009",
@@ -467,7 +422,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة الرعب والمغامرات Cursed Mountain باللغة العربية الفصحى. يشمل التعريب القوائم والواجهات والتعليمات وشروحات التحكم والحوارات والنصوص داخل اللعبة وأوصاف العناصر والأدوات والكتب والملاحظات والأهداف ورسائل النظام، بالإضافة إلى ترجمة المقاطع السينمائية. يتضمن التعريب خطًا عربيًا مخصصًا ومثبّتًا آليًا يتحقق من سلامة جميع الملفات المستهدفة باستخدام SHA-256 قبل إنشاء النسخة الاحتياطية أو تعديل ملفات اللعبة.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Cursed_Mountain_Arabic.rar من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Cursed_Mountain_Arabic.rar.",
       "فكّ ضغط الحزمة باستخدام WinRAR أو 7-Zip.",
       "شغّل الملف INSTALL_ARABIC.bat.",
       "عندما يطلب منك المثبّت مسار اللعبة، أدخل مسار مجلد Cursed Mountain الرئيسي، مثل: D:\\Games\\Cursed Mountain.",
@@ -479,16 +434,7 @@ export const rawTranslations = [
     ],
     backgroundImage: "cursed-mountain.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-      "8.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -505,15 +451,16 @@ export const rawTranslations = [
   },
   {
     id: 15,
+    translationVersion: "1.0",
     folderName: "Help Will Come Tomorrow",
     title: "Help Will Come Tomorrow",
     releaseYear: "2020",
     translator: "علي العجيلي",
     appVersion: "v1.1.2",
     description:
-      "تعريب شامل للعبة البقاء والاستراتيجية Help Will Come Tomorrow، يشمل ترجمة القوائم والواجهات والحوارات والنصوص الداخلية والمعلومات المتعلقة بالشخصيات والأحداث، لتقديم تجربة عربية متكاملة مع الحفاظ على أجواء اللعبة وقصتها.",
+      "تعريب للعبة البقاء والاستراتيجية Help Will Come Tomorrow يشمل ترجمة القوائم والواجهات والحوارات والنصوص الداخلية والمعلومات المتعلقة بالشخصيات والأحداث، لتقديم تجربة عربية متكاملة مع الحفاظ على أجواء اللعبة وقصتها.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Help_Will_Come_Tomorrow_Arabic.7z من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Help_Will_Come_Tomorrow_Arabic.7z.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "اتبع تعليمات التثبيت الموجودة داخل حزمة التعريب.",
@@ -521,22 +468,8 @@ export const rawTranslations = [
     ],
     backgroundImage: "help-will-come-tomorrow.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-      "8.webp",
-    ],
-    technologies: [
-      "توطين النصوص",
-      "تعريب القوائم والحوارات",
-      "دعم اللغة العربية",
-      "Unity",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
+    technologies: ["توطين النصوص", "تعريب القوائم والحوارات", "دعم اللغة العربية", "Unity"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/help-will-come-tomorrow-arabic-v1.0/Help_Will_Come_Tomorrow_Arabic.zip",
     addedDate: "2026-08-27",
@@ -545,6 +478,7 @@ export const rawTranslations = [
   },
   {
     id: 16,
+    translationVersion: "1.1.0",
     folderName: "Kill The Shadow",
     title: "Kill The Shadow",
     releaseYear: "2026",
@@ -553,14 +487,14 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة التحقيق والغموض Kill The Shadow، متوافق مع إصدار اللعبة (Build 24925748)، ويشمل ترجمة القوائم والواجهات والحوارات والنصوص الداخلية، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وخط عربي مخصص، ومعالجة التفاف الأسطر والعناوين الكبيرة، بالإضافة إلى تعريب الخرائط وعناوين المناطق وشاشات التحميل والشعارات والعناصر البصرية داخل اللعبة. تتضمن النسخة v1.1.0 تحسينات في التوافق وإصلاحات إضافية للعناصر البصرية وشاشات التحميل والخريطة والشعارات، مع اختبارات نهائية على نسخة نظيفة من اللعبة قبل النشر.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Kill_The_Shadow_Arabic_v1.1.0_Build_24925748.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Kill_The_Shadow_Arabic_v1.1.0_Build_24925748.zip.",
       "تأكد من أن نسختك من اللعبة متوافقة مع Build 24925748.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "افتح مجلد Patch الموجود داخل حزمة التعريب.",
       "انسخ جميع الملفات والمجلدات الموجودة داخل مجلد Patch والصقها داخل مجلد اللعبة الرئيسي الذي يحتوي على ملف KillTheShadow.exe.",
       "وافق على دمج المجلدات واستبدال الملفات عند ظهور نافذة التأكيد.",
-      "شغّل اللعبة، وإذا ظهر خيار اللغة، فاختر اللغة الإنجليزية؛ لأن التعريب يعتمد عليها.",
+      "شغّل اللعبة، وإذا ظهر خيار اللغة، فاختر الإنجليزية لأن التعريب يعتمد عليها.",
       "لإزالة التعريب، استخدم خيار Verify integrity of game files في Steam أو استعد الملفات الأصلية من نسخة احتياطية.",
     ],
     backgroundImage: "kill-the-shadow.webp",
@@ -596,6 +530,7 @@ export const rawTranslations = [
   },
   {
     id: 17,
+    translationVersion: "1.0",
     folderName: "Stella of The End",
     title: "Stella of The End",
     releaseYear: "2022",
@@ -604,7 +539,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للرواية البصرية Stella of The End، يتضمن ترجمة القصة والحوارات والقوائم والواجهات والإعدادات وشاشات الحفظ والتحميل ورسائل التأكيد والعناصر النصية المختلفة داخل اللعبة، مع دعم عرض اللغة العربية بصورة سليمة والحفاظ على أسلوب اللعبة وأجوائها الأصلية.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Stella_of_The_End.7z من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Stella_of_The_End.7z.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "اتبع تعليمات التثبيت المرفقة بحزمة التعريب، وانسخ الملفات إلى مجلد اللعبة عند الطلب.",
@@ -630,6 +565,7 @@ export const rawTranslations = [
   },
   {
     id: 18,
+    translationVersion: "1.0.3",
     folderName: "All Quiet in the Trenches",
     title: "All Quiet in the Trenches",
     releaseYear: "2024",
@@ -638,7 +574,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة All Quiet in the Trenches، متوافق مع إصدار اللعبة v0.12.2، ويشمل ترجمة الحوارات والقصة واليوميات والقوائم والواجهات والإعدادات وشاشات التعليمات والخيارات والعناصر النصية المختلفة داخل اللعبة، مع دعم كامل لاتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية والتفاف الأسطر ومعالجة علامات الترقيم والأرقام، بالإضافة إلى دمج خط Amiri وشعار عربي للعبة وتصحيح عرض التاريخ في اليوميات.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط All_Quiet_in_the_Trenches_v1.0.2.rar من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط All_Quiet_in_the_Trenches_v1.0.2.rar.",
       "استخرج محتويات الحزمة باستخدام WinRAR أو 7-Zip.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "انسخ مجلد All Quiet in the Trenches_Data الموجود داخل حزمة التعريب إلى مجلد اللعبة الرئيسي.",
@@ -669,6 +605,7 @@ export const rawTranslations = [
   },
   {
     id: 19,
+    translationVersion: "1.0.1",
     folderName: "Banished",
     title: "Banished",
     releaseYear: "2014",
@@ -677,7 +614,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Banished، متوافق مع إصدار اللعبة v1.0.7 Build 170910، ويتضمن تعريب 1,641 وحدة نصية تشمل القوائم والواجهات والنصوص الوصفية ونصوص المساعدة والدروس التعليمية ومختلف النصوص التي يدعمها نظام موارد اللعبة، مع معالجة اتصال الحروف العربية وتشكيلها ودعم الاتجاه المرئي من اليمين إلى اليسار (RTL) ودمج خط Amiri بأحجام تسهّل القراءة، بالإضافة إلى معالجة خاصة للنصوص الطويلة والتفاف الأسطر لمنع انقلاب ترتيب الأسطر العربية داخل واجهات اللعبة.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Banished_Arabic_Localization_v1.0.0.7z من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Banished_Arabic_Localization_v1.0.0.7z.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "انسخ محتويات الحزمة إلى مجلد لعبة Banished الرئيسي.",
@@ -711,6 +648,7 @@ export const rawTranslations = [
   },
   {
     id: 20,
+    translationVersion: "1.1.2",
     folderName: "Phoenix Wright Ace Attorney Trilogy",
     title: "Phoenix Wright: Ace Attorney Trilogy",
     releaseYear: "2019",
@@ -719,7 +657,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Phoenix Wright: Ace Attorney Trilogy، يتيح متابعة التحقيقات والقضايا باللغة العربية، ويشمل تعريب الحوارات والقضايا والقوائم والواجهات والنصوص التوضيحية ورسائل النظام وعناصر التحقيق والأدلة. شملت تحسينات عرض اللغة العربية داخل اللعبة دعم الاتجاه المرئي من اليمين إلى اليسار (RTL) واتصال الحروف العربية وتشكيلها وتحسين عرض النصوص الطويلة والحوارات، لتقديم تجربة قراءة سلسة تحافظ على أسلوب السلسلة الأصلي.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Phoenix_Wright_Ace_Attorney_Trilogy_Arabic_v1.1.2.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Phoenix_Wright_Ace_Attorney_Trilogy_Arabic_v1.1.2.zip.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "انسخ ملفات التعريب إلى مجلد اللعبة الرئيسي وفق المسارات الموضّحة في ملف README.",
@@ -749,11 +687,11 @@ export const rawTranslations = [
     addedDate: "2026-09-12",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=Et0EwbCXJTo",
-    nexusModsUrl:
-      "https://www.nexusmods.com/phoenixwrightaceattorneytrilogy/mods/25",
+    nexusModsUrl: "https://www.nexusmods.com/phoenixwrightaceattorneytrilogy/mods/25",
   },
   {
     id: 21,
+    translationVersion: "1.0.1",
     folderName: "Have a Nice Death",
     title: "Have a Nice Death",
     releaseYear: "2023",
@@ -762,7 +700,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Have a Nice Death، يتيح اللعب باللغة العربية، ويشمل تعريب القوائم والواجهات والحوارات وأوصاف الأسلحة والقدرات ومعلومات الشخصيات والنصوص المرتبطة بأنظمة اللعب. شملت تحسينات عرض العربية داخل محرك Unity دعم الاتجاه المرئي من اليمين إلى اليسار (RTL) واتصال الحروف العربية وتشكيلها وتحسين توافق TextMeshPro مع اللغة العربية، بالإضافة إلى معالجة النصوص الطويلة والتفاف الأسطر لضمان ظهور النصوص العربية بصورة واضحة ومتناسقة داخل اللعبة.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Have_a_Nice_Death_Arabic_v1.0.0.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Have_a_Nice_Death_Arabic_v1.0.0.zip.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "انسخ ملفات التعريب إلى مجلد اللعبة الرئيسي وفق المسارات الموضّحة في ملف README.",
@@ -772,16 +710,7 @@ export const rawTranslations = [
     ],
     backgroundImage: "have-a-nice-death.webp",
     coverImage: "poster.webp",
-    screenshots: [
-      "1.webp",
-      "2.webp",
-      "3.webp",
-      "4.webp",
-      "5.webp",
-      "6.webp",
-      "7.webp",
-      "8.webp",
-    ],
+    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
     technologies: [
       "توطين النصوص",
       "تعريب الحوارات",
@@ -807,6 +736,7 @@ export const rawTranslations = [
   },
   {
     id: 22,
+    translationVersion: "1.0.0",
     folderName: "Laika Aged Through Blood",
     title: "Laika: Aged Through Blood",
     releaseYear: "2023",
@@ -815,7 +745,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Laika: Aged Through Blood، يتيح اللعب باللغة العربية، ويشمل تعريب القوائم والواجهات والحوارات والنصوص القصصية والأوصاف ورسائل اللعبة والعناصر المرتبطة بأنظمة اللعب. شملت تحسينات عرض العربية داخل محرك Unity دعم الاتجاه المرئي من اليمين إلى اليسار (RTL) واتصال الحروف العربية وتشكيلها ودمج خط عربي مناسب، بالإضافة إلى تحسين عرض النصوص الطويلة والتفاف الأسطر داخل الواجهات المختلفة. جُهّز هذا الإصدار واختُبر للعمل مع إصدار اللعبة v1.0.14 مع الحفاظ على بنية ملفات اللعبة الأصلية قدر الإمكان.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Laika_Aged_Through_Blood_ver_1.0.14.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Laika_Aged_Through_Blood_ver_1.0.14.zip.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "يُفضّل إنشاء نسخة احتياطية من ملفات اللعبة الأصلية قبل المتابعة.",
@@ -863,6 +793,7 @@ export const rawTranslations = [
   },
   {
     id: 23,
+    translationVersion: "1.2.6",
     folderName: "Enderal Forgotten Stories",
     title: "Enderal: Forgotten Stories — Special Edition",
     releaseYear: "2021",
@@ -871,7 +802,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Enderal: Forgotten Stories — Special Edition لنسخة GOG، يشمل الحوارات وخيارات الرد والمهام والأهداف والقوائم والواجهات والأوصاف وتعليمات اللعب والنصوص القصصية وأوصاف الأعراق وشاشات التحميل والخريطة وواجهات SkyUI المرتبطة باللعبة. لم يقتصر العمل على ترجمة النصوص، بل شمل تطوير معالجة متكاملة لعرض اللغة العربية داخل واجهات Skyrim وScaleform، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها ودمج خط Amiri، إلى جانب إصلاح شامل لآلية التفاف النصوص الطويلة (Auto Wrapping) وفق العرض الفعلي لحقول الواجهة لمنع انقلاب ترتيب الأسطر في الحوارات وخيارات التحدث والمهام والتعليمات والأوصاف. تتضمن الحزمة النهائية 41,911 سجلًا نصيًا يتضمن نصوصًا عربية و28 ملفًا للتشغيل (Runtime) داخل مجلد Data، وقد جرى تجهيزها واختبارها على نسخة Enderal Special Edition / Forgotten Stories — GOG المبنية على Skyrim SE 1.6.1179.0 مع SKSE64 وSkyUI 5.2 SE.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Enderal_Forgotten_Stories_v1.0.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Enderal_Forgotten_Stories_v1.0.zip.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة ومشغّلها (Launcher) بالكامل قبل تثبيت التعريب.",
       "يُفضّل إنشاء نسخة احتياطية من ملفات اللعبة الحالية قبل المتابعة.",
@@ -940,6 +871,7 @@ export const rawTranslations = [
   },
   {
     id: 24,
+    translationVersion: "1.0",
     folderName: "Ghost Trick Phantom Detective",
     title: "Ghost Trick: Phantom Detective",
     releaseYear: "2023",
@@ -948,7 +880,7 @@ export const rawTranslations = [
     description:
       "تعريب كامل للعبة Ghost Trick: Phantom Detective، يشمل جميع الحوارات والنصوص القصصية والأفكار الداخلية والقوائم والواجهات والأزرار والإعدادات واختيار الفصول وقاعدة البيانات ورسائل النظام وتعليمات اللعب والتنبيهات والعناوين والأوصاف. لم يقتصر العمل على ترجمة النصوص، بل شمل تطوير معالجة متكاملة لعرض العربية داخل محرك اللعبة، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها ودمج خط Amiri. يتضمن التعريب دعم الحوارات الزمنية وأوامر TRCK وTRCKEND، مع الحفاظ على التوقيت والمؤثرات الصوتية وأوامر الانتظار والألوان والأيقونات والمتغيرات وفواصل الأسطر. تحتوي النسخة النهائية على 11,872 سجلًا مترجمًا بالكامل، منها 10,630 سجلًا للحوارات والنصوص القصصية، دون بقاء أي سجل غير مترجم. رُوجعت 168 دفعة ترجمة، وحُوفظ على 28,445 رمزًا وأمرًا من العناصر المحمية، وعُولج 77 ملفًا نصيًا وأربعة ملفات للخطوط. اجتاز الإصدار 36 اختبارًا آليًا، بالإضافة إلى اختبار الإقلاع والقوائم والحوارات متعددة الأسطر والألوان داخل نسخة معزولة من اللعبة.",
     installationSteps: [
-      "حمّل ملف التعريب المضغوط Ghost_Trick_Phantom_Detective_v1.0.zip من زر التحميل أدناه.",
+      "حمّل ملف التعريب المضغوط Ghost_Trick_Phantom_Detective_v1.0.zip.",
       "استخرج محتويات الحزمة باستخدام 7-Zip أو WinRAR.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "افتح مجلد Ghost_Trick_Phantom_Detective_v1.0 الناتج بعد فك الضغط.",
@@ -1025,6 +957,7 @@ export const rawTranslations = [
 
   {
     id: 25,
+    translationVersion: "1.0.7",
     folderName: "Danganronpa Trigger Happy Havoc",
     title: "Danganronpa: Trigger Happy Havoc",
     releaseYear: "2016",
@@ -1033,7 +966,7 @@ export const rawTranslations = [
     description:
       "تعريب شامل للعبة Danganronpa: Trigger Happy Havoc، يتضمن 57,467 سجلًا نصيًا مترجمًا، وتشمل هذه السجلات الحوارات الرئيسية والنصوص القصصية والمقدمة وجميع الفصول الستة والنهاية والمحتوى الإضافي، بالإضافة إلى أسماء الشخصيات والمواهب والأماكن والتحقيقات والمحاكمات المدرسية والأدلة والاختيارات والتعليمات والقوائم والإعدادات وشاشات الحفظ والتحميل واختيار الفصول. شمل المشروع تعريب 695 موردًا من الصور والواجهات الرسومية، مع إصلاحات إضافية للقائمة الرئيسية والإضافات وقوائم اختيار الفصول في الإصدار v1.0.1. لم يقتصر العمل على الترجمة، بل شمل تطوير منظومة مخصصة لعرض العربية داخل محرك اللعبة، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها وتحسين توزيع الأسطر والنصوص الطويلة ودمج خط Tajawal Bold. عُولجت موارد LIN وPAK وWAD، مع الحفاظ على ألوان الحوارات وأوامر CLT وعناصر التحكم والمتغيرات والبنية الأصلية للعبة. خضعت السجلات النصية البالغ عددها 57,467 لفحص تقني شامل دون اكتشاف أخطاء بنيوية مؤكدة، بالإضافة إلى اختبارات تشغيل وقوائم وحوارات داخل نسخة معزولة. يأتي التعريب مع مثبّت رسومي مخصص لنظام Windows، طُوّر باستخدام C# وWPF، يدعم اكتشاف اللعبة تلقائيًا، والتحقق من توافق ملفاتها باستخدام SHA-256، وإنشاء نسخ احتياطية، وتثبيت التعريب واستعادة الملفات الأصلية. صيغت الترجمة باللغة العربية الفصحى، مع مراعاة طبيعة الشخصيات والمصطلحات وسياق القصة. قد تبقى بعض النصوص الإنجليزية في الموارد الرسومية المستثناة، ولم يُستكمل اختبار لعب شامل لجميع الفصول حتى النهاية.",
     installationSteps: [
-      "حمّل حزمة Danganronpa Arabic Installer v1.0.1 من رابط التحميل أدناه.",
+      "حمّل حزمة Danganronpa Arabic Installer v1.0.1.",
       "استخرج محتويات الملف المضغوط باستخدام 7-Zip أو WinRAR.",
       "تأكد من أن لديك نسخة PC متوافقة من لعبة Danganronpa: Trigger Happy Havoc.",
       "أغلق اللعبة بالكامل قبل بدء التثبيت.",
@@ -1142,8 +1075,7 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/Danganronpa_Trigger_Happy_Havoc_v1.0.7/Danganronpa.Arabic.Installer.V1.0.7.zip",
     addedDate: "2026-10-08",
-    nexusModsUrl:
-      "https://www.nexusmods.com/danganronpatriggerhappyhavoc/mods/4",
+    nexusModsUrl: "https://www.nexusmods.com/danganronpatriggerhappyhavoc/mods/4",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=_BSr489kPIU",
     linuxDownload:
@@ -1152,6 +1084,7 @@ export const rawTranslations = [
 
   {
     id: 26,
+    translationVersion: "1.0",
     folderName: "Chrono Ark",
     title: "Chrono Ark",
     releaseYear: "2024",
@@ -1160,7 +1093,7 @@ export const rawTranslations = [
     description:
       "تعريب غير رسمي للعبة Chrono Ark، التي تجمع بين بناء مجموعات البطاقات والقتال القائم على الأدوار والمغامرة القصصية. يشمل التعريب الحوارات والنصوص القصصية وأسماء الشخصيات وأوصافها وقدراتها السلبية، بالإضافة إلى البطاقات والمهارات وتأثيرات الحالات والعناصر والمعدات والمهام والأحداث والخيارات والسجلات والقوائم والإعدادات والتعليمات ورسائل القتال والحفظ والتحميل. صيغت الترجمة باللغة العربية الفصحى، مع توحيد المصطلحات وأسماء الشخصيات لضمان الاتساق في جميع أجزاء اللعبة. يتضمن التعريب دعم عرض النصوص من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها بصورة سليمة، ودمج خط Amiri لتحسين وضوح النصوص وجمال عرضها. كما شملت التحسينات معالجة ترتيب الأسطر والتفاف النصوص في الحوارات وفقاعات الرسائل وأوصاف الشخصيات والبطاقات والتلميحات والواجهات المختلفة. يتضمن الإصدار أيضًا إصلاحات لمشكلات ظهور الوسوم والرموز البرمجية داخل النصوص، وتصحيح عرض عناوين الترقيات وعدّاد مرات استخدام الحدّاد، وتوسيط تعليمات الحركة، إلى جانب تحسين الأداء وتقليل التقطّع المرتبط بمنظومة عرض النصوص العربية. خضعت ملفات التعريب لفحوص بنيوية شملت التحقق من مفاتيح الترجمة والمتغيرات والوسوم، ومراجعة بصمات الملفات باستخدام SHA-256، بالإضافة إلى اختبارات تشغيل موجّهة والتحقق من سلامة بنية الحزمة وإمكانية استعادة الملفات الأصلية. يُثبَّت التعريب بطريقة النسخ واللصق، وتحتوي الحزمة على تعليمات تثبيت باللغة العربية، وقائمة بالملفات المطلوب نسخها احتياطيًا، وإرشادات واضحة لإزالة التعريب واستعادة الملفات الأصلية. يستهدف التعريب نسخة Windows من اللعبة بالبناء v1.2.10. تجدر الإشارة إلى أن بعض النصوص المدمجة داخل الصور والرموز، بالإضافة إلى بعض المحتويات التقنية أو الاختبارية المستثناة، قد تبقى بلغتها الأصلية. كما لم يُجرَ اختبار لعب شامل يغطي جميع محتويات اللعبة حتى نهايتها. هذا التعريب مشروع غير رسمي، ولا تتضمن حزمته نسخة من اللعبة الأصلية.",
     installationSteps: [
-      "حمّل حزمة تعريب Chrono Ark من رابط التحميل أدناه.",
+      "حمّل حزمة تعريب Chrono Ark.",
       "فكّ ضغط الحزمة باستخدام برنامج 7-Zip أو WinRAR.",
       "تأكد من أن إصدار اللعبة لديك متوافق مع البناء المختبر v1.2.10 لنظام Windows.",
       "أغلق اللعبة بالكامل قبل بدء التثبيت.",
@@ -1248,11 +1181,11 @@ export const rawTranslations = [
     addedDate: "2026-10-31",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=N7i4Fvuvi2Q",
-    // nexusModsUrl: "https://www.nexusmods.com/chronoark/mods/4",
   },
 
   {
     id: 27,
+    translationVersion: "1.0.0",
     folderName: "The Necromancer's Tale",
     title: "The Necromancer's Tale",
     releaseYear: "2025",
@@ -1261,7 +1194,7 @@ export const rawTranslations = [
     description:
       "تعريب غير رسمي للعبة The Necromancer's Tale — حكاية مستحضر الأرواح، وهي لعبة تقمّص أدوار قصصية ذات أجواء خيالية مظلمة، تجمع بين استكشاف الأسرار والحوارات والاختيارات والقتال القائم على الأدوار. يضم ملف التعريب 26,778 مدخلًا نصيًا، ويشمل الحوارات والنصوص السردية والمقدمة التفاعلية وخيارات الرد والكتب وأوصاف العناصر والمخزون وخصائص الشخصية والمهارات، بالإضافة إلى القوائم والإعدادات وعناوين الفصول وإرشادات القتال ورسائل الحالة وتلميحات الأزرار. صيغت الترجمة باللغة العربية الفصحى، مع مراجعة المصطلحات والصياغات في المواضع التي خضعت للفحص. يتضمن التعريب دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها، ودمج خط Amiri. شملت التحسينات معالجة ظهور المربعات وتشوه الحروف الناتج عن عدم تطابق مادة الرسم مع الخط، وتحسين مواضع خيارات الحوار وأرقام الاختيار، وضبط الهوامش وقياس النصوص للحد من خروجها عن حدود الكتب وصناديق الحوار. كما جرى إصلاح تداخل أعمدة تعليمات التحكم، وإعادة لوحة خصائص الشخصية والمهنة والنقود في المقدمة إلى موضعها الأيسر الأصلي، وتعريب تلميحات الأزرار التسعة في شريط الواجهة مع الحفاظ على اختصارات المفاتيح. تتضمن الحزمة شعارًا عربيًا بعنوان حكاية مستحضر الأرواح، ومعالج تشغيل مستقلًا باسم ArabicL10Hub.dll دون الحاجة إلى BepInEx أو Python. تم التحقق من تحميل ملف الترجمة باسمه النهائي عبر قارئ اللعبة الأصلي، إذ قرأ 26,803 صفًا وحمّل 26,778 مدخلًا. شملت فحوص الإصدار 15 لقطة لعناصر واجهة أصلية، والتحقق من محاذاة النصوص وتطابق نسيج الرسم مع الخط وسلامة الحزمة وبصمات SHA-256. تُثبَّت الحزمة بالنسخ واللصق، وتتضمن تعليمات للنسخ الاحتياطي والاستعادة. تستهدف نسخة Windows 1.240 المختبرة. لم يُجرَ اختبار يدوي على جميع مشاهد اللعبة ومسارات الحوار، وقد تبقى مواضع تحتاج إلى مراجعة لغوية أو بصرية. حدث تعطّل واحد عند الإغلاق الآلي بأداة الاختبار الخارجية، بينما نجح اختبار الخروج من اللعبة باستخدام زر الخروج والتأكيد، برمز خروج 0؛ التفاصيل موثقة في RELEASE_NOTES.txt، وأداة الاختبار غير موجودة في حزمة النشر. هذا المشروع غير رسمي ولا يتضمن نسخة من اللعبة الأصلية.",
     installationSteps: [
-      "حمّل حزمة The Necromancer's Tale_Arabic_v1.0.0 من رابط التحميل أدناه.",
+      "حمّل حزمة The Necromancer's Tale_Arabic_v1.0.0.",
       "فكّ ضغط الحزمة باستخدام برنامج 7-Zip أو WinRAR.",
       "تأكد من توافق اللعبة مع نسخة Windows 1.240 المختبرة.",
       "أغلق اللعبة بالكامل قبل بدء التثبيت.",
@@ -1368,6 +1301,7 @@ export const rawTranslations = [
 
   {
     id: 28,
+    translationVersion: "1.0.0",
     folderName: "Danganronpa 2 Goodbye Despair",
     title: "Danganronpa 2: Goodbye Despair",
     releaseYear: "2016",
@@ -1376,14 +1310,14 @@ export const rawTranslations = [
     description:
       "تعريب غير رسمي للعبة Danganronpa 2: Goodbye Despair، وهي رواية بصرية تجمع بين الغموض والتحقيقات والمحاكمات المدرسية على جزيرة جابرووك. يشمل التعريب الحوارات والأدلة والشخصيات والقوائم والإعدادات والصور وألغاز المحاكمات باللغة العربية الفصحى. شمل المشروع فحص 69,868 خانةً نصية ودمجها، ومعالجة 1,112 هدفًا متعلقًا بالصور، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL) وتشكيل الحروف بخط Tajawal Bold وتعريب ألغاز تركيب الحروف ومعركة الحديث المذعور. يأتي التعريب مع مثبّت رسومي لنظام Windows بتصميم مستوحى من شخصية أوسامي، يدعم البحث التلقائي وفحص التوافق والنسخ الاحتياطي والاستعادة، بالإضافة إلى حزمة Linux لنسخة Windows المتوافقة عبر Proton أو Wine. لا يشمل التعريب الأصوات والمقاطع السينمائية، وقد تظهر بعض المشكلات في المشاهد غير المختبرة.",
     installationSteps: [
-      "حمّل حزمة Windows أو Linux / Proton المناسبة لنظامك من رابط التحميل أدناه.",
+      "حمّل حزمة Windows أو Linux / Proton المناسبة لنظامك.",
       "فكّ ضغط الحزمة كاملة في مجلد مستقل، واقرأ README_AR.txt المرفق.",
       "أغلق اللعبة بالكامل قبل التثبيت أو الاستعادة.",
       "على Windows، شغّل DanganronpaArabicInstaller.exe، مع إبقاء مجلد Payload وبقية ملفات الحزمة بجواره. لا تحتاج إلى تثبيت Python أو .NET بصورة منفصلة.",
       "حدّد مجلد اللعبة الرئيسي يدويًا أو استخدم البحث التلقائي أو البحث الموسّع.",
       "يجب أن يحتوي مجلد اللعبة على DR2_us.exe وdr2_data.wad وdr2_data_keyboard.wad وdr2_data_keyboard_us.wad وdr2_data_us.wad.",
       "اضغط «تحقق»، وانتظر انتهاء فحص بصمات الملفات الخمسة. لا تبدأ التثبيت إلا بعد تأكيد توافق النسخة الأصلية.",
-      "إذا كانت ملفات اللعبة معدّلة بتعريب سابق، استعد ملفاتها الأصلية المتوافقة أولًا. لا تغيّر أسماء الملفات ولا تحاول تجاوز نتيجة فحص التوافق عند الرفض.",
+      "إذا كانت ملفات اللعبة معدّلة بتعريب سابق، فاستعد ملفاتها الأصلية المتوافقة أولًا. لا تغيّر أسماء الملفات ولا تحاول تجاوز نتيجة فحص التوافق عند الرفض.",
       "يمكنك تفعيل خيار إنشاء نسخة احتياطية دائمة. هذا الخيار غير مفعّل افتراضيًا؛ فعّله إذا أردت استعادة الملفات الأصلية لاحقًا من خلال المثبّت.",
       "اضغط «بدء التثبيت»، وانتظر انتهاء بناء الملفات والتحقق منها واعتمادها، ثم شغّل اللعبة بالطريقة المعتادة.",
       "لا تنسخ ملفات drdelta.gz يدويًا إلى مجلد اللعبة، ولا تغلق المثبّت أثناء اعتماد المعاملة.",
@@ -1394,7 +1328,7 @@ export const rawTranslations = [
       "شغّل bash INSTALL_AR.sh، ثم اختر المسار المكتشف أو الصق مسار مجلد اللعبة الكامل. لا تختَر مجلد compatdata أو مجلد المثبّت.",
       "حدّد خيار النسخ الاحتياطي: y للحفظ أو Enter/N للتثبيت دون نسخة دائمة، ثم راجع المسار واكتب INSTALL عند طلب التأكيد.",
       'للاستعادة على Linux، استخدم python3 linux_installer.py --restore --game "/path/to/game" --backup-dir "/path/to/backup"، وحدّد مجلد النسخة الذي يحتوي على BACKUP_RECORD.json.',
-      "إذا ثبّتَّ التعريب دون نسخة احتياطية دائمة أو فقدت تلك النسخة، استخدم التحقق من سلامة ملفات اللعبة أو أعد تنزيل ملفات اللعبة الأصلية من منصتها.",
+      "إذا ثبّتَّ التعريب دون نسخة احتياطية دائمة أو فقدت تلك النسخة، فاستخدم التحقق من سلامة ملفات اللعبة أو أعد تنزيل ملفات اللعبة الأصلية من منصتها.",
       "اتبع تعليمات الاسترداد المرفقة إذا انقطعت المعاملة. لا تحذف ملفات الحفظ أو تستعد DR2_us.exe وحده مع إبقاء موارد الألغاز العربية.",
     ],
     coverImage: "poster.webp",
@@ -1493,6 +1427,7 @@ export const rawTranslations = [
 
   {
     id: 29,
+    translationVersion: "1.0.0",
     folderName: "Ace Attorney Investigations Collection",
     title: "Ace Attorney Investigations Collection",
     releaseYear: "2024",
@@ -1501,7 +1436,7 @@ export const rawTranslations = [
     description:
       "تعريب غير رسمي للعبة Ace Attorney Investigations Collection، يشمل اللعبتين وقضاياهما العشر باللغة العربية الفصحى، بما في ذلك الحوارات والتحقيقات والأدلة والشخصيات والقوائم والإعدادات وعدد من الصور والواجهات. شمل المشروع معالجة أكثر من 37 ألف سجل نصي و3,800 مدخلًا للواجهات، مع دعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف واتصالها بخط Amiri، وإصلاح التصاق الكلمات في 2,485 موضعًا في اللعبة الأولى. يأتي التعريب مع مثبّت رسومي عربي لنظام Windows يدعم البحث التلقائي وفحص التوافق والنسخ الاحتياطي والاستعادة، بالإضافة إلى مثبّت Linux خفيف يعتمد على بيانات حزمة Windows لتشغيل النسخة المتوافقة عبر Proton أو Wine. قد تبقى بعض الأصول غير معرّبة، أو تظهر مشكلات في المشاهد غير المختبرة.",
     installationSteps: [
-      "على Windows، حمّل حزمة التعريب الكاملة Ace_Attorney_Investigations_Collection_Arabic_v1.0.0_Windows.zip من رابط التحميل أدناه.",
+      "على Windows، حمّل حزمة التعريب الكاملة Ace_Attorney_Investigations_Collection_Arabic_v1.0.0_Windows.zip.",
       "على Linux / Proton / Wine، حمّل حزمة Windows الكاملة بالإضافة إلى AAIC_Arabic_Linux_Installer_v1.0.0.zip. مثبّت Linux لا يحتوي على بيانات التعريب الكاملة ولا يكفي وحده للتثبيت.",
       "إذا سبق لك تحميل حزمة Windows الكاملة المطابقة للإصدار المدعوم، فلا تحتاج إلى إعادة تحميلها لاستخدام مثبّت Linux.",
       "فكّ ضغط الحزمة كاملة في مجلد مستقل، واقرأ ملف Readme-Ar.txt والتعليمات المرفقة.",
@@ -1511,7 +1446,7 @@ export const rawTranslations = [
       "حدّد مجلد اللعبة الرئيسي يدويًا أو استخدم البحث التلقائي من داخل المثبّت.",
       "يجب أن يحتوي مجلد اللعبة المحدّد على GK12.exe ومجلد GK12_Data.",
       "انتظر اكتمال فحص توافق الملفات وبصمات SHA-256. العثور على الملف التنفيذي وحده لا يعني أن نسخة اللعبة متوافقة.",
-      "إذا كانت ملفات اللعبة معدلة بتعريب سابق أو تعديل غير متوافق، استعد الملفات الأصلية المدعومة أولًا. لا تحاول تجاوز فحص التوافق.",
+      "إذا كانت ملفات اللعبة معدلة بتعريب سابق أو تعديل غير متوافق، فاستعد الملفات الأصلية المدعومة أولًا. لا تحاول تجاوز فحص التوافق.",
       "يُنصح بالإبقاء على خيار إنشاء نسخة احتياطية مفعّلًا، حتى تتمكن من استعادة الملفات الأصلية لاحقًا.",
       "اضغط «تثبيت التعريب»، وانتظر اكتمال تطبيق الرقع الثنائية والتحقق من سلامة الملفات الناتجة.",
       "بعد اكتمال التثبيت، شغّل اللعبة بطريقتك المعتادة واختر English من إعدادات اللغة.",
@@ -1527,7 +1462,7 @@ export const rawTranslations = [
       "لا تشغّل AAICArabicInstaller.exe على Linux، ولا تستخدم sudo أثناء تثبيت التعريب.",
       "بعد اكتمال التثبيت على Linux، شغّل اللعبة باستخدام بيئة Proton أو Wine المناسبة واختر English من إعدادات اللغة.",
       "لإزالة التعريب على Linux، استخدم طريقة الاستعادة الموضحة في الدليل المرفق مع المثبّت الخفيف.",
-      "إذا فقدت النسخة الاحتياطية، استخدم التحقق من سلامة ملفات اللعبة عبر منصتها لاستعادة الملفات الأصلية، ثم راجع Backup-Game-Files.txt لإزالة ملفات دعم التعريب المضافة.",
+      "إذا فقدت النسخة الاحتياطية، فاستخدم التحقق من سلامة ملفات اللعبة عبر منصتها لاستعادة الملفات الأصلية، ثم راجع Backup-Game-Files.txt لإزالة ملفات دعم التعريب المضافة.",
       "لا تحذف ملفات الحفظ أو التعديلات الأخرى التي لا تخص التعريب. اتبع تعليمات الاسترداد المرفقة إذا انقطعت عملية التثبيت.",
       "التوافق مرهون بمطابقة بصمات الملفات المدعومة. ولا يزال تشغيل اللعبة عبر Proton أو Wine أو Steam Deck أو Winlator بحاجة إلى تحقق فعلي.",
     ],
@@ -1638,6 +1573,7 @@ export const rawTranslations = [
 
   {
     id: 30,
+    translationVersion: "1.0.0",
     folderName: "Homura Hime",
     title: "Homura Hime",
     releaseYear: "2026",
@@ -1646,7 +1582,7 @@ export const rawTranslations = [
     description:
       "تعريب غير رسمي للعبة Homura Hime باللغة العربية الفصحى، يشمل الحوارات والنصوص القصصية والقوائم والإعدادات وأسماء الشخصيات والفصول والمناطق وأوصاف الأسلحة والعناصر والتمائم والمهام والتعليمات. شمل المشروع معالجة 70 دفعة ترجمة و19,680 سجلًا عربيًا خضع للتحقق البنيوي، مع تطوير مكتبة مخصصة لدعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف واتصالها، وتحسين المحاذاة والتفاف النصوص، وإصلاح مشكلات العرض وتذبذب حجم النصوص. يأتي التعريب مع مثبّت رسومي ذكي متعدد المنصات طُوّر باستخدام C# و.NET 10 وAvalonia UI، يدعم فحص التوافق والنسخ الاحتياطي التلقائي والاستعادة الآمنة. استُخدمت تقنية الرقع الثنائية لتقليل حجم بيانات التعريب المضغوطة من نحو 3.21 GiB إلى 5.53 MiB، ويبلغ حجم حزمة Windows النهائية 46.42 MiB، وحجم حزمة Linux نحو 44.86 MiB. دعم Linux وSteam Deck تجريبي، وقد تظهر بعض المشكلات اللغوية أو البصرية في المشاهد غير المختبرة.",
     installationSteps: [
-      "على Windows x64، حمّل حزمة Homura_Hime_Arabic_v1.0.0_Windows.zip من رابط التحميل أدناه.",
+      "على Windows x64، حمّل حزمة Homura_Hime_Arabic_v1.0.0_Windows.zip.",
       "على Linux x64 أو Steam Deck، حمّل حزمة Homura_Hime_Arabic_v1.0.0_Linux.tar.gz من زر تحميل Linux.",
       "كل حزمة مستقلة، وتحتوي على المثبّت وبيانات التعريب اللازمة، ولا يحتاج مستخدم Linux إلى تحميل حزمة Windows.",
       "يُنصح بتوفير مساحة حرة تبلغ 7 GiB على الأقل على قرص تثبيت اللعبة لتجهيز الملفات المعرّبة والاحتفاظ بالنسخة الاحتياطية.",
@@ -1662,7 +1598,7 @@ export const rawTranslations = [
       "يعتمد المثبّت على نظام توافق مرن يتيح محاولة تطبيق الرقع على بعض الملفات المختلفة داخل مساحة مؤقتة، مع التحقق الصارم من سلامة الملفات الناتجة.",
       "لا يعني العثور على الملف التنفيذي أن جميع ملفات اللعبة متوافقة مع التعريب.",
       "إذا رفض المثبّت أحد الملفات، فلا تحاول تجاوز فحص التوافق أو استبدال الملفات عشوائيًا.",
-      "إذا كانت اللعبة تحتوي على تعريب سابق غير متوافق، استعد الملفات الأصلية أولًا.",
+      "إذا كانت اللعبة تحتوي على تعريب سابق غير متوافق، فاستعد الملفات الأصلية أولًا.",
       "ينشئ المثبّت نسخة احتياطية تلقائية وإلزامية من الملفات المستهدفة قبل استبدالها.",
       "اضغط Install / تثبيت، وأكّد إغلاق اللعبة، ثم انتظر اكتمال التثبيت والتحقق من الملفات.",
       "يشير ظهور INSTALL_PASS في سجل العمليات إلى نجاح التثبيت ومطابقة جميع الملفات المستهدفة.",
@@ -1680,7 +1616,7 @@ export const rawTranslations = [
       "انتظر اكتمال عملية الاستعادة وظهور RESTORE_PASS في سجل العمليات.",
       "يحتفظ المثبّت بالملفات الأصلية داخل مجلد .HH_Smart_Arabic_v1.0.0 الموجود في مجلد اللعبة.",
       "لا تحذف مجلد النسخ الاحتياطي إذا أردت إزالة التعريب واستعادة الملفات الأصلية لاحقًا.",
-      "إذا فقدت النسخة الاحتياطية، استخدم ميزة التحقق من سلامة ملفات اللعبة عبر Steam لاستعادة الملفات الرسمية.",
+      "إذا فقدت النسخة الاحتياطية، فاستخدم ميزة التحقق من سلامة ملفات اللعبة عبر Steam لاستعادة الملفات الرسمية.",
       "قد تحتاج بعد استعادة الملفات الرسمية إلى إزالة ArabicLayout.dll وArabicLayout.tsv من مجلد HomuraHime_Data/Managed إذا لم تحذفهما المنصة تلقائيًا.",
       "لا تحذف ملفات الحفظ أو التعديلات الأخرى التي لا تخص التعريب.",
       "عند مواجهة مشكلة في التثبيت، استخدم زر Copy / نسخ أو Open report / فتح التقرير لإرسال سجل العمليات.",
@@ -1816,6 +1752,7 @@ export const rawTranslations = [
 
   {
     id: 31,
+    translationVersion: "1.0.0",
     folderName: "Battle Brothers",
     title: "Battle Brothers",
     releaseYear: "2017",
@@ -1825,7 +1762,7 @@ export const rawTranslations = [
       "تعريب غير رسمي للعبة Battle Brothers باللغة العربية الفصحى، يشمل الحوارات والنصوص والأحداث القصصية والقوائم والإعدادات والحملات والسيناريوهات والعقود والمفاوضات والطموحات وأسماء الشخصيات وخلفياتها وألقابها وأسماء المدن والمستوطنات والمناطق والفصائل والجيوش والقوافل، بالإضافة إلى الأسلحة والدروع والمعدات والمهارات والسمات والإصابات والتأثيرات القتالية والمتاجر والتجنيد والتصنيع والتلميحات والأوصاف وسجلات المعارك. شمل المشروع فحص 320,685 سجلًا مستخرجًا عبر 680 دفعة استخراج، ومعالجة 42,455 سجلًا ضمن نطاق التعريب الأساسي عبر 91 دفعة و21 جولة ترجمة، واعتماد 19,847 سجلًا عربيًا، وتجهيز 2,789 سجلًا للأسماء العربية على خريطة العالم، وتعريب جدول يضم 966 اسمًا للشخصيات. شمل العمل تطوير حلول تقنية لمعالجة ملفات DAT وCNUT وJavaScript، ودعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتشكيل الحروف العربية واتصالها، وتحسين المحاذاة والتفاف النصوص، ومعالجة النصوص الديناميكية والمحارف المفقودة والرموز المشوهة. كما جرى تطوير نظام مخصص لعرض الأسماء العربية داخل خريطة العالم وإعادة بناء الخطوط النقطية وتحسين حجمها ووضوحها، بالإضافة إلى معجم عرض احتياطي يضم 10,474 مدخلًا للحد من ظهور النصوص الإنجليزية غير المعرّبة. تتضمن حزمة التعريب النهائية 2,318 أصلًا، ويبلغ حجمها 18.07 MiB تقريبًا. يعتمد التعريب على نظام تحميل التعديلات الخاص باللعبة، ويُثبّت بطريقة النسخ واللصق دون الحاجة إلى برنامج تثبيت أو مكتبات تشغيل خارجية أو استبدال ملفات اللعبة الأصلية. يُنصح ببدء حملة جديدة بعد التثبيت لضمان توليد أسماء العالم بالعربية. قد تظهر بعض المشكلات اللغوية أو البصرية في حالات اللعب غير المختبرة.",
     installationSteps: [
       "تأكد من أن إصدار اللعبة المثبَّت لديك هو 1.5.2.3، فهو الإصدار الذي أُعدّ التعريب له واختُبر عليه.",
-      "حمّل حزمة Battle_Brothers_Arabic_v1.0.0.zip من رابط التحميل أدناه.",
+      "حمّل حزمة Battle_Brothers_Arabic_v1.0.0.zip.",
       "يبلغ حجم حزمة التعريب نحو 18.07 MiB.",
       "أغلق اللعبة بالكامل قبل تثبيت التعريب.",
       "فكّ ضغط حزمة التعريب الخارجية باستخدام WinRAR أو 7-Zip أو أي أداة مناسبة.",
@@ -1833,9 +1770,9 @@ export const rawTranslations = [
       "افتح مجلد data الموجود داخل حزمة التعريب المستخرجة.",
       "انسخ ملف mod_zzzzzz_battle_brothers_arabic_v1_0_0.zip الموجود داخل مجلد data.",
       "انتقل إلى مجلد تثبيت لعبة Battle Brothers الرئيسي.",
-      "إذا كنت تستخدم Steam، انقر بزر الفأرة الأيمن على اللعبة في المكتبة، ثم اختر Properties، ثم Installed Files، ثم Browse.",
+      "إذا كنت تستخدم Steam، فانقر بزر الفأرة الأيمن على اللعبة في المكتبة، ثم اختر Properties، ثم Installed Files، ثم Browse.",
       "افتح مجلد data الموجود داخل مجلد اللعبة الرئيسي.",
-      "إذا سبق لك تثبيت إصدار قديم أو تجريبي من التعريب، احذف ملف التعديل الخاص بذلك الإصدار قبل تثبيت الإصدار الجديد.",
+      "إذا سبق لك تثبيت إصدار قديم أو تجريبي من التعريب، فاحذف ملف التعديل الخاص بذلك الإصدار قبل تثبيت الإصدار الجديد.",
       "ألصق ملف mod_zzzzzz_battle_brothers_arabic_v1_0_0.zip داخل مجلد data الخاص باللعبة.",
       "لا تفكّ ضغط ملف التعديل الداخلي؛ لأن اللعبة تقرأ محتوياته مباشرة بصيغة ZIP.",
       "يجب أن يكون مسار التعريب النهائي Battle Brothers/data/mod_zzzzzz_battle_brothers_arabic_v1_0_0.zip.",
@@ -2015,11 +1952,11 @@ export const rawTranslations = [
     addedDate: "2026-12-09",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=C5_eSS-NTeU",
-    // nexusModsUrl: "https://www.nexusmods.com/battlebrothers/mods/1343",
   },
 
   {
     id: 32,
+    translationVersion: "1.0",
     folderName: "The Great Ace Attorney Chronicles",
     title: "The Great Ace Attorney Chronicles",
     releaseYear: "2021",
@@ -2030,7 +1967,7 @@ export const rawTranslations = [
 
     installationSteps: [
       "تأكد من امتلاك نسخة متوافقة من اللعبة على نظام Windows.",
-      "حمّل حزمة TGAAC_Arabic_Release.zip من رابط التحميل أدناه، بحجم يقارب 288.7 MiB.",
+      "حمّل حزمة TGAAC_Arabic_Release.zip، بحجم يقارب 288.7 MiB.",
       "أغلق اللعبة بالكامل وفكّ ضغط حزمة التعريب.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي الذي يحتوي على ملف TGAAC.exe ومجلد nativeDX11x64.",
       "احتفظ بنسخة احتياطية من ملفات اللعبة التي سيستبدلها التعريب وملفات الحفظ، واستعد الملفات الأصلية إذا سبق لك تثبيت تعريب قديم.",
@@ -2299,6 +2236,7 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/tgaac-ar-v1.0/TGAAC_Arabic_v1.0.zip",
     linuxDownload: "",
+    nexusModsUrl: "https://www.nexusmods.com/thegreataceattorneychronicles/mods/2",
     addedDate: "2026-12-16",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=wbM_rdmWmKM",
@@ -2306,6 +2244,7 @@ export const rawTranslations = [
 
   {
     id: 33,
+    translationVersion: "1.0",
     folderName: "Desperados III",
     title: "Desperados III",
     releaseYear: "2020",
@@ -2317,11 +2256,11 @@ export const rawTranslations = [
     installationSteps: [
       "تأكد من امتلاك نسخة متوافقة من اللعبة على نظام Windows.",
       "إصدار اللعبة المستهدف هو 1.5.8.r36101.F.",
-      "حمّل حزمة التعريب النهائية من رابط التحميل أدناه عند إتاحتها.",
+      "حمّل حزمة التعريب النهائية عند إتاحتها.",
       "أغلق اللعبة بالكامل قبل البدء بتثبيت التعريب.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي.",
       "احتفظ بنسخة احتياطية من ملفات اللعبة الأصلية وملفات الحفظ.",
-      "فك ضغط حزمة التعريب واتبع تعليمات التثبيت المرفقة بالإصدار النهائي.",
+      "فكّ ضغط حزمة التعريب واتبع تعليمات التثبيت المرفقة بالإصدار النهائي.",
       "شغّل اللعبة واختر اللغة الإنجليزية إذا كانت حزمة التعريب تعتمد استبدال النصوص الإنجليزية.",
       "لإزالة التعريب، استعد الملفات الأصلية من النسخة الاحتياطية.",
       "لم يُختبر التعريب على Linux أو Steam Deck، ولا يُضمن توافقه مع إصدارات اللعبة الأخرى.",
@@ -2508,6 +2447,7 @@ export const rawTranslations = [
 
   {
     id: 34,
+    translationVersion: "1.0.0",
     folderName: "Guacamelee Super Turbo Championship Edition",
     title: "Guacamelee! Super Turbo Championship Edition",
     releaseYear: "2014",
@@ -2519,10 +2459,10 @@ export const rawTranslations = [
     installationSteps: [
       "تأكد من امتلاك نسخة متوافقة من اللعبة على نظام Windows.",
       "إصدار اللعبة المستهدف هو 119037.",
-      "حمّل حزمة التعريب من رابط التحميل أدناه.",
+      "حمّل حزمة التعريب.",
       "يبلغ حجم حزمة التعريب نحو 478.95 ميغابايت.",
       "أغلق اللعبة بالكامل قبل البدء بتثبيت التعريب.",
-      "فك ضغط ملف Guacamelee_STCE_Arabic_v1.0.0.zip.",
+      "فكّ ضغط ملف Guacamelee_STCE_Arabic_v1.0.0.zip.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي الذي يحتوي على Game.exe.",
       "احتفظ بنسخة احتياطية من ملف misc.dat الأصلي.",
       "احتفظ بنسخة احتياطية من ملف resources.dat الأصلي.",
@@ -2701,12 +2641,12 @@ export const rawTranslations = [
     addedDate: "2026-12-19",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=KA_LayTuoRo",
-    nexusModsUrl:
-      "https://www.nexusmods.com/guacameleesuperturbochampionshipedition/mods/4",
+    nexusModsUrl: "https://www.nexusmods.com/guacameleesuperturbochampionshipedition/mods/4",
   },
 
   {
     id: 35,
+    translationVersion: "1.0.0",
     folderName: "Guacamelee 2",
     title: "Guacamelee! 2",
     releaseYear: "2018",
@@ -2719,10 +2659,10 @@ export const rawTranslations = [
       "تأكد من امتلاك نسخة متوافقة من اللعبة على نظام Windows.",
       "إصدار اللعبة المستهدف هو 180294.",
       "اختُبر التعريب باستخدام الملف التنفيذي Guac2_x86.exe.",
-      "حمّل حزمة التعريب من رابط التحميل أدناه.",
+      "حمّل حزمة التعريب.",
       "يبلغ حجم حزمة التعريب نحو 1.74 غيغابايت.",
       "أغلق اللعبة بالكامل قبل البدء بتثبيت التعريب.",
-      "فك ضغط ملف Guacamelee2_Arabic_v1.0.0.zip.",
+      "فكّ ضغط ملف Guacamelee2_Arabic_v1.0.0.zip.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي الذي يحتوي على Guac2_x86.exe.",
       "احتفظ بنسخة احتياطية من ملف misc.dat الأصلي خارج مجلد اللعبة.",
       "احتفظ بنسخة احتياطية من ملف resources.dat الأصلي خارج مجلد اللعبة.",
@@ -2930,6 +2870,7 @@ export const rawTranslations = [
 
   {
     id: 36,
+    translationVersion: "1.1.0",
     folderName: "Shadowrun Dragonfall - Director's Cut",
     title: "Shadowrun: Dragonfall - Director's Cut",
     releaseYear: "2014",
@@ -2944,16 +2885,16 @@ export const rawTranslations = [
       "يعمل التعريب بواسطة محمّل مستقل يعتمد على ملف version.dll لتشغيل مكتبة SRDF.Arabic.Runtime.dll تلقائيًا عند تشغيل اللعبة، دون الحاجة إلى تثبيت BepInEx أو استخدام PowerShell أو تعديل ملفي Assembly-CSharp.dll وresources.assets على القرص. " +
       "يتضمن الإصدار تحسينات لواجهات الحفظ والتحميل، ومعالجة تداخل العناوين العربية مع القيم والأرقام وأسماء الشخصيات، وتحسين عرض ملفات الحفظ القديمة والجديدة، وتعريب بادئات الحفظ التلقائي والسريع عند العرض، دون تعديل بيانات اللاعب أو ملفات الحفظ الأصلية. " +
       "اجتاز التعريب 317 اختبارًا آليًا، والتحقق من سلامة فك تسلسل 2,372 ملف Protobuf، وفحص بصمات ملفات الحزمة وسلامة التثبيت على نسخة نظيفة من اللعبة، بالإضافة إلى اختبارات عرض اللغة العربية وواجهات الحفظ والتحميل على دقات 1280x720 و1600x900 و1920x1080. " +
-      "يتوفر التعريب في حزمة كاملة ومستقلة تضم 2,397 ملفًا، بحجم تحميل يبلغ 9.62 MiB، وتدعم التثبيت المباشر بطريقة النسخ واللصق دون الحاجة إلى أدوات خارجية أو إصدارات سابقة من التعريب. استُخدمت أدوات الذكاء الاصطناعي للمساعدة في الجوانب التقنية، بما يشمل استخراج النصوص وحقنها ومعالجة مشكلات عرض اللغة العربية وإجراء الاختبارات البرمجية. اختُبر التعريب على نظام Windows وإصدار اللعبة 2.09، ولم يُختبر على Linux أو macOS أو Steam Deck، كما لم يُتحقق من توافقه مع جميع التعديلات الخارجية وفروع القصة.",
+      "يتوفّر التعريب في حزمة مستقلة حجمها 9.62 MiB تضم 2,397 ملفًا وتدعم التثبيت المباشر بطريقة النسخ واللصق دون الحاجة إلى أدوات خارجية أو إصدارات سابقة من التعريب. استُخدمت أدوات الذكاء الاصطناعي للمساعدة في الجوانب التقنية، بما يشمل استخراج النصوص وحقنها ومعالجة مشكلات عرض اللغة العربية وإجراء الاختبارات البرمجية. اختُبر التعريب على نظام Windows وإصدار اللعبة 2.09، ولم يُختبر على Linux أو macOS أو Steam Deck، كما لم يُتحقق من توافقه مع جميع التعديلات الخارجية وفروع القصة.",
 
     installationSteps: [
       "تأكد من امتلاك نسخة متوافقة من لعبة Shadowrun: Dragonfall - Director's Cut على نظام Windows.",
       "إصدار اللعبة المستهدف والمختبر هو 2.09.",
       "يدعم التعريب Windows 10 إصدار 1903 أو أحدث، وWindows 11.",
-      "حمّل حزمة التعريب من رابط التحميل أدناه.",
+      "حمّل حزمة التعريب.",
       "يبلغ حجم حزمة التعريب نحو 9.62 MiB.",
       "أغلق اللعبة بالكامل قبل البدء بتثبيت التعريب.",
-      "فك ضغط حزمة Shadowrun_Dragonfall_Directors_Cut_Arabic_v1.1.0_CopyPaste_Windows.zip.",
+      "فكّ ضغط حزمة Shadowrun_Dragonfall_Directors_Cut_Arabic_v1.1.0_CopyPaste_Windows.zip.",
       "انتقل إلى مجلد تثبيت اللعبة الرئيسي الذي يحتوي على الملف التنفيذي Dragonfall.exe.",
       "احتفظ بنسخة احتياطية من الملفات التي سيستبدلها التعريب، خصوصًا مجلد Dragonfall_Data\\StreamingAssets\\ContentPacks.",
       "إذا كان ملف version.dll موجودًا مسبقًا في مجلد اللعبة، فاحتفظ بنسخة احتياطية منه.",
@@ -3234,12 +3175,127 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/shadowrun-dragonfall-directors-cut-ar-v1.1.0/Shadowrun_Dragonfall_Directors_Cut_Arabic_v1.1.0.zip",
     linuxDownload: "",
-    addedDate: "2026-12-28",
+    addedDate: "2026-12-27",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=GEV8-amvm2A",
     nexusModsUrl: "",
   },
-];
 
-export const fetchTranslationsData = async () =>
-  rawTranslations.map((item) => new Translation(item));
+  {
+    id: 37,
+    translationVersion: "1.0.0",
+    folderName: "Escape From Ever After",
+    title: "Escape from Ever After",
+    releaseYear: "2026",
+    translator: "علي العجيلي",
+    appVersion: "v1.0.0 (التعريب) - PC / Windows",
+
+    description:
+      "تعريب مجاني وغير رسمي للعبة Escape from Ever After بالعربية الفصحى. في هذه المغامرة الساخرة، يواجه أبطال الحكايات الخرافية شركة تسعى إلى السيطرة على عوالمهم. " +
+      "يشمل التعريب الحوارات والمشاهد القصصية المتاحة في النصوص المستخرجة، والقوائم والإعدادات والتنبيهات، والمهمات والأهداف، والأغراض والمعدات، وأوصاف الهجمات والقدرات، وتعليمات القتال والتلميحات. رُوعي في المراجعة سياق الحوارات وتوحيد أسماء الشخصيات والمصطلحات. " +
+      "شملت المعالجة 6,269 سجلًا في جدول النصوص الرئيسي، منها 6,250 سجلًا تحتوي على حروف عربية. وشملت المراجعة 1,080 نصًا فريدًا لها 1,436 مرجعًا في ملفات LOCRES، و1,668 سجلًا في 30 ملفًا بصيغة TSV. تتداخل هذه الموارد، لذلك لا يُعبّر مجموعها عن عدد الجمل المستقلة. " +
+      "تعمل اللعبة بمحرك Unreal Engine 4.27. أُعيد إدراج النصوص والخطوط في حزمة PAK V11 مع الحفاظ على مفاتيح التوطين والوسوم والمتغيرات. وعُدّلت تسعة موارد للخطوط لاستخدام خط أميري ودعم اتصال الحروف والكتابة من اليمين إلى اليسار. " +
+      "يضم التعريب حاويتين مستقلتين بصيغة IoStore لإظهار اسم المعرّب أعلى شعار اللعبة وتحسين وضوح تصنيف الأغراض. تطابقت بصمات SHA-256 لجميع موارد حزمة النصوص البالغ عددها 41 موردًا، واجتازت الحاويتان فحص Retoc والتحقق من معرّفات الحزم. " +
+      "اختُبر التعريب على Windows بإصدار اللعبة 2.7.4، وتبيّن أن الحروف العربية تظهر متصلة، وأن اسم المعرّب يظهر أعلى الشعار، وأن تصنيف «غرض مهم» يظهر داخل اللعبة. لم تشمل الاختبارات جميع المشاهد والمتاجر وحالات الحفظ والتعديلات الخارجية، ولم يُختبر التعريب على Linux أو Steam Deck أو أجهزة الألعاب المنزلية. " +
+      "يبلغ حجم التنزيل نحو 2.37 MiB. تضم الحزمة سبعة ملفات للتعريب ودليل التثبيت وترخيص خط أميري وسجل بصمات الملفات. لا يتطلب التثبيت أدوات إضافية. " +
+      "استُخدمت أدوات الذكاء الاصطناعي للمساعدة في استخراج النصوص وإعادة حقنها والترجمة والمراجعة، تحت إشراف علي العجيلي الذي اختبر النتائج داخل اللعبة واعتمدها.",
+
+    installationSteps: [
+      "تأكد من امتلاك اللعبة على Windows. اختُبر التعريب مع إصدار اللعبة 2.7.4.",
+      "أغلق اللعبة بالكامل، وأزل أي نسخة تجريبية سابقة من التعريب وفقًا لدليلها.",
+      "يُنصح بالاحتفاظ بنسخة احتياطية من ملفات الحفظ. لا يعدّلها التعريب مباشرة.",
+      "حمّل حزمة التعريب v1.0.0 وفكّ ضغط ملف ZIP.",
+      "افتح مجلد تثبيت اللعبة الرئيسي الذي يحتوي على FlyntBuckler.exe.",
+      "انسخ مجلد paperpoc من الحزمة والصقه بجوار FlyntBuckler.exe، ثم وافق على دمج المجلدات.",
+      "تأكد من وجود ملفات التعريب السبعة داخل paperpoc/Content/Paks كما يوضح دليل README.md.",
+      "شغّل اللعبة واختر English من إعدادات اللغة لعرض النصوص بالعربية.",
+      "تحقق من ظهور اسم المعرّب أعلى شعار اللعبة ومن اتصال الحروف العربية في القوائم.",
+      "قد تؤثر الخطوط وعناصر الواجهة المشتركة في عرض اللغات الأخرى، وقد تتطلب تحديثات اللعبة إصدارًا أحدث من التعريب.",
+      "لإزالة التعريب، أغلق اللعبة واحذف فقط الملفات السبعة المذكورة في README.md من paperpoc/Content/Paks. اترك حزم اللعبة الأصلية وملفات الحفظ في مكانها.",
+    ],
+
+    coverImage: "poster.webp",
+    backgroundImage: "escape-from-ever-after.webp",
+    screenshots: [
+      "1.png",
+      "2.png",
+      "3.png",
+      "4.png",
+      "5.png",
+      "6.png",
+      "7.png",
+      "8.png",
+      "9.png",
+      "10.png",
+      "11.png",
+      "12.png",
+      "13.png",
+      "14.png",
+      "15.png",
+      "16.png",
+      "17.png",
+      "18.png",
+      "19.png",
+      "20.png",
+    ],
+
+    technologies: [
+      "توطين النصوص بالعربية الفصحى",
+      "تعريب الحوارات والمشاهد القصصية",
+      "تعريب القوائم والإعدادات والتنبيهات",
+      "تعريب المهمات والأهداف",
+      "تعريب الأغراض والمعدات",
+      "تعريب أوصاف الهجمات والقدرات",
+      "تعريب تعليمات القتال والتلميحات",
+      "مراجعة النصوص في سياقها القصصي",
+      "توحيد أسماء الشخصيات والمصطلحات",
+      "استخراج النصوص والخطوط وإعادة حقنها",
+      "الحفاظ على مفاتيح التوطين",
+      "الحفاظ على الوسوم والمتغيرات",
+      "دعم اتجاه الكتابة من اليمين إلى اليسار",
+      "دعم اتصال الحروف العربية",
+      "دمج خط أميري",
+      "تعديل 9 موارد للخطوط",
+      "تحسين وضوح تصنيف الأغراض",
+      "إظهار اسم المعرّب أعلى الشعار",
+      "مراجعة 6,269 سجلًا في الجدول الرئيسي",
+      "مراجعة 1,080 نصًا فريدًا في ملفات LOCRES",
+      "مراجعة 1,668 سجلًا في 30 ملف TSV",
+      "التحقق من بصمات 41 موردًا",
+      "التحقق من معرّفات حزم الشعار والأغراض",
+      "اختبار التثبيت داخل نسخة الاختبار",
+      "اختبار عرض العربية داخل اللعبة",
+      "التثبيت بالنسخ واللصق",
+      "Sleepy Castle Studio",
+      "Wing-It! Creative",
+      "HypeTrain Digital",
+      "Unreal Engine 4.27",
+      "PAK V11",
+      "IoStore TOC v3",
+      "CSV",
+      "LOCRES",
+      "TSV",
+      "Cooked Asset Patching",
+      "Localization Key Preservation",
+      "Placeholder Preservation",
+      "Arabic Font Integration",
+      "Amiri",
+      "SIL Open Font License 1.1",
+      "RTL",
+      "Arabic Letter Joining",
+      "Retoc",
+      "SHA-256 Verification",
+      "Windows PC",
+      "Game Version 2.7.4",
+      "Release v1.0.0",
+    ],
+
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/escape-from-ever-after-ar-v1.0.0/Escape.from.Ever.After.-.Arabic.Localization.v1.0.0.zip",
+    linuxDownload: "",
+    addedDate: "2026-12-28",
+    isUnique: false,
+    trailerUrl: "https://www.youtube.com/watch?v=JAZaGt3slvg",
+    nexusModsUrl: "",
+  },
+];
