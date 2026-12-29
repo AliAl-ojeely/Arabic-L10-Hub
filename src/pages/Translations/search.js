@@ -37,6 +37,7 @@ const aliases = {
   "Guacamelee 2": "غواكاميلي جواكاميلي قواكاميلي",
   "Shadowrun Dragonfall - Director's Cut": "شادوران شادو رن دراغون فول",
   "Escape From Ever After": "إسكيب فروم إيفر أفتر الهروب",
+  "Blasphemous": "بلاسفاموس بلاسفيموس بلاسفيمس بلاسفموس",
 };
 
 
