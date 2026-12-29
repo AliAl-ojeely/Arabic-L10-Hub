@@ -1,4 +1,72 @@
-// Shared catalog for the browser and the static SEO build.
+// ينسّق فقرتَي الوصف ويتحقّق من خطوات التثبيت
+function defineGame({ gameSummary, translationSummary, installationSteps, ...game }) {
+  const paragraphs = [gameSummary, translationSummary];
+  if (paragraphs.some((text) => typeof text !== "string" || !text.trim())) {
+    throw new Error(game.title + " — اكتب نبذة عن اللعبة وأخرى عن التعريب.");
+  }
+
+  if (
+    !Array.isArray(installationSteps) ||
+    !installationSteps.length ||
+    installationSteps.some((step) => typeof step !== "string" || !step.trim())
+  ) {
+    throw new Error(game.title + " — راجع خطوات التثبيت واحذف الأسطر الفارغة.");
+  }
+
+  return {
+    ...game,
+    description: paragraphs.map((text) => text.trim().replace(/\s+/g, " ")).join("\n\n"),
+    installationSteps: installationSteps.map((step) => step.trim()),
+  };
+}
+
+
+/*
+  قالب إضافة لعبة جديدة
+  انسخ من defineGame({ حتى }), وألصقه داخل rawTranslations قبل القوس الأخير ].
+  استبدل القيم بين الأقواس المربعة، واختر رقمًا فريدًا بعد آخر id.
+  راجع سجل Blasphemous في نهاية القائمة كمثال مكتمل.
+
+  اكتب جملة أو جملتين لكل فقرة. يفصل القالب بينهما بسطر فارغ تلقائيًا.
+  خصّص الخطوات للحزمة الفعلية، ويفضّل أن تكون من 3 إلى 7 خطوات دون ترقيم يدوي.
+  احذف ما لا ينطبق، واذكر متطلبات كل نظام على حدة عند اختلاف طريقة التثبيت.
+  اكتب المسارات بشرطة / أو بشرطتين عكسيتين مثل Game\\Content\\Paks.
+
+  defineGame({
+    id: 39,
+    title: "[اسم اللعبة الرسمي]",
+    folderName: "[اسم المجلد داخل public/games]",
+    releaseYear: "[YYYY]",
+    translator: "علي العجيلي",
+    translationVersion: "1.0.0",
+    appVersion: "[إصدار اللعبة المتوافق]",
+
+    gameSummary:
+      "[من يلعب المستخدم؟ ما هدفه؟ صف أسلوب اللعب بإيجاز دون حرق القصة.]",
+    translationSummary:
+      "[ما الذي يشمله التعريب؟ اذكر النسخة المختبرة وأي قيود تؤثر في اللاعب.]",
+    installationSteps: [
+      "أغلق اللعبة وفكّ ضغط الحزمة [اذكر أي متطلبات مسبقة].",
+      "احتفظ بنسخة احتياطية من [الملفات التي سيستبدلها التعريب].",
+      "[حدّد اسم المثبّت أو الملفات المطلوب نسخها والمسار الدقيق داخل اللعبة.]",
+      "[وضّح طريقة تفعيل اللغة وكيفية التأكّد من نجاح التثبيت.]",
+      "[اذكر طريقة إزالة التعريب أو استعادة النسخة الأصلية عند الحاجة.]",
+    ],
+
+    coverImage: "poster.webp",
+    backgroundImage: "[اسم ملف الخلفية داخل public/background]",
+    screenshots: ["1.webp", "2.webp"],
+    technologies: [],
+    downloadUrl: "[رابط تنزيل التعريب المباشر]",
+    // للملف المحلي، احذف downloadUrl واستخدم الحقل التالي بدلًا منه.
+    // downloadFile: "patch.zip",
+    linuxDownload: "",
+    nexusModsUrl: "",
+    trailerUrl: "",
+    addedDate: "[YYYY-MM-DD]",
+    isUnique: false,
+  }),
+*/
 export const rawTranslations = [
   {
     id: 1,
@@ -3004,7 +3072,7 @@ export const rawTranslations = [
     nexusModsUrl: "",
   },
   
-  {
+  defineGame({
     id: 38,
     translationVersion: "1.0.0",
     folderName: "Blasphemous",
@@ -3013,8 +3081,10 @@ export const rawTranslations = [
     translator: "علي العجيلي",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
 
-    description:
-      "يشقّ التائب طريقه بين كنائس كوستوديا المهدّمة وسراديبها. وفي حديث عابر أو وصف ذخيرة صغيرة، تتكشّف له حكاية أخرى من حكايات المعجزة.\n\nيترجم التعريب الحوارات والخريطة وأوصاف العناصر والصلوات والقدرات وتعليمات التحكّم بخط أميري. الحزمة للجزء الأول على Windows، واختُبرت مع الإصدار 4.0.67 وتوسعة DLC3.",
+    gameSummary:
+      "يشقّ التائب طريقه بين كنائس كوستوديا المهدّمة وسراديبها. وفي حديث عابر أو وصف ذخيرة صغيرة، تتكشّف له حكاية أخرى من حكايات المعجزة.",
+    translationSummary:
+      "يترجم التعريب الحوارات والخريطة وأوصاف العناصر والصلوات والقدرات وتعليمات التحكّم بخط أميري. الحزمة للجزء الأول على Windows، واختُبرت مع الإصدار 4.0.67 وتوسعة DLC3.",
 
     installationSteps: [
       "أغلق اللعبة واحتفظ بنسخة من ملفات الحفظ وأي ملفات ستستبدلها.",
@@ -3083,5 +3153,5 @@ export const rawTranslations = [
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=Ctm-GClM6wo",
     nexusModsUrl: "",
-  },
+  }),
 ];
