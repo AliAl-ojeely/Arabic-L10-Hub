@@ -3,7 +3,7 @@ import { gamePath } from "../../seo/routes.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { byAddition as games } from "../../services/catalog";
-import { indexLibrary, searchLibrary, sortLibrary } from "./search";
+import { indexLibrary, searchLibrary, sortLibrary } from "../../services/search.js";
 import styles from "./Translations.module.css";
 
 const dateFormatter = new Intl.DateTimeFormat("ar", {

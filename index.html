@@ -2,6 +2,30 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      html { background: #000; }
+      html[data-theme="light"] { background: #f6f8fc; }
+      html[data-booting] [data-seo-static] { display: none; }
+    </style>
+    <script>
+      // يطبّق المظهر قبل أول رسم ويخفي النسخة الثابتة أثناء بدء التطبيق
+      const rootElement = document.documentElement;
+      rootElement.dataset.booting = "";
+      rootElement.dataset.theme = "dark";
+      try {
+        if (localStorage.getItem("arabic-l10-theme") === "light") {
+          rootElement.dataset.theme = "light";
+          rootElement.style.colorScheme = "light";
+        }
+      } catch {
+        // يبقى المظهر الداكن عند حظر التخزين
+      }
+
+      // يتيح المحتوى الثابت إذا تعذّر تشغيل التطبيق بعد تحميل الوحدات
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => delete rootElement.dataset.booting, 1000);
+      });
+    </script>
     <link rel="icon" type="image/x-icon" href="/brand/icon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- SEO_HEAD_START -->
