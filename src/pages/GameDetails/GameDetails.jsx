@@ -372,8 +372,6 @@ const GameDetails = () => {
       <section className={styles.contentSection}>
         <div className={styles.contentInner}>
           <div className={styles.contentHeader}>
-            <span className={styles.sectionEyebrow}>دليل الاستخدام</span>
-
             <h2>تفاصيل التعريب وطريقة تثبيته</h2>
 
             <p>تحقّق من توافق التعريب مع إصدار لعبتك، ثم اتّبع خطوات التثبيت.</p>
@@ -390,10 +388,7 @@ const GameDetails = () => {
                   </svg>
                 </div>
 
-                <div>
-                  <span>معلومات</span>
-                  <h3>عن اللعبة والتعريب</h3>
-                </div>
+                <h3>عن اللعبة والتعريب</h3>
               </div>
 
               <p>{description}</p>
@@ -409,11 +404,7 @@ const GameDetails = () => {
                     </svg>
                   </div>
 
-                  <div>
-                    <span>خطوة بخطوة</span>
-
-                    <h3>طريقة التثبيت</h3>
-                  </div>
+                  <h3>طريقة التثبيت</h3>
                 </div>
 
                 <ol className={styles.installList}>
@@ -440,8 +431,6 @@ const GameDetails = () => {
           <div className={styles.galleryInner}>
             <div className={styles.galleryHeader}>
               <div>
-                <span className={styles.sectionEyebrow}>معرض الصور</span>
-
                 <h2>صور من اللعبة بعد التعريب</h2>
 
                 <p>اضغط على أي صورة لعرضها بالحجم الكامل، ثم تنقّل بين الصور.</p>

@@ -426,14 +426,6 @@
   text-align: center;
 }
 
-.sectionEyebrow {
-  display: block;
-  margin-bottom: 0.65rem;
-  color: var(--accent-color);
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
 .contentHeader h2,
 .galleryHeader h2 {
   margin: 0 0 0.75rem;
@@ -497,14 +489,6 @@
 .panelIcon svg {
   width: 21px;
   height: 21px;
-}
-
-.panelHeader span {
-  display: block;
-  margin-bottom: 0.15rem;
-  color: var(--accent-color);
-  font-size: 0.63rem;
-  font-weight: 750;
 }
 
 .panelHeader h3 {
