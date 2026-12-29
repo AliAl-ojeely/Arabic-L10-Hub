@@ -351,8 +351,6 @@ const Navbar = () => {
         </div>
 
         <div className={styles.mobileBody}>
-          <span className={styles.mobileLabel}>التنقل</span>
-
           <nav aria-label="التنقل للجوال">
             <ul className={styles.mobileLinks}>
               <li>

@@ -190,7 +190,7 @@ const Home = () => {
 
           {latestGames.length > 0 && (
             <div className={styles.gamesGrid}>
-              {latestGames.map((game, index) => (
+              {latestGames.map((game) => (
                 <Link
                   to={gamePath(game.folderName)}
                   key={game.folderName}
@@ -198,8 +198,6 @@ const Home = () => {
                 >
                   <div className={styles.posterContainer}>
                     <img src={game.coverImage} alt={game.title} loading="lazy" />
-
-                    {index === 0 && <span className={styles.latestBadge}>الأحدث</span>}
                   </div>
 
                   <div className={styles.gameInfo}>

@@ -437,19 +437,6 @@
   padding: 2rem 1.25rem;
 }
 
-.mobileLabel {
-  display: block;
-
-  margin-bottom: 1rem;
-
-  color: var(--text-secondary);
-
-  font-size: 0.68rem;
-  font-weight: 700;
-
-  letter-spacing: 0.08em;
-}
-
 .mobileLinks {
   display: flex;
   flex-direction: column;
