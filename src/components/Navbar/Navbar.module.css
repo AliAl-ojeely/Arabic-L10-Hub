@@ -433,6 +433,7 @@
   flex: 1;
 
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   padding: 2rem 1.25rem;
 }
@@ -714,6 +715,34 @@
 @media (max-width: 340px) {
   .mobileMenu {
     width: 95vw;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 480px) {
+  .mobileHeader {
+    min-height: 58px;
+  }
+
+  .mobileBody,
+  .mobileFooter {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .mobileLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .mobileLinks .navLink {
+    min-height: 48px;
+    gap: 0.45rem;
+    padding: 0.25rem;
+    font-size: 0.87rem;
+  }
+
+  .mobileDiscord {
+    padding: 0.55rem;
   }
 }
 

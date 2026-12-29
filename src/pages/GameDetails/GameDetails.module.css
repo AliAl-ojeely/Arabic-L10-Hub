@@ -977,9 +977,6 @@
 
 .mobileSwipeHint {
   display: none;
-  margin-top: 0.8rem;
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.65rem;
 }
 
 @media (max-width: 1000px) {
@@ -1150,12 +1147,20 @@
     grid-template-columns: 1fr;
   }
 
+  .metaCard {
+    text-align: right;
+  }
+
   .metaCard:last-child {
     grid-column: auto;
   }
 
-  .metaCard {
-    text-align: right;
+  .metaCard span {
+    font-size: 0.78rem;
+  }
+
+  .metaCard strong {
+    font-size: 0.9rem;
   }
 
   .actionButtons {
@@ -1189,7 +1194,8 @@
   }
 
   .modalOverlay {
-    padding: 4.5rem 0.75rem 3.5rem;
+    --controls-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding: 4.5rem 0.75rem calc(3.75rem + var(--controls-bottom));
   }
 
   .modalTopBar {
@@ -1198,8 +1204,11 @@
     right: 0.75rem;
   }
 
+  .modalTitle {
+    min-width: 0;
+  }
+
   .modalTitle strong {
-    max-width: 180px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1209,27 +1218,50 @@
     display: none;
   }
 
-  .modalActionButton {
-    width: 40px;
+  .modalActionButton,
+  .modalCloseButton {
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
   }
 
   .navButton {
+    top: auto;
+    bottom: var(--controls-bottom);
+    width: 48px;
+    height: 48px;
+  }
+
+  .navButton,
+  .navButton:hover {
+    transform: none;
+  }
+
+  .modalProgress {
     display: none;
   }
 
   .modalImageContainer {
-    max-height: calc(100vh - 8rem);
+    max-height: 100%;
   }
 
   .fullImage {
     max-height: calc(100vh - 9rem);
+    max-height: calc(100dvh - 8.25rem - var(--controls-bottom));
     border-radius: 8px;
   }
 
   .mobileSwipeHint {
     display: block;
+    position: fixed;
+    bottom: var(--controls-bottom);
+    inset-inline: 4rem;
+    line-height: 48px;
+    text-align: center;
+    color: #d0d4de;
+    font-size: 0.8rem;
+    margin: 0;
   }
 }
 
@@ -1260,10 +1292,6 @@
 
   .metaCard {
     padding: 0.85rem;
-  }
-
-  .panelHeader {
-    align-items: flex-start;
   }
 
   .installList li {
