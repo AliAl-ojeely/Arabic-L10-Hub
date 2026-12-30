@@ -91,29 +91,12 @@
 
   text-decoration: none;
   white-space: nowrap;
-
-  transition:
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s ease;
 }
 
 .backLink svg {
   width: 17px;
   height: 17px;
   transition: transform 0.25s ease;
-}
-
-:where(:global(html[data-theme="light"])) .backLink:hover,
-:where(:global(html[data-theme="light"])) .galleryShortcut:hover {
-  transform: translateY(-2px);
-  color: var(--accent-color);
-  border-color: rgba(37, 99, 235, 0.45);
-}
-
-:where(:global(html[data-theme="light"])) .backLink:hover svg {
-  transform: translateX(4px);
 }
 
 .heroGrid {
@@ -173,10 +156,13 @@
   font-size: 0.8rem;
   font-weight: 650;
   cursor: pointer;
+}
+
+.backLink,
+.galleryShortcut {
   transition:
     color 0.25s ease,
     border-color 0.25s ease,
-    background-color 0.25s ease,
     transform 0.25s ease;
 }
 
@@ -185,8 +171,15 @@
   height: 18px;
 }
 
-:global(html[data-theme="dark"]) :is(.backLink, .galleryShortcut):hover {
-  color: #91bdff;
+.backLink:hover,
+.galleryShortcut:hover {
+  transform: translateY(-2px);
+  color: var(--accent-color);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.backLink:hover svg {
+  transform: translateX(4px);
 }
 
 .heroContent {
@@ -1334,6 +1327,7 @@
   }
 
   .backLink:hover,
+  .backLink:hover svg,
   .galleryShortcut:hover,
   .downloadButton:hover,
   .nexusButton:hover,
@@ -1344,8 +1338,8 @@
 }
 
 /* AL10_LIGHT_THEME_START */
-:global(html[data-theme="light"]) .backLink,
-:global(html[data-theme="light"]) .galleryShortcut {
+:where(:global(html[data-theme="light"])) .backLink,
+:where(:global(html[data-theme="light"])) .galleryShortcut {
   background: #fff;
   color: #18243a;
 }
