@@ -25,7 +25,7 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
   قالب إضافة لعبة جديدة
   انسخ من defineGame({ حتى }), وألصقه داخل rawTranslations قبل القوس الأخير ].
   استبدل القيم بين الأقواس المربعة، واختر رقمًا فريدًا بعد آخر id.
-  راجع سجل Blasphemous في نهاية القائمة كمثال مكتمل.
+  راجع سجل Blasphemous II كمثال مكتمل.
 
   اكتب جملة أو جملتين لكل فقرة. يفصل القالب بينهما بسطر فارغ تلقائيًا.
   خصّص الخطوات للحزمة الفعلية، ويفضّل أن تكون من 3 إلى 7 خطوات دون ترقيم يدوي.
@@ -33,7 +33,7 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
   اكتب المسارات بشرطة / أو بشرطتين عكسيتين مثل Game\\Content\\Paks.
 
   defineGame({
-    id: 39,
+    id: 40,
     title: "[اسم اللعبة الرسمي]",
     folderName: "[اسم المجلد داخل public/games]",
     releaseYear: "[YYYY]",
@@ -3246,5 +3246,48 @@ export const rawTranslations = [
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=Ctm-GClM6wo",
     nexusModsUrl: "",
+  }),
+  defineGame({
+    id: 39,
+    title: "Blasphemous II",
+    folderName: "Blasphemous II",
+    releaseYear: "2023",
+    translator: "علي العجيلي",
+    translationVersion: "1.0.14",
+    appVersion: "3.0.0-CS73341 - Windows x64",
+
+    gameSummary:
+      "يعود التائب إلى أرض تغيّرت معالمها، ويشقّ طريقه عبر ممرات متشابكة باستخدام ثلاثة أسلحة. وفي حكايات الصلوات والتماثيل، يكتشف ما حلّ بسكّانها.",
+    translationSummary:
+      "يشمل التعريب الحوارات والقوائم وتعليمات التحكّم والصلوات والتراتيل وقصص العناصر وأوصاف الأسلحة والتماثيل. تظهر النصوص بخط أميري من اليمين إلى اليسار، والحزمة مخصّصة لإصدار 3.0.0-CS73341 على Windows بنظام 64 بت.",
+    installationSteps: [
+      "أغلق اللعبة واحتفظ بنسخة احتياطية من ملفات الحفظ وأي ملفات ستستبدلها.",
+      "فكّ ضغط ملف Blasphemous_2_Arabic_v1.0.14.zip في مجلد مؤقت.",
+      "انسخ محتويات الحزمة إلى مجلد تثبيت اللعبة، وتأكّد من وجود مجلد BepInEx بجوار ملف Blasphemous 2.exe.",
+      "شغّل اللعبة. قد يستغرق التشغيل الأول وقتًا إضافيًا ويتطلّب اتصالًا بالإنترنت لتجهيز مكتبات Unity.",
+      "اختر English لغةً للنصوص في إعدادات اللعبة لتظهر الترجمة العربية.",
+      "لتعطيل التعريب، أغلق اللعبة وانقل مجلد BepInEx/plugins/ArabicL10Hub.Blasphemous2 وحده إلى خارج مجلد اللعبة.",
+    ],
+
+    coverImage: "poster.webp",
+    backgroundImage: "blasphemous-ii.webp",
+    screenshots: Array.from({ length: 15 }, (_, index) => `${index + 1}.webp`),
+    technologies: [
+      "ترجمة يدوية بالعربية الفصحى",
+      "تعريب 2,574 سجلًا نصيًا منها 231 قصة للعناصر",
+      "تعريب أربع صور",
+      "دعم اتصال الحروف والكتابة من اليمين إلى اليسار",
+      "Unity",
+      "BepInEx",
+      "Amiri",
+      "Windows x64",
+    ],
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/blasphemous-2-ar-v1.0.14/Blasphemous_2_Arabic_v1.0.14.zip",
+    linuxDownload: "",
+    nexusModsUrl: "",
+    trailerUrl: "https://www.youtube.com/watch?v=cdiDP6dHIJs",
+    addedDate: "2026-12-31",
+    isUnique: false,
   }),
 ];
