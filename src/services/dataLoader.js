@@ -86,7 +86,15 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "partisans-1941.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: ["توطين النصوص", "تعديل الخطوط"],
     downloadFile: "Partisans1941-Arabic-Patch.7z",
     addedDate: "2026-07-29",
@@ -206,7 +214,8 @@ export const rawTranslations = [
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadFile: "SpongeBob SquarePants Titans of the Tide-Arabic-Patch.7z",
     addedDate: "2026-07-24",
-    nexusModsUrl: "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",
+    nexusModsUrl:
+      "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",
     trailerUrl: "https://www.youtube.com/watch?v=MlUJyndva0k",
     isUnique: true,
   },
@@ -280,7 +289,15 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "this-bed-we-made.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/this-bed-we-made-arabic-v1.0/This.Bed.We.Made.-.Arabic.zip",
@@ -306,7 +323,15 @@ export const rawTranslations = [
     ],
     coverImage: "poster.webp",
     backgroundImage: "the-relic-first-guardian.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: ["توطين النصوص", "تعديل الواجهة"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-relic-first-guardian-arabic-v1.0/The.Relic.First.Guardian.Arabic.zip",
@@ -331,7 +356,15 @@ export const rawTranslations = [
     ],
     backgroundImage: "beast-of-reincarnation.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: ["توطين النصوص", "تعريب القوائم"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/beast-of-reincarnation-arabic-v2.5/Beast.of.Reincarnation_v2.5.zip",
@@ -381,7 +414,15 @@ export const rawTranslations = [
     ],
     backgroundImage: "grounded-2.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: ["توطين النصوص", "تعريب القوائم", "دعم الخط العربي"],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/grounded-2-arabic-v1.0/Grounded_2_.Arabic.zip",
@@ -407,7 +448,15 @@ export const rawTranslations = [
     ],
     backgroundImage: "men-of-war.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -440,7 +489,15 @@ export const rawTranslations = [
     ],
     backgroundImage: "jagged-alliance-3.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+    ],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -473,7 +530,16 @@ export const rawTranslations = [
     ],
     backgroundImage: "cursed-mountain.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+      "8.webp",
+    ],
     technologies: [
       "توطين النصوص",
       "تعريب القوائم والحوارات",
@@ -505,8 +571,22 @@ export const rawTranslations = [
     ],
     backgroundImage: "help-will-come-tomorrow.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
-    technologies: ["توطين النصوص", "تعريب القوائم والحوارات", "دعم اللغة العربية", "Unity"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+      "8.webp",
+    ],
+    technologies: [
+      "توطين النصوص",
+      "تعريب القوائم والحوارات",
+      "دعم اللغة العربية",
+      "Unity",
+    ],
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/help-will-come-tomorrow-arabic-v1.0/Help_Will_Come_Tomorrow_Arabic.zip",
     addedDate: "2026-08-27",
@@ -709,7 +789,8 @@ export const rawTranslations = [
     addedDate: "2026-09-12",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=Et0EwbCXJTo",
-    nexusModsUrl: "https://www.nexusmods.com/phoenixwrightaceattorneytrilogy/mods/25",
+    nexusModsUrl:
+      "https://www.nexusmods.com/phoenixwrightaceattorneytrilogy/mods/25",
   },
   {
     id: 21,
@@ -729,7 +810,16 @@ export const rawTranslations = [
     ],
     backgroundImage: "have-a-nice-death.webp",
     coverImage: "poster.webp",
-    screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"],
+    screenshots: [
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp",
+      "5.webp",
+      "6.webp",
+      "7.webp",
+      "8.webp",
+    ],
     technologies: [
       "توطين النصوص",
       "تعريب الحوارات",
@@ -1058,7 +1148,8 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/Danganronpa_Trigger_Happy_Havoc_v1.0.7/Danganronpa.Arabic.Installer.V1.0.7.zip",
     addedDate: "2026-10-08",
-    nexusModsUrl: "https://www.nexusmods.com/danganronpatriggerhappyhavoc/mods/4",
+    nexusModsUrl:
+      "https://www.nexusmods.com/danganronpatriggerhappyhavoc/mods/4",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=_BSr489kPIU",
     linuxDownload:
@@ -1621,9 +1712,9 @@ export const rawTranslations = [
       "Proton / Wine Compatibility (Experimental)",
     ],
     downloadUrl:
-      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/homura-hime-ar-v1.0.0/Homura_Hime_Arabic_v1.0.0_Windows.zip",
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/homura-hime-ar-v1.0.0/Homura_Hime_Arabic_v1.2.0_Windows.zip",
     linuxDownload:
-      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/homura-hime-ar-v1.0.0/Homura_Hime_Arabic_v1.0.0_Linux.tar.gz",
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/homura-hime-ar-v1.0.0/Homura_Hime_Arabic_v1.2.0_Linux_x64.tar.gz",
     addedDate: "2026-12-04",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=6WgnpBy3oV8",
@@ -2086,7 +2177,8 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/tgaac-ar-v1.0/TGAAC_Arabic_v1.0.zip",
     linuxDownload: "",
-    nexusModsUrl: "https://www.nexusmods.com/thegreataceattorneychronicles/mods/2",
+    nexusModsUrl:
+      "https://www.nexusmods.com/thegreataceattorneychronicles/mods/2",
     addedDate: "2026-12-16",
     isUnique: true,
     trailerUrl: "https://www.youtube.com/watch?v=wbM_rdmWmKM",
@@ -2473,7 +2565,8 @@ export const rawTranslations = [
     addedDate: "2026-12-19",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=KA_LayTuoRo",
-    nexusModsUrl: "https://www.nexusmods.com/guacameleesuperturbochampionshipedition/mods/4",
+    nexusModsUrl:
+      "https://www.nexusmods.com/guacameleesuperturbochampionshipedition/mods/4",
   },
 
   {
@@ -3071,7 +3164,7 @@ export const rawTranslations = [
     trailerUrl: "https://www.youtube.com/watch?v=JAZaGt3slvg",
     nexusModsUrl: "",
   },
-  
+
   defineGame({
     id: 38,
     translationVersion: "1.0.0",
