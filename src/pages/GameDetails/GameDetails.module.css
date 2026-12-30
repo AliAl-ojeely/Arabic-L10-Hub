@@ -220,7 +220,7 @@
 .description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   max-width: 760px;
   margin: 0 0 2rem;
@@ -228,7 +228,7 @@
   font-weight: 450;
   font-size: 1rem;
   line-height: 2;
-  white-space: pre-line;
+  white-space: normal;
 }
 
 .metaGrid {
