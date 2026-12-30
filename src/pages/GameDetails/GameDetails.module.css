@@ -105,14 +105,14 @@
   transition: transform 0.25s ease;
 }
 
-.backLink:hover {
+:where(:global(html[data-theme="light"])) .backLink:hover,
+:where(:global(html[data-theme="light"])) .galleryShortcut:hover {
   transform: translateY(-2px);
   color: var(--accent-color);
   border-color: rgba(37, 99, 235, 0.45);
-  background: rgba(37, 99, 235, 0.06);
 }
 
-.backLink:hover svg {
+:where(:global(html[data-theme="light"])) .backLink:hover svg {
   transform: translateX(4px);
 }
 
@@ -185,11 +185,8 @@
   height: 18px;
 }
 
-.galleryShortcut:hover {
-  transform: translateY(-2px);
-  color: var(--accent-color);
-  border-color: rgba(37, 99, 235, 0.45);
-  background: rgba(37, 99, 235, 0.06);
+:global(html[data-theme="dark"]) :is(.backLink, .galleryShortcut):hover {
+  color: #91bdff;
 }
 
 .heroContent {
@@ -328,7 +325,8 @@
   font-size: 0.9rem;
   font-weight: 800;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  --download-glow: 58, 137, 255;
+  --download-edge: #9dcaff;
 }
 
 .downloadButton > svg {
@@ -337,19 +335,21 @@
 }
 
 .downloadButton:hover {
-  background: #103d87db;
+  border-color: var(--download-edge);
+  background-color: rgba(var(--download-glow), 0.28);
+  box-shadow:
+    inset 0 1px #fff6,
+    0 16px 34px rgba(var(--download-glow), 0.2);
 }
 
-:global(html[data-theme="light"]) .downloadButton:not(.royalDownload) {
+:global(html[data-theme="light"]) .downloadButton {
   color: #103e87;
   border-color: #598bdb;
   background: linear-gradient(115deg, #f4f9ffeb, #aaccffb8);
 }
-:global(html[data-theme="light"]) .downloadButton:not(.royalDownload):hover {
-  background: #c9e1ffeb;
-}
-
 .royalDownload {
+  --download-glow: 228, 169, 50;
+  --download-edge: #ffda83;
   padding-inline-end: 3.3rem;
   border-color: #e8bd6e;
   color: #ffdf99;
@@ -358,19 +358,14 @@
     inset 0 1px #fff4,
     0 6px 24px #bc791529;
 }
-.royalDownload:hover {
-  background: #543706db;
-  box-shadow:
-    inset 0 1px #fff6,
-    0 6px 28px #e4a93255;
-}
 :global(html[data-theme="light"]) .royalDownload {
   color: #563409;
   border-color: #b5812e;
   background: linear-gradient(115deg, #fff9ebeb, #ffe4a7b8);
 }
-:global(html[data-theme="light"]) .royalDownload:hover {
-  background: #ffedbfeb;
+:global(html[data-theme="light"]) .downloadButton:hover {
+  border-color: currentColor;
+  background-color: rgba(var(--download-glow), 0.4);
 }
 
 .nexusButton {
@@ -389,6 +384,10 @@
   font-weight: 800;
   text-decoration: none;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+.downloadButton,
+.nexusButton {
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -402,8 +401,12 @@
   color: #da7927;
 }
 
+.downloadButton:hover,
 .nexusButton:hover {
   transform: translateY(-3px);
+}
+
+.nexusButton:hover {
   border-color: #da7927;
   background: rgba(218, 121, 39, 0.14);
   box-shadow: 0 16px 34px rgba(218, 121, 39, 0.13);
