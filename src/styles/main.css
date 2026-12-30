@@ -143,3 +143,13 @@ html[data-theme="light"] {
     background: var(--ink-gold);
   }
 }
+
+/* يحافظ على توقيت الحركات البعيدة عند إيقافها مؤقتًا */
+[data-motion-paused],
+[data-motion-paused] *,
+[data-motion-paused]::before,
+[data-motion-paused]::after,
+[data-motion-paused] *::before,
+[data-motion-paused] *::after {
+  animation-play-state: paused !important;
+}

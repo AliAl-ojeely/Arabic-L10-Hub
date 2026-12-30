@@ -1,13 +1,14 @@
+import DeferredImage from "../../components/DeferredImage/DeferredImage";
+import { detailBackground, galleryPreview, gamesBySlug, prefetchImage } from "../../services/images";
+import { observeMotion, usePageVisible } from "../../services/visibility";
 import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
-import { slugify } from "../../seo/routes.js";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { catalog } from "../../services/catalog";
 import styles from "./GameDetails.module.css";
 import TrailerPlayer from "../../components/TrailerPlayer/TrailerPlayer";
 
-const gamesBySlug = new Map(catalog.map((game) => [slugify(game.folderName), game]));
+const emptyGallery = [];
 const MIN_SWIPE_DISTANCE = 50;
 
 
@@ -25,8 +26,16 @@ const GameDetails = () => {
   const [touchEnd, setTouchEnd] = useState(null);
 
   const game = gamesBySlug.get(slug);
-  const screenshots = game?.screenshots ?? [];
+  const screenshots = game?.screenshots ?? emptyGallery;
   const imageCount = screenshots.length;
+  const visible = usePageVisible();
+
+
+  // يجهّز الصورة الأصلية التالية عند فتح المعرض
+  useEffect(() => {
+    if (!isModalOpen || !visible || imageCount < 2) return;
+    prefetchImage(screenshots[(currentIndex + 1) % imageCount]);
+  }, [isModalOpen, visible, currentIndex, screenshots, imageCount]);
 
 
   // يفتح الصورة المحددة
@@ -116,14 +125,14 @@ const GameDetails = () => {
 
   // يجدول تبديل الصور تلقائيًا
   useEffect(() => {
-    if (!isPlaying || !isModalOpen || imageCount <= 1) {
+    if (!visible || !isPlaying || !isModalOpen || imageCount <= 1) {
       return undefined;
     }
 
     const interval = setInterval(nextImage, 3000);
 
     return () => clearInterval(interval);
-  }, [isPlaying, isModalOpen, imageCount, nextImage]);
+  }, [visible, isPlaying, isModalOpen, imageCount, nextImage]);
 
 
   // يربط اختصارات لوحة المفاتيح بالمعرض
@@ -199,7 +208,7 @@ const GameDetails = () => {
     coverImage,
   } = game;
 
-  const heroBackground = game.backgroundImage;
+  const heroBackground = detailBackground(game);
 
   return (
     <div className={styles.page} dir="rtl">
@@ -224,9 +233,15 @@ const GameDetails = () => {
           <div className={styles.heroGrid}>
             <div className={styles.posterColumn}>
               <div
+                ref={game.isUnique ? observeMotion : undefined}
                 className={`${styles.posterWrapper} ${game.isUnique ? styles.featuredPoster : ""}`}
               >
-                <img src={coverImage} alt={`غلاف لعبة ${title}`} className={styles.posterImage} />
+                <img
+                  fetchPriority="high"
+                  src={coverImage}
+                  alt={`غلاف لعبة ${title}`}
+                  className={styles.posterImage}
+                />
                 {game.isUnique && <FeaturedAccents />}
               </div>
 
@@ -315,6 +330,7 @@ const GameDetails = () => {
                       href={downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      ref={game.isUnique ? observeMotion : undefined}
                       className={`${styles.downloadButton} ${game.isUnique ? styles.royalDownload : ""}`}
                     >
                       {game.isUnique && <FeaturedAccents compact />}
@@ -333,6 +349,7 @@ const GameDetails = () => {
                       href={linuxDownload}
                       target="_blank"
                       rel="noopener noreferrer"
+                      ref={game.isUnique ? observeMotion : undefined}
                       className={`${styles.downloadButton} ${game.isUnique ? styles.royalDownload : ""}`}
                     >
                       {game.isUnique && <FeaturedAccents compact />}
@@ -424,7 +441,12 @@ const GameDetails = () => {
         </div>
       </section>
 
-      <TrailerPlayer key={game.folderName} title={game.title} url={game.trailerUrl} />
+      <TrailerPlayer
+        key={game.folderName}
+        title={game.title}
+        url={game.trailerUrl}
+        fallback={heroBackground}
+      />
 
       {imageCount > 0 && (
         <section className={styles.gallerySection}>
@@ -451,7 +473,11 @@ const GameDetails = () => {
                   onClick={() => openModal(index)}
                   aria-label={`فتح الصورة ${index + 1}`}
                 >
-                  <img src={image} alt={`صورة من تعريب ${title} رقم ${index + 1}`} loading="lazy" />
+                  <DeferredImage
+                    src={galleryPreview(game, index)}
+                    fallback={image}
+                    alt={`صورة من تعريب ${title} رقم ${index + 1}`}
+                  />
 
                   <div className={styles.thumbnailOverlay}>
                     <div className={styles.zoomButton}>

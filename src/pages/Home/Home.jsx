@@ -1,3 +1,4 @@
+import { useInView, usePageVisible } from "../../services/visibility";
 import { gamePath } from "../../seo/routes.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -154,17 +155,20 @@ const latestGames = byAddition.slice(0, 3);
 
 // يعرض أحدث التعريبات ومحتوى المجتمع
 const Home = () => {
+  const [reviewRef, inView] = useInView();
+  const visible = usePageVisible();
   const [currentReview, setCurrentReview] = useState(0);
 
 
   // يبدّل تعليقات اللاعبين تلقائيًا
   useEffect(() => {
+    if (!inView || !visible) return;
     const reviewInterval = setInterval(() => {
       setCurrentReview((prev) => (prev === redditReviews.length - 1 ? 0 : prev + 1));
     }, 9000);
 
     return () => clearInterval(reviewInterval);
-  }, []);
+  }, [inView, visible]);
 
   return (
     <div className={styles.homeContainer} dir="rtl">
@@ -241,7 +245,7 @@ const Home = () => {
             </small>
           </div>
 
-          <div className={styles.reviewContainer}>
+          <div ref={reviewRef} className={styles.reviewContainer}>
             <div className={styles.reviewStage}>
               {redditReviews.map((review, index) => (
                 <div

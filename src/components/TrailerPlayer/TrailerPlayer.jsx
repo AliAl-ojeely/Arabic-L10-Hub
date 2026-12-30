@@ -1,3 +1,4 @@
+import { useInView } from "../../services/visibility";
 import { useState } from "react";
 import styles from "./TrailerPlayer.module.css";
 
@@ -42,31 +43,26 @@ function getYoutubeVideoId(value) {
 
 
 // يتحقق من رابط المقطع الدعائي
-export default function TrailerPlayer({ title, url }) {
+export default function TrailerPlayer({ title, url, fallback }) {
   const videoId = getYoutubeVideoId(url);
 
   if (!videoId) {
     return null;
   }
 
-  return <TrailerVideo key={videoId} title={title} videoId={videoId} />;
+  return <TrailerVideo key={videoId} fallback={fallback} title={title} videoId={videoId} />;
 }
 
 
 // يعرض المعاينة ويشغّل المقطع عند الطلب
-function TrailerVideo({ title, videoId }) {
+function TrailerVideo({ title, videoId, fallback }) {
   const [isPlaying, setIsPlaying] = useState(false);
-
-
-  // يجرّب صورة معاينة بديلة
-  const fallbackThumbnail = (img) => {
-    if (img.src.includes("/maxresdefault.jpg")) {
-      img.src = `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;
-    } else if (img.src.includes("/sddefault.jpg")) {
-      img.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-    }
-  };
-
+  const [previewRef, near] = useInView(true);
+  const [failed, setFailed] = useState(false);
+  const resolution = window.matchMedia("(max-width: 600px)").matches
+    ? "sddefault"
+    : "maxresdefault";
+  const thumbnail = `https://i.ytimg.com/vi/${videoId}/${resolution}.jpg`;
   const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const embedUrl =
     `https://www.youtube-nocookie.com/embed/${videoId}` + "?autoplay=1&playsinline=1&rel=0";
@@ -92,28 +88,23 @@ function TrailerVideo({ title, videoId }) {
           ) : (
             <button
               type="button"
+              ref={previewRef}
               className={styles.previewButton}
               onClick={() => setIsPlaying(true)}
               aria-label={`تشغيل المقطع الدعائي للعبة ${title}`}
             >
-              <img
-                className={styles.thumbnail}
-                src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`}
-                alt=""
-                loading="lazy"
-                onError={(e) => {
-                  fallbackThumbnail(e.currentTarget);
-                }}
-                onLoad={(e) => {
-                  const img = e.currentTarget;
-
-                  if (img.src.includes("/maxresdefault.jpg") && img.naturalWidth < 640) {
-                    fallbackThumbnail(img);
-                  } else if (img.src.includes("/sddefault.jpg") && img.naturalWidth < 320) {
-                    fallbackThumbnail(img);
-                  }
-                }}
-              />
+              {near && (
+                <img
+                  className={styles.thumbnail}
+                  src={failed ? fallback : thumbnail}
+                  alt=""
+                  decoding="async"
+                  onError={() => setFailed(true)}
+                  onLoad={(event) => {
+                    if (event.currentTarget.naturalWidth < 320) setFailed(true);
+                  }}
+                />
+              )}
 
               <span className={styles.playCircle}>
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

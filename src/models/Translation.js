@@ -1,3 +1,5 @@
+import images from "virtual:game-images";
+
 export default class Translation {
   // يجهّز بيانات اللعبة وروابط ملفاتها
   constructor({
@@ -50,6 +52,7 @@ export default class Translation {
       ? `${baseUrl}background/mobile/${artwork}`
       : null;
 
+    this.variants = images[folderName];
     this.downloadUrl = downloadUrl || `${basePath}/${downloadFile}`;
   }
 }

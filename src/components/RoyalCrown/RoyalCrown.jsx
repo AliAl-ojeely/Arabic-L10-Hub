@@ -1,3 +1,4 @@
+import { observeMotion } from "../../services/visibility";
 import styles from "./RoyalCrown.module.css";
 
 const ROYAL_PARTICLES = Array.from({ length: 14 }, (_, index) => index);
@@ -6,7 +7,7 @@ const ROYAL_PARTICLES = Array.from({ length: 14 }, (_, index) => index);
 // يعرض التاج وزخارفه
 export default function RoyalCrown() {
   return (
-    <span className={styles.royalIconScene} aria-hidden="true">
+    <span ref={observeMotion} className={styles.royalIconScene} aria-hidden="true">
       <span className={styles.royalParticles}>
         {ROYAL_PARTICLES.map((index) => (
           <span key={index} className={styles.royalParticle} />

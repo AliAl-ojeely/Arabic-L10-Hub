@@ -1,3 +1,4 @@
+import { prefetchImage } from "../../services/images";
 import { gamePath } from "../../seo/routes.js";
 import { mobileArtworkQuery } from "../../services/catalog";
 import { useEffect, useRef, useState } from "react";
@@ -161,11 +162,7 @@ export default function CinematicHero({ slides = [] }) {
     if (slides.length < 2 || pageHidden || !inView) return;
     const timer = window.setTimeout(() => {
       const next = slides[(display.index + 1) % slides.length];
-      if (next) {
-        const image = new Image();
-        image.decoding = "async";
-        image.src = imageUrl(next, portrait, failedMobile);
-      }
+      if (next) prefetchImage(imageUrl(next, portrait, failedMobile));
     }, 1200);
     return () => window.clearTimeout(timer);
   }, [display.index, slides, portrait, pageHidden, inView, failedMobile]);

@@ -1,3 +1,4 @@
+import { gameImages } from "./scripts/game-images.mjs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import process from "node:process";
@@ -32,7 +33,7 @@ function browserCatalog() {
 
 
 export default defineConfig({
-  plugins: [react(), browserCatalog()],
+  plugins: [react(), browserCatalog(), gameImages()],
   define: {
     "import.meta.env.MOBILE_BACKGROUNDS": JSON.stringify(mobileBackgrounds),
   },

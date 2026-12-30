@@ -1,3 +1,6 @@
+import DeferredImage from "../../components/DeferredImage/DeferredImage";
+import { detailBackground, firstRowSize, prefetchImage } from "../../services/images";
+import { observeMotion } from "../../services/visibility";
 import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
 import { gamePath } from "../../seo/routes.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -187,6 +190,24 @@ const Translations = () => {
   const [searchQuery, setSearchQuery] = useState(restored?.searchQuery ?? "");
   const [featuredOnly, setFeaturedOnly] = useState(restored?.featuredOnly ?? false);
   const [order, setOrder] = useState(restored?.order ?? "newest");
+  const hoverTimer = useRef(null);
+  const eagerCount = restored?.top > 0 ? 0 : firstRowSize();
+
+
+  // يلغي التحميل عند المرور السريع أو مغادرة المكتبة
+  const cancelHover = () => clearTimeout(hoverTimer.current);
+
+
+  // يجهّز الخلفية عند توقّف مؤشر الفأرة فوق البطاقة
+  const prepareGame = (event, game) => {
+    cancelHover();
+    if (event.pointerType !== "mouse") return;
+    hoverTimer.current = setTimeout(() => prefetchImage(detailBackground(game)), 220);
+  };
+
+
+  // ينظّف المؤقت عند مغادرة الصفحة
+  useEffect(() => cancelHover, []);
 
 
   // يستعيد موضع المكتبة قبل العرض
@@ -304,23 +325,26 @@ const Translations = () => {
 
           {filteredGames.length > 0 && (
             <div className={styles.gridContainer}>
-              {filteredGames.map((game) => {
+              {filteredGames.map((game, position) => {
                 const addedDate = formatDate(game.addedDate);
 
                 return (
                   <Link
                     to={gamePath(game.folderName)}
                     state={{ libraryKey: location.key }}
+                    ref={game.isUnique ? observeMotion : undefined}
+                    onPointerEnter={(event) => prepareGame(event, game)}
+                    onPointerLeave={cancelHover}
                     onClick={saveView}
                     key={game.folderName}
                     className={`${styles.gameCard} ${game.isUnique ? styles.uniqueCard : ""}`}
                   >
                     <div className={styles.posterContainer}>
-                      <img
+                      <DeferredImage
                         src={game.coverImage}
                         alt={`غلاف لعبة ${game.title}`}
                         className={styles.posterImage}
-                        loading="lazy"
+                        eager={position < eagerCount}
                       />
 
                       <div className={styles.posterGradient} />

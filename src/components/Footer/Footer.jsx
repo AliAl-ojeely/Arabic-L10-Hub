@@ -1,3 +1,4 @@
+import { observeMotion } from "../../services/visibility";
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Footer.module.css";
 
@@ -11,7 +12,7 @@ const Footer = () => {
     <footer className={styles.footer} dir="rtl">
       <div className={styles.accentLine}></div>
 
-      <div className={styles.waves} aria-hidden="true">
+      <div ref={observeMotion} className={styles.waves} aria-hidden="true">
         <div className={`${styles.waveTrack} ${styles.waveGold}`}>
           <svg
             className={styles.waveArtwork}
