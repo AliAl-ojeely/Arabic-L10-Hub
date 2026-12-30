@@ -1,7 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import process from "node:process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { rawTranslations } from "./src/services/dataLoader.js";
+
+const mobileBackgrounds = rawTranslations
+  .map((game) => game.backgroundImage)
+  .filter((name) => name && existsSync(join("public/background/mobile", name)));
 
 
 // يستبعد حقول الأرشيف من نسخة المتصفح فقط
@@ -27,6 +33,9 @@ function browserCatalog() {
 
 export default defineConfig({
   plugins: [react(), browserCatalog()],
+  define: {
+    "import.meta.env.MOBILE_BACKGROUNDS": JSON.stringify(mobileBackgrounds),
+  },
   base: process.env.CF_PAGES === "1" ? "/" : "/Arabic-L10-Hub/",
   build: {
     rolldownOptions: {

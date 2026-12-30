@@ -46,7 +46,9 @@ export default class Translation {
     this.backgroundImage = artwork
       ? `${baseUrl}background/${artwork}`
       : this.screenshots[0] || this.coverImage;
-    this.mobileBackground = artwork ? `${baseUrl}background/mobile/${artwork}` : null;
+    this.mobileBackground = import.meta.env.MOBILE_BACKGROUNDS.includes(backgroundImage)
+      ? `${baseUrl}background/mobile/${artwork}`
+      : null;
 
     this.downloadUrl = downloadUrl || `${basePath}/${downloadFile}`;
   }

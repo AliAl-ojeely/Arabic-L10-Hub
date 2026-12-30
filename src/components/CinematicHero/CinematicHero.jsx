@@ -1,4 +1,5 @@
 import { gamePath } from "../../seo/routes.js";
+import { mobileArtworkQuery } from "../../services/catalog";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./CinematicHero.module.css";
@@ -35,7 +36,7 @@ export default function CinematicHero({ slides = [] }) {
   const [portrait, setPortrait] = useState(
     () =>
       typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches,
+      window.matchMedia(mobileArtworkQuery).matches,
   );
   const [showPoster, setShowPoster] = useState(
     () =>
@@ -55,7 +56,7 @@ export default function CinematicHero({ slides = [] }) {
 
   // يتابع تغيّر أبعاد الشاشة واتجاهها
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 680px) and (orientation: portrait)");
+    const mobileQuery = window.matchMedia(mobileArtworkQuery);
     const posterQuery = window.matchMedia("(min-width: 681px) and (min-height: 551px)");
 
 

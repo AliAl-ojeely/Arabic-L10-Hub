@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import brandMark from "../../assets/arabic-l10-mark.webp";
 import styles from "./Navbar.module.css";
 
 
@@ -215,7 +216,7 @@ const Navbar = () => {
           <Link to="/" className={styles.logo} onClick={closeMenu} aria-label="Arabic L10 Hub">
             <img
               className={styles.logoMark}
-              src={`${import.meta.env.BASE_URL}brand/arabic-l10-mark.webp`}
+              src={brandMark}
               alt=""
               width="46"
               height="46"
@@ -311,7 +312,7 @@ const Navbar = () => {
           <Link to="/" className={styles.mobileLogo} onClick={closeMenu}>
             <img
               className={styles.logoMark}
-              src={`${import.meta.env.BASE_URL}brand/arabic-l10-mark.webp`}
+              src={brandMark}
               alt=""
               width="44"
               height="44"

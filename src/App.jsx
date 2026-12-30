@@ -1,4 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
+import brandMark from "./assets/arabic-l10-mark.webp";
+import { byAddition, mobileArtworkQuery } from "./services/catalog";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -70,10 +73,21 @@ function App() {
   }, [location.key, location.pathname]);
 
   if (starting) {
+    // يحمّل خلفية أول شريحة أثناء شاشة البداية في الرئيسية فقط
+    if (location.pathname === "/" && byAddition.length) {
+      const first = byAddition[0];
+      const mobile = first.mobileBackground && window.matchMedia(mobileArtworkQuery).matches;
+      preload(mobile ? first.mobileBackground : first.backgroundImage, {
+        as: "image",
+        fetchPriority: "high",
+      });
+    }
+
     return (
       <div className="library-splash" role="status">
         <img
-          src={import.meta.env.BASE_URL + "brand/arabic-l10-mark.webp"}
+          src={brandMark}
+          fetchPriority="high"
           width="84"
           height="84"
           alt=""
