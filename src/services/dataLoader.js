@@ -3245,7 +3245,7 @@ export const rawTranslations = [
     addedDate: "2026-12-30",
     isUnique: false,
     trailerUrl: "https://www.youtube.com/watch?v=Ctm-GClM6wo",
-    nexusModsUrl: "",
+    nexusModsUrl: "https://www.nexusmods.com/blasphemous/mods/48",
   }),
   defineGame({
     id: 39,
@@ -3285,7 +3285,7 @@ export const rawTranslations = [
     downloadUrl:
       "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/blasphemous-2-ar-v1.0.14/Blasphemous_2_Arabic_v1.0.14.zip",
     linuxDownload: "",
-    nexusModsUrl: "",
+    nexusModsUrl: "https://www.nexusmods.com/blasphemous2/mods/36",
     trailerUrl: "https://www.youtube.com/watch?v=cdiDP6dHIJs",
     addedDate: "2026-12-31",
     isUnique: false,
