@@ -120,6 +120,17 @@ const orders = {
 
 
 // يرتّب نسخة من نتائج البحث
-export function sortLibrary(games, order) {
+export function sortLibrary(games, order, getDownloads) {
+  if (order === "mostDownloaded" || order === "leastDownloaded") {
+    const direction = order === "mostDownloaded" ? -1 : 1;
+    // يُبقي الألعاب التي لم تصل إحصائياتها في آخر القائمة
+    return [...games].sort((a, b) => {
+      const left = getDownloads(a);
+      const right = getDownloads(b);
+      if (left == null || right == null) return Number(left == null) - Number(right == null);
+      return direction * (left - right);
+    });
+  }
+
   return [...games].sort(orders[order]);
 }

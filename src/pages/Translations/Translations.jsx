@@ -35,6 +35,8 @@ const formatDate = (value) => {
 const sortLabels = {
   newest: "الأحدث إضافةً",
   oldest: "الأقدم إضافةً",
+  mostDownloaded: "الأكثر تحميلًا",
+  leastDownloaded: "الأقل تحميلًا",
   az: "الاسم A–Z",
   za: "الاسم Z–A",
   latestYear: "الأحدث إصدارًا",
@@ -229,8 +231,9 @@ const Translations = () => {
 
   const filteredGames = useMemo(() => {
     const matches = searchLibrary(index, searchQuery, featuredOnly);
-    return order === "newest" ? matches : sortLibrary(matches, order);
-  }, [searchQuery, featuredOnly, order]);
+    if (order === "newest") return matches;
+    return sortLibrary(matches, order, (game) => downloads[slugify(game.folderName)]);
+  }, [searchQuery, featuredOnly, order, downloads]);
   const hasSearch = searchQuery.trim().length > 0;
   const filtering = hasSearch || featuredOnly;
 
