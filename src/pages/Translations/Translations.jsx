@@ -2,7 +2,8 @@ import DeferredImage from "../../components/DeferredImage/DeferredImage";
 import { detailBackground, firstRowSize, prefetchImage } from "../../services/images";
 import { observeMotion } from "../../services/visibility";
 import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
-import { gamePath } from "../../seo/routes.js";
+import { gamePath, slugify } from "../../seo/routes.js";
+import { useDownloads } from "../../services/downloads";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { byAddition as games } from "../../services/catalog";
@@ -184,6 +185,7 @@ function readView({ key, state }) {
 
 // يعرض المكتبة ونتائج البحث
 const Translations = () => {
+  const downloads = useDownloads();
   const location = useLocation();
   const [restored] = useState(() => readView(location));
   const input = useRef(null);
@@ -364,6 +366,12 @@ const Translations = () => {
                       {game.translationVersion && (
                         <span className={styles.translationLabel}>
                           <bdi dir="ltr">{game.translationVersion}</bdi>
+                          <span className={styles.downloadCount} title="عدد التحميلات من GitHub">
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M12 3v12m-5-5 5 5 5-5M5 21h14" />
+                            </svg>
+                            <bdi dir="ltr">{downloads[slugify(game.folderName)]?.toLocaleString("en-US") ?? "—"}</bdi>
+                          </span>
                         </span>
                       )}
 

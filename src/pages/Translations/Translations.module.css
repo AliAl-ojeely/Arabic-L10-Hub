@@ -304,12 +304,32 @@
 }
 
 .translationLabel {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   margin-bottom: 0.45rem;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
   font-size: 0.8rem;
   font-weight: 800;
+}
+
+.downloadCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  color: #85b6ff;
+}
+
+:global(html[data-theme="light"]) .gameCard:not(.uniqueCard) .downloadCount {
+  color: var(--accent-color);
+}
+
+.uniqueCard .downloadCount {
+  color: var(--ink-gold);
 }
 
 .gameTitle {

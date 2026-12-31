@@ -1,4 +1,5 @@
 import DeferredImage from "../../components/DeferredImage/DeferredImage";
+import { useDownloads } from "../../services/downloads";
 import { detailBackground, galleryPreview, gamesBySlug, prefetchImage } from "../../services/images";
 import { observeMotion, usePageVisible } from "../../services/visibility";
 import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
@@ -15,6 +16,7 @@ const MIN_SWIPE_DISTANCE = 50;
 // يعرض تفاصيل التعريب وملفات التحميل
 const GameDetails = () => {
   const { slug } = useParams();
+  const downloads = useDownloads();
 
   const { state } = useLocation();
 
@@ -343,6 +345,10 @@ const GameDetails = () => {
                       <span>تحميل التعريب</span>
                     </a>
                   )}
+
+                  <span className={styles.downloadCount} data-featured={game.isUnique}>
+                    تحميلات GitHub <bdi dir="ltr">{downloads[slug]?.toLocaleString("en-US") ?? "—"}</bdi>
+                  </span>
 
                   {linuxDownload && (
                     <a

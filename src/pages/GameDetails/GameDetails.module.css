@@ -289,6 +289,26 @@
   font-weight: 750;
 }
 
+.downloadCount {
+  align-self: center;
+  font-size: 0.85rem;
+  color: var(--hero-description-color);
+}
+
+.downloadCount bdi {
+  margin-inline: 0.25rem;
+  font-weight: 800;
+  color: #94c3ff;
+}
+
+:global(html[data-theme="light"]) .downloadCount bdi {
+  color: var(--accent-color);
+}
+
+.downloadCount[data-featured="true"] bdi {
+  color: var(--ink-gold);
+}
+
 .actionButtons {
   width: fit-content;
   display: flex;

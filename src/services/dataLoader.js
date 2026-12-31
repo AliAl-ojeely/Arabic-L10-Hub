@@ -79,7 +79,7 @@ export const rawTranslations = [
     description:
       "على الجبهة الشرقية في الحرب العالمية الثانية، تقود مجموعة من المقاتلين خلف خطوط العدو. راقب تحرّكات الجنود واختر متى تتسلّل ومتى تهاجم.\n\nيترجم التعريب القوائم وحوارات الشخصيات وأهداف المهام، لتتابع الخطة أثناء القتال في الوقت الفعلي.",
     installationSteps: [
-      "أغلق اللعبة وفكّ ضغط ملف 7z باستخدام 7-Zip أو WinRAR.",
+      "أغلق اللعبة وفكّ ضغط ملف ZIP باستخدام 7-Zip أو WinRAR.",
       "احتفظ بنسخة من الملفات الأصلية التي سيستبدلها التعريب.",
       "انسخ محتويات الحزمة إلى مجلد اللعبة الرئيسي ووافق على الاستبدال.",
       "شغّل اللعبة وتحقّق من ظهور القوائم بالعربية.",
@@ -96,7 +96,8 @@ export const rawTranslations = [
       "7.webp",
     ],
     technologies: ["توطين النصوص", "تعديل الخطوط"],
-    downloadFile: "Partisans1941-Arabic-Patch.7z",
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/partisans-1941-ar-v1.0.0/Partisans-1941-Arabic.zip",
     addedDate: "2026-07-29",
     trailerUrl: "https://www.youtube.com/watch?v=cBvQ1IiURtU",
   },
@@ -203,7 +204,7 @@ export const rawTranslations = [
     description:
       "في مغامرة تجمع سبونج بوب وبسيط، تقلب مواجهة بين شبحين حياة سكّان قاع الهامور رأسًا على عقب.\n\nيترجم التعريب الحوارات والقوائم والنصوص التي تظهر أثناء اللعب، لتتابع المواقف الكوميدية وتفهم المطلوب في كل مرحلة.",
     installationSteps: [
-      "أغلق اللعبة وفكّ ضغط ملف 7z باستخدام 7-Zip أو WinRAR.",
+      "أغلق اللعبة وفكّ ضغط ملف ZIP باستخدام 7-Zip أو WinRAR.",
       "احتفظ بنسخة من الملفات الأصلية التي سيستبدلها التعريب.",
       "انسخ محتويات الحزمة إلى مجلد اللعبة الرئيسي ووافق على الاستبدال.",
       "شغّل اللعبة وتحقّق من ظهور القوائم بالعربية.",
@@ -212,7 +213,8 @@ export const rawTranslations = [
     backgroundImage: "spongebob-squarepants-titans-of-the-tide.webp",
     screenshots: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
     technologies: ["توطين النصوص", "تعديل الواجهة"],
-    downloadFile: "SpongeBob SquarePants Titans of the Tide-Arabic-Patch.7z",
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/spongebob-titans-of-the-tide-ar-v1.0.0/SpongeBob-SquarePants-Titans-of-the-Tide-Arabic.zip",
     addedDate: "2026-07-24",
     nexusModsUrl:
       "https://www.nexusmods.com/spongebobsquarepantstitansofthetide/mods/15",

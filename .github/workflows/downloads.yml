@@ -1,0 +1,48 @@
+name: Update download counts
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/services/dataLoader.js
+      - scripts/downloads.mjs
+      - .github/workflows/downloads.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-counts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Collect release downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/downloads.mjs "$RUNNER_TEMP/downloads.json"
+      - name: Publish only changed counts on the downloads branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin downloads; then
+            git fetch --depth=1 origin refs/heads/downloads
+            git switch -c downloads FETCH_HEAD
+          else
+            git switch --orphan downloads
+          fi
+          cp "$RUNNER_TEMP/downloads.json" downloads.json
+          git add downloads.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update download counts"
+            git push origin HEAD:refs/heads/downloads
+          fi
