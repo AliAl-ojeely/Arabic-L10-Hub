@@ -346,10 +346,6 @@ const GameDetails = () => {
                     </a>
                   )}
 
-                  <span className={styles.downloadCount} data-featured={game.isUnique}>
-                    تحميلات GitHub <bdi dir="ltr">{downloads[slug]?.toLocaleString("en-US") ?? "—"}</bdi>
-                  </span>
-
                   {linuxDownload && (
                     <a
                       href={linuxDownload}
@@ -385,6 +381,11 @@ const GameDetails = () => {
                       <span>صفحة Nexus Mods</span>
                     </a>
                   )}
+
+                  <span className={styles.downloadCount} data-featured={game.isUnique}>
+                    التحميلات
+                    <bdi dir="ltr">{downloads[slug]?.toLocaleString("en-US") ?? "—"}</bdi>
+                  </span>
                 </div>
               )}
             </div>
