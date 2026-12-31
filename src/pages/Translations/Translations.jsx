@@ -188,6 +188,10 @@ function readView({ key, state }) {
 // يعرض المكتبة ونتائج البحث
 const Translations = () => {
   const downloads = useDownloads();
+  const totalDownloads = useMemo(
+    () => games.reduce((sum, game) => sum + (downloads[slugify(game.folderName)] ?? 0), 0),
+    [downloads],
+  );
   const location = useLocation();
   const [restored] = useState(() => readView(location));
   const input = useRef(null);
@@ -246,11 +250,17 @@ const Translations = () => {
 
   return (
     <div className={styles.page} dir="rtl" data-restored-library={restored ? "" : undefined}>
-      <header className="page-intro">
-        <h1>مكتبة التعريبات</h1>
-        <p>
-          ابحث بالعربية أو الإنجليزية، ثم اختر لعبتك لمعرفة الإصدار المتوافق وطريقة تثبيت التعريب.
-        </p>
+      <header className={`page-intro ${styles.libraryIntro}`}>
+        <div>
+          <h1>مكتبة التعريبات</h1>
+          <p>
+            ابحث بالعربية أو الإنجليزية، ثم اختر لعبتك لمعرفة الإصدار المتوافق وطريقة تثبيت التعريب.
+          </p>
+        </div>
+        <div className={styles.totalDownloads}>
+          مجموع التحميلات
+          <bdi dir="ltr">{totalDownloads.toLocaleString("en-US")}</bdi>
+        </div>
       </header>
 
       <section className={styles.contentSection}>
