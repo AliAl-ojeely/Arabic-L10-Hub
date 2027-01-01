@@ -9,6 +9,7 @@ on:
     paths:
       - src/services/dataLoader.js
       - scripts/downloads.mjs
+      - src/services/releaseCounts.js
       - .github/workflows/downloads.yml
 
 permissions:
