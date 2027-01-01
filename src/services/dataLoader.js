@@ -3336,6 +3336,6 @@ export const rawTranslations = [
     nexusModsUrl: "",
     trailerUrl: "https://www.youtube.com/watch?v=KvP2H0UERZw",
     addedDate: "2027-01-01",
-    isUnique: false,
+    isUnique: true,
   }),
 ];
