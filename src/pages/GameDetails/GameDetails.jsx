@@ -265,13 +265,9 @@ const GameDetails = () => {
             </div>
 
             <div className={styles.heroContent}>
-              <div className={styles.titleRow}>
-                <h1 className={styles.gameTitle}>
-                  <bdi dir="ltr">{title}</bdi>
-                </h1>
-
-                {releaseYear && <span className={styles.releaseYear}>{releaseYear}</span>}
-              </div>
+              <h1 className={styles.gameTitle}>
+                <bdi dir="ltr">{title}</bdi>
+              </h1>
 
               <p className={styles.description}>{description}</p>
 
