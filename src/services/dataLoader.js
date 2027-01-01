@@ -3299,7 +3299,7 @@ export const rawTranslations = [
     releaseYear: "2017",
     translator: "علي العجيلي",
     translationVersion: "1.0",
-    appVersion: "English + p1",
+    appVersion: "v1.0 (التعريب) - PC / Windows & Linux",
 
     gameSummary:
       "يعود سيباستيان كاستيانوس إلى عالم STEM بحثًا عن ابنته ليلي. وبين تسجيل صوتي وملف مفقود وإشارة على جهاز الاتصال، قد يكتشف في أبسط التفاصيل ما يقوده إليها.",
