@@ -242,14 +242,14 @@ const Translations = () => {
   const filtering = hasSearch || featuredOnly;
   const resultsBadge = (
     <div className={styles.resultsBadge} role="status">
-      <strong className={styles.resultsBadgeNumber}>{filteredGames.length}</strong>
       <span className={styles.resultsBadgeLabel}>
         {featuredOnly
           ? "التعريبات المميزة"
           : hasSearch
             ? "نتائج البحث"
-            : "التعريبات المتاحة"}
+            : "تعريبات متاحة"}
       </span>
+      <strong className={styles.resultsBadgeNumber}>{filteredGames.length}</strong>
     </div>
   );
 
