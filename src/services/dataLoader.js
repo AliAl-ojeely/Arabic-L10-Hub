@@ -33,7 +33,7 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
   اكتب المسارات بشرطة / أو بشرطتين عكسيتين مثل Game\\Content\\Paks.
 
   defineGame({
-    id: 40,
+    id: 41,
     title: "[اسم اللعبة الرسمي]",
     folderName: "[اسم المجلد داخل public/games]",
     releaseYear: "[YYYY]",
@@ -3290,6 +3290,52 @@ export const rawTranslations = [
     nexusModsUrl: "https://www.nexusmods.com/blasphemous2/mods/36",
     trailerUrl: "https://www.youtube.com/watch?v=cdiDP6dHIJs",
     addedDate: "2026-12-31",
+    isUnique: false,
+  }),
+  defineGame({
+    id: 40,
+    title: "The Evil Within 2",
+    folderName: "The Evil Within 2",
+    releaseYear: "2017",
+    translator: "علي العجيلي",
+    translationVersion: "1.0",
+    appVersion: "English + p1",
+
+    gameSummary:
+      "يعود سيباستيان كاستيانوس إلى عالم STEM بحثًا عن ابنته ليلي. وبين تسجيل صوتي وملف مفقود وإشارة على جهاز الاتصال، قد يكتشف في أبسط التفاصيل ما يقوده إليها.",
+    translationSummary:
+      "يشمل التعريب الحوارات وأسماء المتحدثين والقوائم وأهداف المهام وملفات الشخصيات وأوصاف الأسلحة والترقيات وتعليمات اللعب، مع بقاء الصوت الأصلي. تتطلب الحزمة ملفات النصوص الإنجليزية وتحديث p1، ولم يُؤكَّد توافقها مع v1.05 / Update 4 أو جميع نسخ المتاجر.",
+    installationSteps: [
+      "اختر الإنجليزية لغةً للنصوص، ثم أغلق اللعبة وفكّ ضغط حزمة نظامك. يعمل المثبّت دون تثبيت .NET بشكل منفصل.",
+      "على Windows، شغّل TEW2_Arabic_Installer_v1.0.exe.",
+      "على Linux، افتح الطرفية في المجلد المستخرج وشغّل ./TEW2-Arabic خارج Proton. استخدم وضع سطح المكتب على Steam Deck. نسخة Linux تجريبية ولم تُختبر على جهاز Linux أو Steam Deck فعلي.",
+      "راجع المسار المكتشف. إذا لم يظهر، اختر «بحث موسّع» أو «استعراض» وحدّد المجلد الذي يحتوي على TEW2.exe.",
+      "اضغط «تحقق من التوافق». إذا فشل الفحص، استعد الملفات الأصلية وتأكد من تثبيت النصوص الإنجليزية وتحديث p1. تجنّب التعديلات التي تغيّر الملفات نفسها.",
+      "أبقِ النسخ الاحتياطي مفعّلًا، ثم اختر «تثبيت التعريب» وانتظر رسالة النجاح قبل تشغيل اللعبة.",
+      "للإزالة، أغلق اللعبة وحدّد مسار اللعبة ومجلد النسخة الاحتياطية نفسيهما، ثم اضغط «استعادة الأصل». إذا عطّلت النسخ الاحتياطي، افحص ملفات اللعبة عبر المتجر إن أمكن، فقد يؤثر ذلك في تعديلات أخرى.",
+    ],
+
+    coverImage: "poster.webp",
+    backgroundImage: "the-evil-within-2.webp",
+    screenshots: Array.from({ length: 20 }, (_, index) => `${index + 1}.webp`),
+    technologies: [
+      "معالجة 5,750 سجلًا نصيًا في 12 دفعة",
+      "دعم اتصال الحروف والكتابة من اليمين إلى اليسار",
+      "اكتشاف مكتبات Steam والبحث اليدوي",
+      "فحص التوافق والنسخ الاحتياطي والاستعادة",
+      "مراجعة بصرية على Windows",
+      "C#",
+      "Avalonia",
+      "Windows x64",
+      "Linux x64 (تجريبي)",
+    ],
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-evil-within-2-ar-v1.0/TEW2_Arabic_Installer_v1.0_Windows_x64.zip",
+    linuxDownload:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/the-evil-within-2-ar-v1.0/TEW2_Arabic_Installer_v1.0_Linux_x64.tar.gz",
+    nexusModsUrl: "",
+    trailerUrl: "https://www.youtube.com/watch?v=KvP2H0UERZw",
+    addedDate: "2027-01-01",
     isUnique: false,
   }),
 ];
