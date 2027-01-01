@@ -240,6 +240,18 @@ const Translations = () => {
   }, [searchQuery, featuredOnly, order, downloads]);
   const hasSearch = searchQuery.trim().length > 0;
   const filtering = hasSearch || featuredOnly;
+  const resultsBadge = (
+    <div className={styles.resultsBadge} role="status">
+      <strong className={styles.resultsBadgeNumber}>{filteredGames.length}</strong>
+      <span className={styles.resultsBadgeLabel}>
+        {featuredOnly
+          ? "التعريبات المميزة"
+          : hasSearch
+            ? "نتائج البحث"
+            : "التعريبات المتاحة"}
+      </span>
+    </div>
+  );
 
 
   // يمسح البحث ويعيد التركيز إلى الحقل
@@ -261,6 +273,7 @@ const Translations = () => {
           مجموع التحميلات
           <bdi dir="ltr">{totalDownloads.toLocaleString("en-US")}</bdi>
         </div>
+        {resultsBadge}
       </header>
 
       <section className={styles.contentSection}>
@@ -326,16 +339,7 @@ const Translations = () => {
               setFeaturedOnly={setFeaturedOnly}
             />
 
-            <div className={styles.resultsBadge} role="status">
-              <strong className={styles.resultsBadgeNumber}>{filteredGames.length}</strong>
-              <span className={styles.resultsBadgeLabel}>
-                {featuredOnly
-                  ? "التعريبات المميزة"
-                  : hasSearch
-                    ? "نتائج البحث"
-                    : "التعريبات المتاحة"}
-              </span>
-            </div>
+            {resultsBadge}
           </div>
 
           {filteredGames.length > 0 && (

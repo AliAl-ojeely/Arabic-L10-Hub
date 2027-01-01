@@ -161,6 +161,10 @@
   gap: 0.6rem;
 }
 
+.libraryIntro .resultsBadge {
+  display: none;
+}
+
 .resultsBadgeNumber {
   color: var(--ink-gold);
   font-size: 1.35rem;
@@ -487,8 +491,31 @@
     gap: 0.6rem;
   }
 
-  .resultsBadge {
+  .libraryIntro > div:first-child {
     flex-basis: 100%;
+  }
+
+  .libraryIntro .resultsBadge {
+    display: flex;
+  }
+
+  .toolbar .resultsBadge {
+    display: none;
+  }
+
+  .libraryIntro {
+    column-gap: 0.5rem;
+  }
+
+  .totalDownloads,
+  .libraryIntro .resultsBadge {
+    gap: 0.35rem;
+    font-size: clamp(0.7rem, 3.4vw, 0.9rem);
+  }
+
+  .totalDownloads bdi,
+  .resultsBadgeNumber {
+    font-size: clamp(1rem, 5vw, 1.4rem);
   }
 
   .gridContainer {
