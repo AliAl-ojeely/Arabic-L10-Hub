@@ -33,7 +33,7 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
   اكتب المسارات بشرطة / أو بشرطتين عكسيتين مثل Game\\Content\\Paks.
 
   defineGame({
-    id: 41,
+    id: 42,
     title: "[اسم اللعبة الرسمي]",
     folderName: "[اسم المجلد داخل public/games]",
     releaseYear: "[YYYY]",
@@ -3337,5 +3337,45 @@ export const rawTranslations = [
     trailerUrl: "https://www.youtube.com/watch?v=KvP2H0UERZw",
     addedDate: "2027-01-01",
     isUnique: true,
+  }),
+  defineGame({
+    id: 41,
+    title: "SpongeBob SquarePants: Battle for Bikini Bottom – Rehydrated",
+    folderName: "SpongeBob SquarePants Battle for Bikini Bottom –Rehydrated",
+    releaseYear: "2020",
+    translator: "علي العجيلي",
+    translationVersion: "1.0.2",
+    appVersion: "v1.0.2 (التعريب) - PC / Windows",
+
+    gameSummary:
+      "يتعاون سبونج بوب وبسيط وساندي لإنقاذ قاع الهامور من جيش الروبوتات. تنقّل بين الشخصيات واستخدم قدرات كلّ منها لتجاوز العقبات وجمع الملاعق الذهبية.",
+    translationSummary:
+      "يشمل التعريب القوائم والإعدادات والمهام والحوارات المكتوبة مع الإبقاء على الأصوات الأصلية. هذه نسخة للاختبار على Windows، وقد تتعارض مع تعديلات النصوص والواجهة والخطوط.",
+    installationSteps: [
+      "أغلق اللعبة وفكّ ضغط حزمة التعريب في مجلد مؤقت.",
+      "افتح مجلد اللعبة الذي يحتوي على SpongeBob_BFBB_R.exe، وانقل أي تعريب سابق إلى مجلد احتياطي خارج اللعبة.",
+      "انسخ مجلد Pineapple من الحزمة إلى مجلد اللعبة ووافق على دمج المجلدات. تجنّب وضع مجلد Pineapple داخل مجلد آخر بالاسم نفسه.",
+      "تحقّق من وجود الملف في المسار التالي داخل مجلد اللعبة: Pineapple/Content/Paks/~mods/ArabicLocalization_P.pak",
+      "شغّل اللعبة، واختر English لغةً للنصوص وفعّل الترجمة النصية من الإعدادات.",
+      "لإزالة التعريب، أغلق اللعبة واحذف ملف ArabicLocalization_P.pak وحده من المسار السابق، ثم أعد التعريب السابق إن رغبت.",
+    ],
+
+    coverImage: "poster.webp",
+    backgroundImage: "spongebob-squarepants-battle-for-bikini-bottom-rehydrated.webp",
+    screenshots: Array.from({ length: 13 }, (_, index) => `${index + 1}.webp`),
+    technologies: [
+      "معالجة 3,076 سجلًا نصيًا",
+      "توحيد تسميات التحكّم ودقّة العرض",
+      "ملف PAK مستقل يحافظ على ملفات اللعبة الأصلية",
+      "Unreal Engine",
+      "Windows",
+    ],
+    downloadUrl:
+      "https://github.com/AliAl-ojeely/Arabic-L10-Hub/releases/download/bfbb-rehydrated-ar-v1.0.2/SpongeBob_BFBB_Rehydrated_Arabic_v1.0.2.zip",
+    linuxDownload: "",
+    nexusModsUrl: "",
+    trailerUrl: "https://www.youtube.com/watch?v=b8a474OSSpY",
+    addedDate: "2027-01-02",
+    isUnique: false,
   }),
 ];
