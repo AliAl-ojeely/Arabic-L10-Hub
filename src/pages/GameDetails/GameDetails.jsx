@@ -1,5 +1,7 @@
+import { translatorPath, translatorsById } from "../../services/translators";
 import DeferredImage from "../../components/DeferredImage/DeferredImage";
-import { useDownloads } from "../../services/downloads";
+import { isMediaFire } from "../../services/mediafire";
+import { recordDownload, useDownloads } from "../../services/downloads";
 import { detailBackground, galleryPreview, gamesBySlug, prefetchImage } from "../../services/images";
 import { observeMotion, usePageVisible } from "../../services/visibility";
 import FeaturedAccents from "../../components/FeaturedAccents/FeaturedAccents";
@@ -28,6 +30,7 @@ const GameDetails = () => {
   const [touchEnd, setTouchEnd] = useState(null);
 
   const game = gamesBySlug.get(slug);
+  const person = translatorsById.get(game?.translatorId);
   const screenshots = game?.screenshots ?? emptyGallery;
   const imageCount = screenshots.length;
   const visible = usePageVisible();
@@ -283,7 +286,12 @@ const GameDetails = () => {
                   <div>
                     <span>المُعرّب</span>
 
-                    <strong>{translator || "غير محدد"}</strong>
+                    <strong>
+                      <Link className={styles.credit} to={translatorPath(game.translatorId)}>
+                        {person.avatar && <img src={import.meta.env.BASE_URL + person.avatar} alt="" />}
+                        <bdi>{translator}</bdi> ←
+                      </Link>
+                    </strong>
                   </div>
                 </div>
 
@@ -323,9 +331,18 @@ const GameDetails = () => {
 
               {(downloadUrl || nexusModsUrl || linuxDownload) && (
                 <div className={styles.actionButtons}>
-                  {downloadUrl && (
+                  {[
+                    [downloadUrl, game.downloadLabel || "تحميل التعريب"],
+                    [game.mirrorUrl, game.mirrorLabel || "رابط تحميل إضافي"],
+                    [linuxDownload, "تحميل التعريب لنظام Linux"],
+                  ].filter(([url]) => url).map(([url, label]) => (
                     <a
-                      href={downloadUrl}
+                      key={url}
+                      href={url}
+                      onClick={() => recordDownload(slug, url)}
+                      onAuxClick={(event) => {
+                        if (event.button === 1) recordDownload(slug, url);
+                      }}
                       target="_blank"
                       rel="noopener noreferrer"
                       ref={game.isUnique ? observeMotion : undefined}
@@ -338,28 +355,9 @@ const GameDetails = () => {
                         <path d="M5 21h14" />
                       </svg>
 
-                      <span>تحميل التعريب</span>
+                      <span>{label}</span>
                     </a>
-                  )}
-
-                  {linuxDownload && (
-                    <a
-                      href={linuxDownload}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ref={game.isUnique ? observeMotion : undefined}
-                      className={`${styles.downloadButton} ${game.isUnique ? styles.royalDownload : ""}`}
-                    >
-                      {game.isUnique && <FeaturedAccents compact />}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 3v12" />
-                        <path d="m7 10 5 5 5-5" />
-                        <path d="M5 21h14" />
-                      </svg>
-
-                      <span>تحميل التعريب لنظام Linux</span>
-                    </a>
-                  )}
+                  ))}
 
                   {nexusModsUrl && (
                     <a
@@ -378,10 +376,17 @@ const GameDetails = () => {
                     </a>
                   )}
 
-                  <span className={styles.downloadCount} data-featured={game.isUnique}>
-                    التحميلات
-                    <bdi dir="ltr">{downloads[slug]?.toLocaleString("en-US") ?? "—"}</bdi>
-                  </span>
+                  {downloads[slug] != null && (
+                    <span className={styles.downloadCount} data-featured={game.isUnique}>
+                      {isMediaFire(downloadUrl) ? "نقرات التحميل" : "التحميلات"} <bdi dir="ltr">{downloads[slug].toLocaleString("en-US")}</bdi>
+                    </span>
+                  )}
+                </div>
+              )}
+              {(game.sourceUrl || person.supportUrl) && (
+                <div className={styles.sourceLinks}>
+                  {game.sourceUrl && <a href={game.sourceUrl}>المنشور الأصلي ↗</a>}
+                  {person.supportUrl && <a href={person.supportUrl}>دعم المُعرّب ↗</a>}
                 </div>
               )}
             </div>

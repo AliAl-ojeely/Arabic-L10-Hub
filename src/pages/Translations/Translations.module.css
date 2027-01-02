@@ -695,6 +695,13 @@
   stroke-width: 1.75;
   stroke-linecap: round;
 }
+.filterTrigger span {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .filterTrigger svg:last-child {
   width: 16px;
 }
@@ -735,6 +742,18 @@
   margin: 0;
   accent-color: var(--ink-gold);
 }
+.author {
+  width: 100%;
+  min-height: 44px;
+  margin-block: 0.5rem;
+  padding-inline: 0.6rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-color);
+  border: 1px solid var(--surface-color-light);
+  border-radius: 8px;
+}
+
 .orderOptions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

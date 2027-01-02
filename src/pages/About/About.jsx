@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./About.module.css";
 
 import RoyalCrown from "../../components/RoyalCrown/RoyalCrown";
@@ -9,7 +10,7 @@ const About = () => {
     <div className={styles.page} dir="rtl">
       <header className="page-intro">
         <h1>عن المشروع</h1>
-        <p>أُعرّب الألعاب وأحفظ تعريبات المجتمع العربي في مكتبة مجانية بلا إعلانات.</p>
+        <p>تجمع المنصة تعريبات الألعاب في مكتبة مجانية بلا إعلانات، وتنشر كل عمل بإذن صاحبه وباسمه. <Link to="/translators/">تعرّف على المُعرّبين</Link></p>
       </header>
 
       <section className={styles.introSection}>

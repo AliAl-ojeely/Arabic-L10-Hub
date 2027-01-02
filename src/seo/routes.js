@@ -1,3 +1,4 @@
+import { translators, translatorPath } from "../services/translators.js";
 import { rawTranslations } from "../services/dataLoader.js";
 
 export const SITE_ORIGIN = "https://arabic-l10-hub.pages.dev";
@@ -19,7 +20,9 @@ export function slugify(folderName) {
 
 // يبني مسار صفحة اللعبة
 export const gamePath = (folderName) => `/translations/${slugify(folderName)}/`;
-export const staticPaths = ["/", "/translations/", "/about/", "/contact/"];
+export const staticPaths = ["/", "/translations/", "/about/", "/contact/", "/translators/",
+  ...translators.map(({ id }) => translatorPath(id)),
+];
 export const allPaths = [
   ...staticPaths,
   ...rawTranslations.map((game) => gamePath(game.folderName)),

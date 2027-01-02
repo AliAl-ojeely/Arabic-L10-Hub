@@ -1,3 +1,5 @@
+import Translators from "./pages/Translators/Translators";
+import { translators, translatorPath } from "./services/translators";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { preloadPage } from "./services/images";
 import brandMark from "./assets/arabic-l10-mark.webp";
@@ -100,6 +102,10 @@ function App() {
         <div className="page-transition" key={location.key}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/translators" element={<Translators />} />
+            {translators.map((person) => (
+              <Route key={person.id} path={translatorPath(person.id)} element={<Translators person={person} />} />
+            ))}
             <Route path="/about" element={<About />} />
             <Route path="/translations" element={<Translations />} />
             <Route path="/translations/:slug" element={<GameDetails />} />

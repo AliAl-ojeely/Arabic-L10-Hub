@@ -244,6 +244,12 @@ const Navbar = () => {
               </li>
 
               <li>
+                <NavLink to="/translators/" className={getNavLinkClass}>
+                  <span>المُعرّبون</span>
+                </NavLink>
+              </li>
+
+              <li>
                 <NavLink to="/about/" className={getNavLinkClass}>
                   عن المشروع
                 </NavLink>
@@ -398,6 +404,13 @@ const Navbar = () => {
                   </span>
 
                   <span>التعريبات</span>
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink to="/translators/" className={getNavLinkClass} onClick={closeMenu}>
+                  <span className={styles.mobileLinkIcon} aria-hidden="true">✦</span>
+                  <span>المُعرّبون</span>
                 </NavLink>
               </li>
 

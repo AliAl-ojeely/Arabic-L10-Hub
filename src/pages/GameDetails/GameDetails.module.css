@@ -269,6 +269,28 @@
   font-weight: 750;
 }
 
+.credit, .sourceLinks a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--ink-gold);
+}
+
+.credit img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.sourceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--text-primary);
+}
+
 .downloadCount {
   --count-color: #94c3ff;
   display: inline-flex;

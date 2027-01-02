@@ -10,6 +10,8 @@ on:
       - src/services/dataLoader.js
       - scripts/downloads.mjs
       - src/services/releaseCounts.js
+      - src/services/releaseUrls.js
+      - src/services/translators.js
       - .github/workflows/downloads.yml
 
 permissions:

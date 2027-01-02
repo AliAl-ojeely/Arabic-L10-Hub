@@ -1,3 +1,4 @@
+import { translators, translatorPath } from "../src/services/translators.js";
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { rawTranslations } from "../src/services/dataLoader.js";
@@ -44,7 +45,7 @@ const anchor = (path, text) => `<a href="${url(path)}">${escape(text)}</a>`;
 
 // يبني رابط الملف من أجزاء المسار
 const fileUrl = (...segments) => url(`/${encodeAssetPath(...segments)}`);
-const nav = `<nav aria-label="التنقل الرئيسي">${anchor("/", SITE_NAME)} ${anchor("/translations/", "التعريبات")} ${anchor("/about/", "عن المشروع")} ${anchor("/contact/", "تواصل معي")}</nav>`;
+const nav = `<nav aria-label="التنقل الرئيسي">${anchor("/", SITE_NAME)} ${anchor("/translations/", "التعريبات")} ${anchor("/translators/", "المُعرّبون")} ${anchor("/about/", "عن المشروع")} ${anchor("/contact/", "تواصل معي")}</nav>`;
 
 
 // ينشئ قائمة روابط الألعاب
@@ -71,14 +72,18 @@ function gameBody(game) {
     externalUrl(game.downloadUrl) ||
     (game.downloadFile ? fileUrl("games", game.folderName, game.downloadFile) : "");
   const linux = externalUrl(game.linuxDownload);
+  const mirror = externalUrl(game.mirrorUrl);
+  const source = externalUrl(game.sourceUrl);
   const nexus = externalUrl(game.nexusModsUrl);
   const screenshots = game.screenshots ?? [];
   return `${anchor("/translations/", "العودة إلى التعريبات")}
     <h1><bdi dir="ltr">${escape(game.title)}</bdi></h1>
     <img src="${fileUrl("games", game.folderName, game.coverImage)}" alt="غلاف لعبة ${escape(game.title)}" width="240" />
     <p>${escape(game.description)}</p>
-    <dl><dt>المُعرّب</dt><dd>${escape(game.translator)}</dd><dt>النسخة المتوافقة</dt><dd>${escape(game.appVersion)}</dd><dt>سنة الإصدار</dt><dd>${escape(game.releaseYear)}</dd></dl>
-    ${download ? `<p><a href="${download}">تحميل التعريب</a></p>` : ""}
+    <dl><dt>المُعرّب</dt><dd>${anchor(translatorPath(game.translatorId), game.translator)}</dd><dt>النسخة المتوافقة</dt><dd>${escape(game.appVersion)}</dd><dt>سنة الإصدار</dt><dd>${escape(game.releaseYear)}</dd></dl>
+    ${download ? `<p><a href="${download}">${escape(game.downloadLabel || "تحميل التعريب")}</a></p>` : ""}
+    ${mirror ? `<p><a href="${mirror}">${escape(game.mirrorLabel || "رابط تحميل إضافي")}</a></p>` : ""}
+    ${source ? `<p><a href="${source}">المنشور الأصلي</a></p>` : ""}
     ${linux ? `<p><a href="${linux}">تحميل نسخة Linux</a></p>` : ""}
     ${nexus ? `<p><a href="${nexus}">Nexus Mods</a></p>` : ""}
     ${(game.installationSteps ?? []).length ? `<h2>طريقة التثبيت</h2><ol>${game.installationSteps.map((step) => `<li>${escape(step)}</li>`).join("")}</ol>` : ""}
@@ -90,6 +95,15 @@ function gameBody(game) {
 function bodyContent(path, meta) {
   const route = resolveRoute(path);
   if (route?.game) return gameBody(route.game);
+  const profile = translators.find((person) => translatorPath(person.id) === path);
+  if (profile) {
+    const works = rawTranslations.filter((game) => game.translatorId === profile.id);
+    return `<h1>${escape(profile.name)}</h1><p>${escape(meta.description)}</p>${gameList(works)}`;
+  }
+  if (path === "/translators/") {
+    return "<h1>المُعرّبون</h1>" + translators.map((person) =>
+      anchor(translatorPath(person.id), person.name)).join(" · ");
+  }
   if (path === "/") {
     const latest = [...rawTranslations]
       .sort((a, b) => String(b.addedDate).localeCompare(String(a.addedDate)))

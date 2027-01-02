@@ -1,3 +1,5 @@
+import { isMediaFire } from "../../services/mediafire";
+import { translators, translatorsById } from "../../services/translators";
 import DeferredImage from "../../components/DeferredImage/DeferredImage";
 import { detailBackground, firstRowSize, prefetchImage } from "../../services/images";
 import { observeMotion } from "../../services/visibility";
@@ -45,7 +47,7 @@ const sortLabels = {
 
 
 // يعرض خيارات الترتيب والتصفية
-function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
+function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly, author, setAuthor }) {
   const [open, setOpen] = useState(false);
   const container = useRef(null);
   const trigger = useRef(null);
@@ -88,7 +90,7 @@ function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
         ref={trigger}
         type="button"
         className={styles.filterTrigger}
-        data-active={featuredOnly || order !== "newest"}
+        data-active={author !== "" || featuredOnly || order !== "newest"}
         aria-expanded={open}
         aria-controls="library-filters"
         aria-label={`الترتيب والتصفية، ${sortLabels[order]}${featuredOnly ? "، المميزة فقط" : ""}`}
@@ -99,7 +101,7 @@ function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
           <circle cx="9" cy="7" r="2" />
           <circle cx="15" cy="17" r="2" />
         </svg>
-        <span>{sortLabels[order]}</span>
+        <span>{translatorsById.get(author)?.name || sortLabels[order]}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -114,6 +116,13 @@ function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
           />
           التعريبات المميزة فقط
         </label>
+        {translators.length > 1 && (
+          <select className={styles.author} aria-label="المُعرّب" value={author}
+            onChange={(event) => setAuthor(event.target.value)}>
+            <option value="">جميع المُعرّبين</option>
+            {translators.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        )}
         <div className={styles.orderOptions} role="group" aria-label="ترتيب الألعاب">
           {Object.entries(sortLabels).map(([value, label]) => (
             <button
@@ -135,6 +144,7 @@ function LibraryFilters({ order, setOrder, featuredOnly, setFeaturedOnly }) {
           onClick={() => {
             setOrder("newest");
             setFeaturedOnly(false);
+            setAuthor("");
             close();
           }}
         >
@@ -197,6 +207,7 @@ const Translations = () => {
   const input = useRef(null);
   const [searchQuery, setSearchQuery] = useState(restored?.searchQuery ?? "");
   const [featuredOnly, setFeaturedOnly] = useState(restored?.featuredOnly ?? false);
+  const [author, setAuthor] = useState(translatorsById.has(restored?.author) ? restored.author : "");
   const [order, setOrder] = useState(restored?.order ?? "newest");
   const hoverTimer = useRef(null);
   const eagerCount = restored?.top > 0 ? 0 : firstRowSize();
@@ -229,17 +240,19 @@ const Translations = () => {
     rememberView(location.key, {
       searchQuery,
       featuredOnly,
+      author,
       order,
       top: window.scrollY,
     });
 
   const filteredGames = useMemo(() => {
-    const matches = searchLibrary(index, searchQuery, featuredOnly);
+    const results = searchLibrary(index, searchQuery, featuredOnly);
+    const matches = author ? results.filter((game) => game.translatorId === author) : results;
     if (order === "newest") return matches;
     return sortLibrary(matches, order, (game) => downloads[slugify(game.folderName)]);
-  }, [searchQuery, featuredOnly, order, downloads]);
+  }, [searchQuery, featuredOnly, author, order, downloads]);
   const hasSearch = searchQuery.trim().length > 0;
-  const filtering = hasSearch || featuredOnly;
+  const filtering = hasSearch || featuredOnly || Boolean(author);
   const resultsBadge = (
     <div className={styles.resultsBadge} role="status">
       <span className={styles.resultsBadgeLabel}>
@@ -269,8 +282,10 @@ const Translations = () => {
             ابحث بالعربية أو الإنجليزية، ثم اختر لعبتك لمعرفة الإصدار المتوافق وطريقة تثبيت التعريب.
           </p>
         </div>
-        <div className={styles.totalDownloads}>
-          مجموع التحميلات
+        <div className={styles.totalDownloads} title="يشمل تحميلات GitHub ونقرات روابط MediaFire من الموقع">
+          {games.every((game) => downloads[slugify(game.folderName)] != null)
+            ? "مجموع التحميلات"
+            : "التحميلات المسجّلة"}
           <bdi dir="ltr">{totalDownloads.toLocaleString("en-US")}</bdi>
         </div>
         {resultsBadge}
@@ -333,6 +348,8 @@ const Translations = () => {
             </div>
 
             <LibraryFilters
+              author={author}
+              setAuthor={setAuthor}
               order={order}
               setOrder={setOrder}
               featuredOnly={featuredOnly}
@@ -345,6 +362,7 @@ const Translations = () => {
           {filteredGames.length > 0 && (
             <div className={styles.gridContainer}>
               {filteredGames.map((game, position) => {
+                const count = downloads[slugify(game.folderName)];
                 const addedDate = formatDate(game.addedDate);
 
                 return (
@@ -383,12 +401,14 @@ const Translations = () => {
                       {game.translationVersion && (
                         <span className={styles.translationLabel}>
                           <bdi dir="ltr">{game.translationVersion}</bdi>
-                          <span className={styles.downloadCount} title="التحميلات">
-                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <path d="M12 3v12m-5-5 5 5 5-5M5 21h14" />
-                            </svg>
-                            <bdi dir="ltr">{downloads[slugify(game.folderName)]?.toLocaleString("en-US") ?? "—"}</bdi>
-                          </span>
+                          {count != null && (
+                            <span className={styles.downloadCount} title={isMediaFire(game.downloadUrl) ? "نقرات التحميل" : "التحميلات"}>
+                              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path d="M12 3v12m-5-5 5 5 5-5M5 21h14" />
+                              </svg>
+                              <bdi dir="ltr">{count.toLocaleString("en-US")}</bdi>
+                            </span>
+                          )}
                         </span>
                       )}
 
@@ -447,6 +467,7 @@ const Translations = () => {
                 className={styles.stateButton}
                 onClick={() => {
                   setFeaturedOnly(false);
+                  setAuthor("");
                   clearSearch();
                 }}
               >

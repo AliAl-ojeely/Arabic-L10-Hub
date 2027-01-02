@@ -8,7 +8,12 @@ export default class Translation {
     title,
     description,
     releaseYear = "غير محدد",
-    translator = "علي العجيلي",
+    translator,
+    translatorId,
+    sourceUrl,
+    mirrorUrl,
+    downloadLabel,
+    mirrorLabel,
     appVersion = "غير محدد",
     installationSteps = [],
     coverImage,
@@ -28,6 +33,11 @@ export default class Translation {
     this.description = description;
     this.releaseYear = releaseYear;
     this.translator = translator;
+    this.translatorId = translatorId;
+    this.sourceUrl = sourceUrl;
+    this.mirrorUrl = mirrorUrl;
+    this.downloadLabel = downloadLabel;
+    this.mirrorLabel = mirrorLabel;
     this.appVersion = appVersion;
     this.installationSteps = installationSteps;
     this.addedDate = addedDate;

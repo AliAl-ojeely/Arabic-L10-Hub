@@ -107,6 +107,9 @@ const Footer = () => {
               </Link>
             </li>
             <li>
+              <Link to="/translators/">المُعرّبون</Link>
+            </li>
+            <li>
               <Link to="/about/">عن المشروع</Link>
             </li>
             <li>

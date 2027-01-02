@@ -1,7 +1,6 @@
 import { rawTranslations } from "./dataLoader.js";
 import { slugify } from "../seo/routes.js";
-
-const repo = "AliAl-ojeely/Arabic-L10-Hub";
+import { repo, releaseUrls } from "./releaseUrls.js";
 
 
 // يجلب جميع صفحات الإصدارات المنشورة
@@ -32,11 +31,13 @@ function totals(list) {
   for (const game of rawTranslations) {
     const key = slugify(game.folderName);
     const tags = new Set();
-    for (const url of [game.downloadUrl, game.linuxDownload].filter(Boolean)) {
+    for (const url of releaseUrls(game)) {
       const release = list.find((r) => r.assets.some((a) => a.browser_download_url === url));
       if (!release) throw new Error("Missing release asset: " + url);
       tags.add(family(release.tag_name));
     }
+
+    if (!tags.size) continue;
 
     // إصدارات Kill The Shadow القديمة لا تحمل اسم اللعبة في الوسم
     if (key === "kill-the-shadow") {

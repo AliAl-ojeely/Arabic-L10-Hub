@@ -1,3 +1,4 @@
+import { translators, translatorPath } from "../services/translators.js";
 import { SITE_NAME, SITE_ORIGIN, resolveRoute } from "./routes.js";
 
 const HOME_DESCRIPTION =
@@ -18,6 +19,18 @@ const pages = {
     heading: "مكتبة التعريبات",
     type: "CollectionPage",
   },
+  "/translators/": {
+    title: "المُعرّبون | Arabic L10 Hub",
+    heading: "المُعرّبون",
+    description: "تعرّف على أصحاب التعريبات وتصفّح أعمال كل مُعرّب وحساباته.",
+    type: "CollectionPage",
+  },
+  ...Object.fromEntries(translators.map((person) => [translatorPath(person.id), {
+    title: "تعريبات " + person.name + " | Arabic L10 Hub",
+    heading: person.name,
+    description: person.bio || "تصفّح تعريبات " + person.name + " وروابط تحميلها.",
+    type: "ProfilePage",
+  }])),
   "/about/": {
     title: `عن المشروع`,
     description:
@@ -101,6 +114,7 @@ export function pageMetadata(pathname) {
     primaryImageOfPage: { "@type": "ImageObject", url: image },
   };
   const graph = [websiteSchema(), page];
+  if (staticPage?.type === "ProfilePage") page.mainEntity = { "@type": "Person", name: heading };
   if (game) {
     page.about = { "@type": "VideoGame", name: game.title };
     graph.push({

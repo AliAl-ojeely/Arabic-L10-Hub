@@ -1,3 +1,5 @@
+import { translatorsById } from "./translators.js";
+
 // ينسّق فقرتَي الوصف ويتحقّق من خطوات التثبيت
 function defineGame({ gameSummary, translationSummary, installationSteps, ...game }) {
   const paragraphs = [gameSummary, translationSummary];
@@ -33,11 +35,11 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
   اكتب المسارات بشرطة / أو بشرطتين عكسيتين مثل Game\\Content\\Paks.
 
   defineGame({
-    id: 42,
+    id: 48,
     title: "[اسم اللعبة الرسمي]",
     folderName: "[اسم المجلد داخل public/games]",
     releaseYear: "[YYYY]",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     translationVersion: "1.0.0",
     appVersion: "[إصدار اللعبة المتوافق]",
 
@@ -58,6 +60,10 @@ function defineGame({ gameSummary, translationSummary, installationSteps, ...gam
     screenshots: ["1.webp", "2.webp"],
     technologies: [],
     downloadUrl: "[رابط تنزيل التعريب المباشر]",
+    downloadLabel: "", // اسم زر الحزمة الأساسية عند تعدد النسخ
+    mirrorLabel: "", // اسم زر الحزمة الثانية
+    sourceUrl: "", // منشور المعرّب الأصلي
+    mirrorUrl: "", // نسخة إضافية بإذن المعرّب
     // للملف المحلي، احذف downloadUrl واستخدم الحقل التالي بدلًا منه.
     // downloadFile: "patch.zip",
     linuxDownload: "",
@@ -74,7 +80,7 @@ export const rawTranslations = [
     folderName: "Partisans 1941",
     title: "Partisans 1941",
     releaseYear: "2020",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "1.1.05",
     description:
       "على الجبهة الشرقية في الحرب العالمية الثانية، تقود مجموعة من المقاتلين خلف خطوط العدو. راقب تحرّكات الجنود واختر متى تتسلّل ومتى تهاجم.\n\nيترجم التعريب القوائم وحوارات الشخصيات وأهداف المهام، لتتابع الخطة أثناء القتال في الوقت الفعلي.",
@@ -108,7 +114,7 @@ export const rawTranslations = [
     folderName: "Hollow Knight Silksong",
     title: "Hollow Knight: Silksong – Sea of Sorrow",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "1.1.33339",
     description:
       "تشقّ هورنت طريقها عبر مملكة فارلوم، وتكشف حكايات سكّانها من خلال الحوارات والمهام.\n\nيعرّب هذا الإصدار القوائم والخرائط وأوصاف الأدوات، ويُحسّن عرض الحوار ونصوص المتاجر. يحتاج التعريب إلى BepInEx، لذا تحقّق من وجوده قبل نسخ الملفات.",
@@ -173,7 +179,7 @@ export const rawTranslations = [
     folderName: "Gothic 1 Remake",
     title: "Gothic 1 Remake",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v170775",
     description:
       "تدخل مستعمرة سجن تحيط بها حواجز سحرية، وعليك أن تختار من تثق به بين الفصائل المتنافسة.\n\nينقل التعريب حوارات الشخصيات وواجهة اللعب وأوصاف العناصر إلى العربية، لتفهم ما يعرضه كل فصيل وما تحتاج إليه في رحلتك.",
@@ -199,7 +205,7 @@ export const rawTranslations = [
     folderName: "SpongeBob SquarePants Titans of the Tide",
     title: "SpongeBob SquarePants: Titans of the Tide",
     releaseYear: "2025",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.4",
     description:
       "في مغامرة تجمع سبونج بوب وبسيط، تقلب مواجهة بين شبحين حياة سكّان قاع الهامور رأسًا على عقب.\n\nيترجم التعريب الحوارات والقوائم والنصوص التي تظهر أثناء اللعب، لتتابع المواقف الكوميدية وتفهم المطلوب في كل مرحلة.",
@@ -227,7 +233,7 @@ export const rawTranslations = [
     folderName: "The Mound - Omen of Cthulhu",
     title: "The Mound - Omen of Cthulhu",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v34308",
     description:
       "تنطلق في بعثة استكشاف تواجه فيها أخطارًا يصعب تمييزها من الأوهام.\n\nيترجم التعريب الحوارات والمستندات والنصوص القصصية، فتستطيع الربط بين ما يرويه رفاقك وما تعثر عليه من أدلّة خلال الرحلة.",
@@ -253,7 +259,7 @@ export const rawTranslations = [
     folderName: "Eriksholm - The Stolen Dream",
     title: "Eriksholm: The Stolen Dream",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.4",
     description:
       "تبحث هانا عن أخيها المفقود في شوارع إريكشهولم، وتتسلّل بين الحراس لكشف ما حدث له.\n\nيشمل التعريب الحوارات والقوائم والنصوص التي تظهر أثناء اللعب، لتتابع خيوط القصة وتفهم دور كل شخصية في البحث.",
@@ -279,7 +285,7 @@ export const rawTranslations = [
     folderName: "This Bed We Made",
     title: "This Bed We Made",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.5.2",
     description:
       "تؤدّي دور عاملة تنظيف في فندق في خمسينيات القرن الماضي. تكشف مقتنيات النزلاء أسرارًا تربط بين غرف تبدو منفصلة.\n\nيشمل التعريب الحوارات والقوائم والمستندات، لتقارن أقوال الشخصيات بما تجده من أدلّة.",
@@ -313,7 +319,7 @@ export const rawTranslations = [
     folderName: "The Relic First Guardian",
     title: "The Relic: First Guardian",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0",
     description:
       "في عالمٍ أصابه الخراب، تتتبّع آثار الماضي وتواجه خصومًا يتطلّب كلّ منهم أسلوبًا مختلفًا في القتال.\n\nيترجم التعريب أسماء المناطق والمهام والعناصر والمهارات والرموز السحرية، لتعرف أثر كلّ اختيار عند تجهيز شخصيتك. تُثبَّت الترجمة كتعديل منفصل يمكنك إزالته دون استبدال ملفات اللعبة الأصلية.",
@@ -347,7 +353,7 @@ export const rawTranslations = [
     folderName: "Beast of Reincarnation",
     title: "Beast of Reincarnation",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.7.0",
     description:
       "ترافق إيما وكلبها كو في رحلة عبر اليابان بعد أن غيّرها انتشار آفة غامضة.\n\nيترجم التعريب الحوارات والقوائم والنصوص التي تظهر أثناء الاستكشاف والقتال. توضع الملفات في مجلد التعديلات داخل اللعبة.",
@@ -381,7 +387,7 @@ export const rawTranslations = [
     folderName: "Lost & Found - A This Bed We Made Story",
     title: "Lost & Found - A This Bed We Made Story",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v6513",
     description:
       "تعود هذه القصة الفرعية إلى عالم This Bed We Made من زاوية مختلفة.\n\nيترجم التعريب الحوارات والقوائم والنصوص التي تكشف تفاصيل القصة. استخدم حزمة Lost & Found لهذه القصة، فلها مسار تثبيت يختلف عن خطوات اللعبة الأساسية.",
@@ -405,7 +411,7 @@ export const rawTranslations = [
     folderName: "Grounded 2",
     title: "Grounded 2",
     releaseYear: "2025",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v0.1.1.1",
     description:
       "بعد أن يتقلّص حجمك، تصبح الحديقة عالمًا للبقاء تجمع فيه الموارد وتصنع الأدوات وتواجه الحشرات.\n\nيترجم التعريب الحوارات والقوائم وأسماء العناصر وشروحات اللعب، ويعرض النص بخط عربي مع الأرقام الغربية.",
@@ -438,7 +444,7 @@ export const rawTranslations = [
     folderName: "Men of War",
     title: "Men of War",
     releaseYear: "2009",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.17.5",
     description:
       "تدير وحدات المشاة والمركبات في معارك الحرب العالمية الثانية، وتصدر الأوامر لجنودك أثناء القتال. يشمل تعريب إصدار 1.17.5 القوائم والحوارات وأهداف المهام والتعليمات ورسائل التحميل وأجزاء من الواجهة.\n\nرُوجع عرض النصوص الصغيرة على دقّتَي 720p و1080p. تضمّ الحزمة نسخة من الملفات الأصلية للعودة إليها عند الحاجة.",
@@ -479,7 +485,7 @@ export const rawTranslations = [
     folderName: "Jagged Alliance 3",
     title: "Jagged Alliance 3",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0",
     description:
       "تختار فريقًا من المرتزقة وتدير تحرّكاته في معارك تكتيكية تعتمد على الأدوار. يترجم التعريب الحوارات والقوائم وواجهات اللعب.\n\nيعمل عبر نظام التعديلات الرسمي، ويضع المثبّت ملفاته في مجلد تعديلات المستخدم دون تغيير ملفات اللعبة الأصلية. إذا أردت إزالته، اختر أداة إزالة التعريب وحده للحفاظ على تعديلاتك الأخرى.",
@@ -520,7 +526,7 @@ export const rawTranslations = [
     folderName: "Cursed Mountain",
     title: "Cursed Mountain",
     releaseYear: "2009",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0",
     description:
       "تتسلّق جبلًا في جبال الهيمالايا بحثًا عن أخيك المفقود، وتكشف أثناء الصعود ما حلّ بسكّان المنطقة. يترجم التعريب الحوارات والقوائم وتعليمات التحكّم والنصوص داخل اللعبة.\n\nيفحص المثبّت سلامة الملفات الأصلية قبل تعديلها، ويحتفظ بنسخة احتياطية لاستعادتها عند إزالة التعريب.",
@@ -562,7 +568,7 @@ export const rawTranslations = [
     folderName: "Help Will Come Tomorrow",
     title: "Help Will Come Tomorrow",
     releaseYear: "2020",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.1.2",
     description:
       "بعد حادث قطار في سيبيريا، تقود مجموعة من الناجين وتحاول تأمين الطعام والمأوى وسط البرد والخلافات.\n\nيترجم التعريب حوارات المجموعة ومعلومات الشخصيات والأحداث وقوائم إدارة المخيّم، لتفهم أثر قراراتك في فرص النجاة.",
@@ -601,7 +607,7 @@ export const rawTranslations = [
     folderName: "Kill The Shadow",
     title: "Kill The Shadow",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.1.0",
     description:
       "تحقّق في جرائم غامضة وتجمع القرائن من مسارحها ومن أقوال الشهود.\n\nيعرّب هذا الإصدار الحوارات والقوائم وواجهات التحقيق، ويتضمّن تحسينات للخريطة وشاشات التحميل. أُعدّت الحزمة للبنية 24925748 من اللعبة، وتظهر الترجمة عند اختيار الإنجليزية.",
@@ -649,7 +655,7 @@ export const rawTranslations = [
     folderName: "Stella of The End",
     title: "Stella of The End",
     releaseYear: "2022",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0",
     description:
       "في هذه الرواية البصرية، يرافق ناقل بضائع فتاة آلية في رحلة عبر عالم تهيمن عليه الآلات.\n\nيشمل التعريب السرد والحوارات والإعدادات وشاشات الحفظ والتحميل ورسائل التأكيد. تظهر الترجمة ضمن خيار اللغة الإنجليزية.",
@@ -682,7 +688,7 @@ export const rawTranslations = [
     folderName: "All Quiet in the Trenches",
     title: "All Quiet in the Trenches",
     releaseYear: "2024",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v0.13.2",
     description:
       "تقود مجموعة من الجنود في خنادق الحرب العالمية الأولى. بين المعارك، تؤثّر قراراتك في علاقاتهم وقدرتهم على الصمود.\n\nيشمل التعريب الحوارات واليوميات والقوائم والتعليمات، مع ضبط عرض التواريخ والتفاف الأسطر العربية بخط أميري.",
@@ -720,7 +726,7 @@ export const rawTranslations = [
     folderName: "Banished",
     title: "Banished",
     releaseYear: "2014",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0",
     description:
       "تبني مستوطنة لمجموعة من المنفيين، وتوزّع العمل بين جمع الغذاء وبناء المساكن وتأمين الحطب قبل الشتاء. يشمل التعريب قوائم الإدارة والأوصاف ونصوص المساعدة.\n\nيعمل كتعديل يُفعّل من داخل اللعبة، ويستخدم خط أميري لتحسين قراءة الشروحات الطويلة.",
@@ -759,7 +765,7 @@ export const rawTranslations = [
     folderName: "Phoenix Wright Ace Attorney Trilogy",
     title: "Phoenix Wright: Ace Attorney Trilogy",
     releaseYear: "2019",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.1.0",
     description:
       "تتولّى الدفاع عن موكّليك في ثلاثية فينيكس رايت. اجمع الأدلّة أثناء التحقيق، ثم قارنها بشهادات الشهود لكشف التناقضات أمام المحكمة.\n\nيترجم التعريب حوارات القضايا والقوائم والواجهات، مع ضبط ترتيب الأسطر في المرافعات الطويلة.",
@@ -800,7 +806,7 @@ export const rawTranslations = [
     folderName: "Have a Nice Death",
     title: "Have a Nice Death",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0",
     description:
       "تؤدّي دور الموت، وتحاول إعادة النظام إلى شركتك بعد تمرّد موظّفيها. تتغيّر الأدوات المتاحة في كل محاولة، لذا تساعدك ترجمة أوصاف الأسلحة والقدرات على اختيار تجهيزاتك.\n\nيشمل التعريب أيضًا القوائم وحوارات الشخصيات ومعلوماتها.",
@@ -851,7 +857,7 @@ export const rawTranslations = [
     folderName: "Laika Aged Through Blood",
     title: "Laika: Aged Through Blood",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.14",
     description:
       "تقود لايكا دراجتها النارية عبر أراضٍ مزّقتها الحرب للدفاع عن قبيلتها. يتداخل القتال مع قيادة الدراجة، وتتكشّف القصة من خلال لقاءاتك بالشخصيات.\n\nيترجم التعريب الحوار والقوائم والأوصاف ورسائل اللعبة. اختُبرت الحزمة مع الإصدار 1.0.14، ويعتمد عملها على نسخ ملفات الموارد معًا.",
@@ -903,7 +909,7 @@ export const rawTranslations = [
     folderName: "Enderal Forgotten Stories",
     title: "Enderal: Forgotten Stories — Special Edition",
     releaseYear: "2021",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.6.1179.0 (GOG)",
     description:
       "تستكشف أرض إندرال وتختار ردودك في حوارات تتغيّر معها علاقتك بالشخصيات.\n\nيترجم التعريب خيارات الرد وأهداف المهام وأوصاف الأعراق والقوائم وتعليمات اللعب. هذه الحزمة مخصّصة لنسخة GOG من الإصدار الخاص، وتستخدم موارد النصوص الإنجليزية. عند إنشاء الشخصية، بدّل لوحة المفاتيح إلى ENG، فحقل الاسم لا يدعم الكتابة بالعربية.",
@@ -973,7 +979,7 @@ export const rawTranslations = [
     folderName: "Ghost Trick Phantom Detective",
     title: "Ghost Trick: Phantom Detective",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0 (PC / Windows)",
     description:
       "تستيقظ شبحًا بلا ذاكرة، وأمامك ليلة واحدة لكشف سرّ موتك. تتنقّل بين الأشياء وتغيّر ترتيب الأحداث لتنقذ أشخاصًا آخرين.\n\nيشمل التعريب الحوارات والأفكار الداخلية وتعليمات الألغاز وقاعدة البيانات وقائمة الفصول. تستخدم الترجمة ملف رقعة واحدًا، لذا لا يمكن تشغيلها مع تعديل آخر يشغل اسم الملف نفسه.",
@@ -1051,7 +1057,7 @@ export const rawTranslations = [
     folderName: "Danganronpa Trigger Happy Havoc",
     title: "Danganronpa: Trigger Happy Havoc",
     releaseYear: "2016",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.1 (PC / Windows & Linux)",
     description:
       "تُحتجز مع مجموعة من الطلاب داخل أكاديمية مغلقة، وعليك أن تقارن شهاداتهم بالأدلّة لكشف القاتل في كل محاكمة. يشمل التعريب المقدّمة والفصول الستة والنهاية والمحتوى الإضافي.\n\nقد تبقى بعض الكتابات داخل الصور بالإنجليزية. يفحص مثبّت Windows ملفات اللعبة قبل تعديلها ويحتفظ بنسخة منها للاستعادة. إذا رفض الملفات، استعد النسخة الأصلية المتوافقة أولًا.",
@@ -1164,7 +1170,7 @@ export const rawTranslations = [
     folderName: "Chrono Ark",
     title: "Chrono Ark",
     releaseYear: "2024",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0 (التعريب) - PC / Windows",
     description:
       "تبني فريقًا من المحقّقين وتختار بطاقات تحدّد ما يستطيع كل عضو فعله في المعارك. يترجم التعريب الحوارات والنصوص القصصية وأوصاف الشخصيات وقدراتها، لتفهم كيف تتكامل مهارات الفريق.\n\nاختُبرت الحزمة على Windows مع إصدار اللعبة 1.2.10. تحتاج إلى نسخة من الملفات الإنجليزية الأصلية للعودة إليها لاحقًا، فلا تعتمد على ملفات عدّلها تعريب سابق.",
@@ -1251,7 +1257,7 @@ export const rawTranslations = [
     folderName: "The Necromancer's Tale",
     title: "The Necromancer's Tale",
     releaseYear: "2025",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
     description:
       "في «حكاية مستحضر الأرواح» تستكشف أسرار السحر من خلال الكتب والحوارات، وتحدّد اختياراتك من يثق بك ومن يقف في طريقك. تجمع اللعبة بين تقمّص الأدوار والقتال بالتناوب.\n\nيحتاج التعريب إلى جزأين، ملفات تُدمج مع موارد اللعبة وملف ترجمة يقرأه نظام لغات المجتمع من حساب المستخدم. اختُبرت الحزمة على Windows مع الإصدار 1.240. إذا سبق لك تثبيت نسخة تعتمد على Doorstop أو BepInEx، فاتبع دليل الحزمة لتعطيلها أولًا.",
@@ -1348,7 +1354,7 @@ export const rawTranslations = [
     folderName: "Danganronpa 2 Goodbye Despair",
     title: "Danganronpa 2: Goodbye Despair",
     releaseYear: "2016",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows + Linux",
     description:
       "تتحوّل رحلة مدرسية إلى سلسلة من التحقيقات والمحاكمات على جزيرة جابرووك. يترجم هذا الإصدار الحوارات والأدلّة والقوائم والألغاز وعددًا من الصور.\n\nتتغيّر ملفات الألغاز مع ملف التشغيل، لذا استعدها معًا عند إزالة التعريب. على Linux، استخدم نسخة Windows عبر Proton أو Wine مع Bash وPython 3.9 أو أحدث. النسخة الاحتياطية الدائمة اختيارية، وستحتاج إليها للاستعادة من المثبّت.",
@@ -1460,7 +1466,7 @@ export const rawTranslations = [
     folderName: "Ace Attorney Investigations Collection",
     title: "Ace Attorney Investigations Collection",
     releaseYear: "2024",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows + Linux",
     description:
       "تتبع المدّعي مايلز إدجوورث في مسارح الجرائم وتربط الأدلّة بشهادات المشتبه بهم. يشمل التعريب اللعبتين وقضاياهما العشر، من حوارات التحقيق إلى ملفات الشخصيات والأدلّة والقوائم وبعض الصور.\n\nتحتوي حزمة Windows على بيانات الترجمة اللازمة للنظامين. أمّا مثبّت Linux فهو أداة إضافية تحتاج إلى تلك البيانات، ولا يزال التشغيل عبر Proton وWine قيد الاختبار.",
@@ -1583,7 +1589,7 @@ export const rawTranslations = [
     folderName: "Homura Hime",
     title: "Homura Hime",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.2.0 (التعريب) - PC / Windows + Linux",
     description:
       "تواجه هومورا خصومًا يملؤون ساحة القتال بالمقذوفات، فتتنقّل بين المراوغة والهجوم عن قرب. يترجم التعريب القصة والحوارات وأهداف المهام وأوصاف الأسلحة والتمائم وتعليمات القتال.\n\nلكل نظام حزمة كاملة بمثبّت رسومي ينشئ نسخة احتياطية تلقائيًا. لا يزال دعم Linux وSteam Deck تجريبيًا. احتفظ بمجلد .HH_Smart_Arabic_v1.2.0 داخل اللعبة لتتمكّن من استعادة الملفات الأصلية.",
@@ -1729,7 +1735,7 @@ export const rawTranslations = [
     folderName: "Battle Brothers",
     title: "Battle Brothers",
     releaseYear: "2017",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - v1.5.2.3 (اللعبة) - PC / Windows",
     description:
       "تقود فرقة مرتزقة، وتتفاوض على العقود وتختار من تجنّد وكيف توزّع رجالك في المعارك. يترجم التعريب الأحداث والحوارات والعقود وخلفيات الشخصيات وأسماء المواقع.\n\nتُنشأ بعض الأسماء في بداية الحملة، لذا قد تبقى بالإنجليزية في ملفات الحفظ القديمة. ابدأ حملة جديدة إذا أردت توليد أسماء المدن والفصائل بالعربية.",
@@ -1908,7 +1914,7 @@ export const rawTranslations = [
     folderName: "The Great Ace Attorney Chronicles",
     title: "The Great Ace Attorney Chronicles",
     releaseYear: "2021",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0 (التعريب) - PC / Windows",
     description:
       "ترافق ريونوسكي ناروهودو بين اليابان وبريطانيا في بداياته محاميًا. تفحص مسارح الجرائم وتناقش الشهود أمام هيئة المحلّفين.\n\nيغطي التعريب القضايا العشر في جزأَي Adventures وResolve، بما فيها التحقيقات والمحاكمات والأدلّة وسجلّ الحوار. الحزمة مخصّصة لنظام Windows، ولم تُختبر على Linux أو Steam Deck.",
@@ -2192,7 +2198,7 @@ export const rawTranslations = [
     folderName: "Desperados III",
     title: "Desperados III",
     releaseYear: "2020",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0 (التعريب) - PC / Windows",
     description:
       "في الغرب الأمريكي، تنسّق تحرّكات فريق لكل فرد فيه مهارات مختلفة. راقب مسارات الحراس وحدّد متى يتسلّل أفراد الفريق أو ينفّذون خطّة مشتركة.\n\nيشمل التعريب القصة الرئيسية والحوارات وأهداف المهمّات وتحدّيات البارون وأجزاء إضافة Money for the Vultures الثلاثة. لم تُختبر الحزمة على Linux أو Steam Deck.",
@@ -2390,7 +2396,7 @@ export const rawTranslations = [
     folderName: "Guacamelee Super Turbo Championship Edition",
     title: "Guacamelee! Super Turbo Championship Edition",
     releaseYear: "2014",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
     description:
       "يرتدي خوان قناع المصارعة ويتنقّل بين عالمَي الأحياء والأموات لتجاوز العقبات وإنقاذ من يحبّ. يترجم هذا الإصدار حوارات القصة والمشاهد والمهمّات الجانبية وأهدافها.\n\nالحزمة مخصّصة لنسخة Super Turbo Championship Edition على Windows، وقد تتعارض مع أي تعديل يستخدم ملفَّي الموارد نفسيهما.",
@@ -2577,7 +2583,7 @@ export const rawTranslations = [
     folderName: "Guacamelee 2",
     title: "Guacamelee! 2",
     releaseYear: "2018",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
     description:
       "يعود خوان إلى الحلبة ويعبر عوالم متوازية، ويتعلّم حركات جديدة للقتال وفتح الطرق المغلقة. يشمل التعريب حوارات القصة والمشاهد والمهام الجانبية والقوائم وتعليمات التحكّم.\n\nاختُبرت الحزمة على Windows باستخدام نسخة x86، ولم يُتحقّق من تشغيلها مع نسخة x64 أو جميع الإضافات. تجنّب الجمع بينها وبين تعديل يستبدل ملفات الموارد نفسها.",
@@ -2782,7 +2788,7 @@ export const rawTranslations = [
     folderName: "Shadowrun Dragonfall - Director's Cut",
     title: "Shadowrun: Dragonfall - Director's Cut",
     releaseYear: "2014",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.1.0 (التعريب) - PC / Windows",
 
     description:
@@ -3068,7 +3074,7 @@ export const rawTranslations = [
     folderName: "Escape From Ever After",
     title: "Escape from Ever After",
     releaseYear: "2026",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
 
     description:
@@ -3173,7 +3179,7 @@ export const rawTranslations = [
     folderName: "Blasphemous",
     title: "Blasphemous",
     releaseYear: "2019",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     appVersion: "v1.0.0 (التعريب) - PC / Windows",
 
     gameSummary:
@@ -3254,7 +3260,7 @@ export const rawTranslations = [
     title: "Blasphemous II",
     folderName: "Blasphemous II",
     releaseYear: "2023",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     translationVersion: "1.0.14",
     appVersion: "3.0.0-CS73341 - Windows x64",
 
@@ -3297,7 +3303,7 @@ export const rawTranslations = [
     title: "The Evil Within 2",
     folderName: "The Evil Within 2",
     releaseYear: "2017",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     translationVersion: "1.0",
     appVersion: "v1.0 (التعريب) - PC / Windows & Linux",
 
@@ -3343,7 +3349,7 @@ export const rawTranslations = [
     title: "SpongeBob SquarePants: Battle for Bikini Bottom – Rehydrated",
     folderName: "SpongeBob SquarePants Battle for Bikini Bottom –Rehydrated",
     releaseYear: "2020",
-    translator: "علي العجيلي",
+    translatorId: "ali-al-ojeely",
     translationVersion: "1.0.2",
     appVersion: "v1.0.2 (التعريب) - PC / Windows",
 
@@ -3378,4 +3384,164 @@ export const rawTranslations = [
     addedDate: "2027-01-02",
     isUnique: false,
   }),
-];
+  defineGame({
+    id: 47,
+    title: "Soul Hackers 2",
+    folderName: "Soul Hackers 2",
+    releaseYear: "2022",
+    translatorId: "mu3tazvania",
+    translationVersion: "2",
+    appVersion: "PC / Steam",
+    gameSummary: "يرسل أيون رينغو وفيغ إلى عالم البشر لمنع كارثة، فتتكشّف أسرار رفاقهما مع كل روح تعود إلى الحياة.",
+    translationSummary: "يشمل التعريب القصة والمهام الجانبية وجلسات الرفاق ومهارات الشياطين وشروح المتاجر. ما زالت اللافتات ومشاهد الفيديو قيد المراجعة، وقد تظهر الإنجليزية للحظة عند التنقّل السريع.",
+    installationSteps: [
+      "وفّر 1 جيجابايت على قرص اللعبة.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "اختر الإنجليزية لغةً للعبة حتى تظهر النصوص العربية."
+    ],
+    coverImage: "poster.png",
+    backgroundImage: "soul-hackers-2.webp",
+    screenshots: Array.from({ length: 3 }, (_, i) => `${i + 1}.jpeg`),
+    downloadUrl: "https://www.mediafire.com/file/qvew3ltx2hzbypm/Soul-Hackers-2-Arabic-Mu3tazvania-v2.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1yysl0i/",
+    trailerUrl: "https://www.youtube.com/watch?v=z1iyR6-yc3c",
+    addedDate: "2027-01-01",
+    isUnique: true
+  }),
+  defineGame({
+    id: 46,
+    title: "Baldr Sky",
+    folderName: "Baldr Sky",
+    releaseYear: "2009",
+    translatorId: "mu3tazvania",
+    translationVersion: "4",
+    appVersion: "PC / Steam",
+    gameSummary: "تستيقظ وسط معركة في عالم رقمي وتحاول استعادة ذكرياتك عبر مسارات قصصية تتخللها معارك آلية.",
+    translationSummary: "يشمل التعريب أكثر من 80 ألف سطر حوار، إلى جانب خيارات القصة وشروح القتال وأوصاف الأسلحة. النسخة تجريبية ولم تُختبر جميع المسارات حتى نهايتها.",
+    installationSteps: [
+      "وفّر نحو 500 ميجابايت على قرص اللعبة.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "استخدم زر «تشغيل اللعبة» في المثبّت. على Windows 11 قد تُغلق اللعبة إذا شغّلتها مباشرة من Steam."
+    ],
+    coverImage: "poster.png",
+    backgroundImage: "baldr-sky.webp",
+    screenshots: Array.from({ length: 7 }, (_, i) => `${i + 1}.png`),
+    downloadUrl: "https://www.mediafire.com/file/gqrlsgxh2w3lum9/Baldr-Sky-Arabic-Mu3tazvania-v4.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1yxnsh3/",
+    trailerUrl: "https://www.youtube.com/watch?v=0BGZtgLIuyE",
+    addedDate: "2026-12-30",
+    isUnique: true
+  }),
+  defineGame({
+    id: 45,
+    title: "Final Fantasy XII: The Zodiac Age",
+    folderName: "Final Fantasy XII The Zodiac Age",
+    releaseYear: "2017",
+    translatorId: "mu3tazvania",
+    translationVersion: "1.9",
+    appVersion: "PC / Steam",
+    gameSummary: "يحلم فان بأن يصبح قرصان سماء، لكن رحلته من رابانستر تضعه وسط صراع على مصير مملكة دالماسكا.",
+    translationSummary: "يشمل التعريب الحوارات والقوائم والسحر ولوحة الرخص وأوامر الغامبيت، إضافة إلى دليل الوحوش وتقارير المطاردات ونافذة إعدادات التشغيل.",
+    installationSteps: [
+      "وفّر نحو 400 ميجابايت على قرص اللعبة.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "اترك لغة النصوص داخل اللعبة على الإنجليزية لتظهر العربية."
+    ],
+    coverImage: "poster.png",
+    backgroundImage: "final-fantasy-xii-the-zodiac-age.webp",
+    screenshots: Array.from({ length: 3 }, (_, i) => `${i + 1}.png`),
+    downloadUrl: "https://www.mediafire.com/file/rruaruqttr2609d/Final-Fantasy-XII-Arabic-Mu3tazvania-1.9.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1yx4fam/",
+    trailerUrl: "https://www.youtube.com/watch?v=2IYu8ca8lus",
+    addedDate: "2026-12-29",
+    isUnique: true
+  }),
+  defineGame({
+    id: 44,
+    title: "Fallout: New Vegas",
+    folderName: "Fallout New Vegas",
+    releaseYear: "2010",
+    translatorId: "mu3tazvania",
+    translationVersion: "1.0.0",
+    appVersion: "PC / Steam",
+    gameSummary: "تتعقّب من حاول قتلك في صحراء موهافي، وتحدّد ردودك مصير التحالفات في نيو فيغاس.",
+    translationSummary: "يشمل التعريب القصة والإضافات القصصية الأربع وجهاز البيب بوي والمهارات، إلى جانب لافتات المتاجر والكازينوهات وصور النهايات.",
+    installationSteps: [
+      "استخدم ملفات اللعبة الإنجليزية الأصلية، وأزل أي تعريب سابق ووفّر 2 جيجابايت على قرص اللعبة.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "شغّل اللعبة وتحقّق من ظهور القوائم بالعربية."
+    ],
+    coverImage: "poster.jpg",
+    backgroundImage: "fallout-new-vegas.webp",
+    screenshots: Array.from({ length: 11 }, (_, i) => `${i + 1}.png`),
+    downloadUrl: "https://www.mediafire.com/file/wnirc5nw0tsmi1b/Fallout-New-Vegas-Arabic-Mu3tazvania.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1ywbvoa/",
+    trailerUrl: "https://www.youtube.com/watch?v=iFrOgLKN1bE",
+    addedDate: "2026-12-28",
+    isUnique: true
+  }),
+  defineGame({
+    id: 43,
+    title: "Persona 5 Royal",
+    folderName: "Persona 5 Royal",
+    releaseYear: "2019",
+    translatorId: "mu3tazvania",
+    translationVersion: "5",
+    appVersion: "PC / Steam",
+    gameSummary: "تعيش حياة طالب في طوكيو وتقتحم مع اللصوص الأشباح قصورًا تنعكس فيها رغبات أصحابها.",
+    translationSummary: "تُرجم أكثر من 160 ألف نص من اليابانية، ويشمل التعريب رسائل الهاتف والقتال ومشاهد الأنمي ولوحات القصور. يمكنك اختيار الصوت الياباني أو الإنجليزي، وقد تختلف صياغة الدبلجة الإنجليزية عن الترجمة.",
+    installationSteps: [
+      "وفّر 8 جيجابايت على قرص اللعبة.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "اضبط لغة اللعبة على الإنجليزية من خصائصها في Steam، ثم شغّلها."
+    ],
+    coverImage: "poster.jpg",
+    backgroundImage: "persona-5-royal.webp",
+    screenshots: Array.from({ length: 7 }, (_, i) => `${i + 1}.png`),
+    downloadUrl: "https://www.mediafire.com/file/s96njvu9uhz5ge9/Persona-5-Royal-Arabic-Mu3tazvania-v5.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1yw3hxn/",
+    trailerUrl: "https://www.youtube.com/watch?v=6sEjfVVTScg",
+    addedDate: "2026-12-28",
+    isUnique: true
+  }),
+  defineGame({
+    id: 42,
+    title: "Metaphor: ReFantazio",
+    folderName: "Metaphor ReFantazio",
+    releaseYear: "2024",
+    translatorId: "mu3tazvania",
+    translationVersion: "1.0.0",
+    appVersion: "PC / Steam",
+    gameSummary: "تجوب مملكة يوكرونيا بحثًا عن علاج للعنة الأمير، وتخوض سباقًا على العرش مع رفاقك.",
+    translationSummary: "يشمل التعريب القصة والمهام والحوارات والقوائم والمهارات. النسختان بالعربية، إحداهما مراجعة على الأصل الياباني والأخرى تتبع النص الإنجليزي. تبقى بعض صور الشروح وأسماء فريق العمل بالإنجليزية.",
+    installationSteps: [
+      "حمّل حزمة واحدة فقط. يُنصح بالنسخة المراجعة على اليابانية للصوت الياباني، وبالنسخة المترجمة عن الإنجليزية للصوت الإنجليزي.",
+      "أغلق اللعبة وفكّ ضغط الحزمة، ثم افتح برنامج التعريب.",
+      "اضغط «تعريب اللعبة» وانتظر اكتمال التثبيت.",
+      "اختر الإنجليزية للنصوص داخل اللعبة مع أيٍّ من الحزمتين."
+    ],
+    coverImage: "poster.jpg",
+    backgroundImage: "metaphor-refantazio.webp",
+    screenshots: [],
+    downloadUrl: "https://www.mediafire.com/file/w4785rbvxx3topf/Metaphor-ReFantazio-Arabic-Mu3tazvania-JP.zip/file",
+    downloadLabel: "تحميل التعريب عن اليابانية",
+    mirrorLabel: "تحميل التعريب عن الإنجليزية",
+    mirrorUrl: "https://www.mediafire.com/file/ldz1b8z701zg3x9/Metaphor-ReFantazio-Arabic-Mu3tazvania-EN.zip/file",
+    sourceUrl: "https://www.reddit.com/r/Arabic_Games/comments/1yusicv/",
+    trailerUrl: "https://www.youtube.com/watch?v=zItvCKVaUrI",
+    addedDate: "2026-12-27",
+    isUnique: true
+  }),
+].map((game) => {
+  const person = translatorsById.get(game.translatorId);
+  if (!person) throw new Error("Unknown translator for " + game.title);
+  for (const url of [game.downloadUrl, game.linuxDownload, game.sourceUrl, game.mirrorUrl].filter(Boolean)) {
+    if (new URL(url).protocol !== "https:") throw new Error("Invalid link for " + game.title);
+  }
+  return { ...game, translator: person.name };
+});

@@ -50,3 +50,6 @@ public/games/Kill The Shadow/*.zip
 *.tsbuildinfo
 Thumbs.db
 desktop.ini
+
+/counter/.wrangler/
+/counter/remote.json
