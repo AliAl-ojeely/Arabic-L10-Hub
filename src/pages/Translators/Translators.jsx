@@ -46,7 +46,9 @@ function Portfolio({ person, expanded, downloads }) {
       <div className={styles.games}>
         {(expanded ? games : games.slice(0, 4)).map((game) => (
           <Link key={game.folderName} to={gamePath(game.folderName)}>
-            <img loading="lazy" src={game.coverImage} alt="" />
+            <span className={styles.cover}>
+              <img loading="lazy" src={game.coverImage} alt="" />
+            </span>
             <bdi dir="ltr">{game.title}</bdi>
           </Link>
         ))}
