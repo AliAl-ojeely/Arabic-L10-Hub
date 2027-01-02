@@ -4,7 +4,7 @@
    ============================================================ */
 
 .footer {
-  --footer-bg: #060606;
+  --footer-fade: clamp(5rem, 8vw, 7rem);
   --footer-text: #f4f5f6;
   --footer-muted: #a9aeb8;
   --footer-line: rgba(255, 255, 255, 0.12);
@@ -17,7 +17,7 @@
   min-width: 0;
   margin-top: auto;
   overflow: hidden;
-  background: var(--footer-bg);
+  background: var(--bg-color);
   color: var(--footer-text);
   border-top: none;
 }
@@ -42,22 +42,17 @@
   pointer-events: none;
   direction: ltr;
 
-  -webkit-mask-image: linear-gradient(
+  --wave-mask: linear-gradient(
     to bottom,
-    #000 0%,
+    transparent 0,
+    #000 var(--footer-fade),
     #000 22%,
     rgba(0, 0, 0, 0.94) 42%,
     rgba(0, 0, 0, 0.7) 65%,
     transparent 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 22%,
-    rgba(0, 0, 0, 0.94) 42%,
-    rgba(0, 0, 0, 0.7) 65%,
-    transparent 100%
-  );
+  -webkit-mask-image: var(--wave-mask);
+  mask-image: var(--wave-mask);
 }
 
 .waveTrack {
@@ -592,14 +587,12 @@
    ============================================================ */
 
 :global(html[data-theme="light"]) .footer {
-  --footer-bg: #eef2f8;
   --footer-text: #18243a;
   --footer-muted: #49596f;
   --footer-line: rgba(24, 36, 58, 0.14);
   --footer-gold: #916020;
   --footer-link: #1d4ed8;
 
-  background: var(--footer-bg);
   color: var(--footer-text);
 }
 
