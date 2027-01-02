@@ -3,6 +3,7 @@ import { gamePath } from "../../seo/routes.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { byAddition } from "../../services/catalog";
+import { translatorPath, translators } from "../../services/translators";
 import CinematicHero from "../../components/CinematicHero/CinematicHero";
 import styles from "./Home.module.css";
 import CommunityCinematic from "../../components/CommunityCinematic/CommunityCinematic";
@@ -151,6 +152,10 @@ const highlights = [
 ];
 
 const latestGames = byAddition.slice(0, 3);
+const translatorCounts = new Map();
+for (const { translatorId } of byAddition) {
+  translatorCounts.set(translatorId, (translatorCounts.get(translatorId) ?? 0) + 1);
+}
 
 
 // يعرض أحدث التعريبات ومحتوى المجتمع
@@ -233,6 +238,26 @@ const Home = () => {
           </div>
 
           <CommunityCinematic sites={teams} />
+        </div>
+      </section>
+
+      <section className={styles.translatorSection} aria-labelledby="home-translators">
+        <div className={styles.sectionInner}>
+          <h2 id="home-translators" className={`${styles.sectionTitle} cursor-title`}>معرّبو المنصة</h2>
+          <div className={styles.translatorGrid}>
+            {translators.map(({ id, name, avatar }) => (
+              <Link key={id} to={translatorPath(id)} className={styles.translatorCard}>
+                <span className={styles.avatar} aria-hidden="true">
+                  {avatar ? <img src={baseUrl + avatar} alt="" loading="lazy" /> : name[0]}
+                </span>
+                <span>
+                  <bdi>{name}</bdi>
+                  <small>التعريبات <strong>{translatorCounts.get(id) ?? 0}</strong></small>
+                </span>
+                <span className={styles.profileArrow} aria-hidden="true">←</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
