@@ -14,7 +14,7 @@ for (const game of byAddition) works.get(game.translatorId).push(game);
 function Portfolio({ person, expanded, downloads }) {
   const games = works.get(person.id);
   const counts = games.map((game) => downloads[slugify(game.folderName)]).filter(Number.isFinite);
-  const label = games.every((game) => isMediaFire(game.downloadUrl)) ? "نقرات التحميل" : "التحميلات";
+  const label = games.every((game) => isMediaFire(game.downloadUrl)) ? "تحميلات" : "التحميلات";
   const total = counts.reduce((sum, count) => sum + count, 0);
   const image = person.avatar ? import.meta.env.BASE_URL + person.avatar : null;
 

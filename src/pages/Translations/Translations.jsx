@@ -402,7 +402,7 @@ const Translations = () => {
                         <span className={styles.translationLabel}>
                           <bdi dir="ltr">{game.translationVersion}</bdi>
                           {count != null && (
-                            <span className={styles.downloadCount} title={isMediaFire(game.downloadUrl) ? "نقرات التحميل" : "التحميلات"}>
+                            <span className={styles.downloadCount} title={isMediaFire(game.downloadUrl) ? "تحميلات" : "التحميلات"}>
                               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M12 3v12m-5-5 5 5 5-5M5 21h14" />
                               </svg>

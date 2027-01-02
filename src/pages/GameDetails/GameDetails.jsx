@@ -378,7 +378,7 @@ const GameDetails = () => {
 
                   {downloads[slug] != null && (
                     <span className={styles.downloadCount} data-featured={game.isUnique}>
-                      {isMediaFire(downloadUrl) ? "نقرات التحميل" : "التحميلات"} <bdi dir="ltr">{downloads[slug].toLocaleString("en-US")}</bdi>
+                      {isMediaFire(downloadUrl) ? "تحميلات" : "التحميلات"} <bdi dir="ltr">{downloads[slug].toLocaleString("en-US")}</bdi>
                     </span>
                   )}
                 </div>
